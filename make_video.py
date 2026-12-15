@@ -45,6 +45,7 @@ def main() -> None:
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--draft", action="store_true", help="render a media resolución (540x960)")
     ap.add_argument("--sin-sfx", action="store_true")
+    ap.add_argument("--musica", choices=["animada", "lofi"], default="animada", help="estilo del fondo sintetizado")
     ap.add_argument("--sin-musica", action="store_true", help="sin música de fondo (pon tu pista en assets/music/)")
     ap.add_argument("--preview", action="store_true", help="guarda también algunos fotogramas PNG")
     ap.add_argument("--out", type=Path, help="ruta del .mp4 de salida")
@@ -62,7 +63,7 @@ def main() -> None:
         guion = load_script(DEFAULT_SCRIPT)
         print(f"[guion] ejemplo: {DEFAULT_SCRIPT.name}")
 
-    cfg = RenderConfig(fps=a.fps, sfx=not a.sin_sfx, music=not a.sin_musica)
+    cfg = RenderConfig(fps=a.fps, sfx=not a.sin_sfx, music=not a.sin_musica, music_style=a.musica)
     if a.draft:
         cfg = cfg.scaled(0.5)
     out = a.out or OUTPUT / f"{slug(guion.titulo)}{'_draft' if a.draft else ''}.mp4"

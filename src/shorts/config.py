@@ -65,7 +65,8 @@ class RenderConfig:
     sfx_volume: float = 0.35
     music: bool = True
     music_volume: float = 0.22  # música en silencios
-    music_ducked: float = 0.07  # música mientras habla la voz
+    music_ducked: float = 0.08  # música mientras habla la voz
+    music_style: str = "animada"  # animada | lofi (si no hay pista en assets/music/)
     lufs: float = -14.0  # sonoridad objetivo (TikTok/Reels/YouTube)
     bg_darken: float = 0.45  # 0 = sin oscurecer, 1 = negro
     bg_blur: float = 0.0  # radio de desenfoque para fondos foto (los vídeo usan bg_video_blur)

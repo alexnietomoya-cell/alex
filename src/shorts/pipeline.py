@@ -69,7 +69,7 @@ def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.nd
             for when in element_times(st):
                 mix_at(track, sfx.get("pop"), when, cfg.sfx_volume * 0.7)
     if cfg.music:
-        bg = music.background(len(track) / SR)
+        bg = music.background(len(track) / SR, cfg.music_style)
         track += bg[: len(track)] * music.duck_gain(voice, cfg.music_volume, cfg.music_ducked)
     track += voice
     peak = np.abs(track).max()

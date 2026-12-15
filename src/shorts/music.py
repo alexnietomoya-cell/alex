@@ -2,7 +2,7 @@
 
 Pon una pista libre de derechos (Pixabay Music, YouTube Audio Library...) en
 assets/music/: se usa la primera por orden alfabético, en bucle. Sin pista, se
-sintetiza un fondo lo-fi sencillo para que el vídeo no quede en silencio.
+sintetiza un fondo animado (124 BPM; o lo-fi con --musica lofi) para que el vídeo no quede en silencio.
 """
 from __future__ import annotations
 
@@ -47,7 +47,56 @@ def synth_lofi(seconds: float, bpm: int = 92) -> np.ndarray:
     return out / (np.abs(out).max() + 1e-9) * 0.7
 
 
-def background(seconds: float) -> np.ndarray:
+def _saw(f, t, harm=8):
+    return sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, harm + 1))
+
+
+def synth_upbeat(seconds: float, bpm: int = 124) -> np.ndarray:
+    """Fondo animado: bombo a negras, palmada en 2 y 4, hi-hats a semicorcheas,
+    bajo a contratiempo y arpegio pluck sobre Am-F-C-G. Con bombeo (sidechain)."""
+    n = int(seconds * SR)
+    beat = 60 / bpm
+    six = beat / 4
+    bar = beat * 4
+    roots = [110.0, 87.31, 130.81, 98.0]  # A2 F2 C3 G2
+    triads = [(440.0, 523.25, 659.25), (349.23, 440.0, 523.25), (523.25, 659.25, 783.99), (392.0, 493.88, 587.33)]
+    out = np.zeros(n + SR, dtype=np.float32)
+    pump = np.ones(n + SR, dtype=np.float32)
+    rng = np.random.default_rng(7)
+
+    def add(sig, start):
+        s = int(start * SR)
+        if s < n:
+            out[s : s + len(sig)] += sig[: len(out) - s]
+
+    nb = int(seconds / beat) + 1
+    for k in range(nb):
+        t0 = k * beat
+        m = int(0.30 * SR); tk = np.arange(m) / SR
+        add(0.9 * np.sin(2 * np.pi * (45 + 90 * np.exp(-tk * 30)) * tk) * np.exp(-tk * 9), t0)  # bombo
+        s = int(t0 * SR); m2 = int(0.22 * SR)
+        if s < n:
+            pump[s : s + m2] = np.minimum(pump[s : s + m2], 0.35 + 0.65 * (np.arange(m2) / m2) ** 0.8)
+        if k % 4 in (1, 3):  # palmada
+            m = int(0.18 * SR); tk = np.arange(m) / SR
+            add(0.30 * rng.standard_normal(m) * np.exp(-tk * 22), t0)
+        bar_i = int(t0 / bar) % 4
+        m = int(beat / 2 * SR); tk = np.arange(m) / SR  # bajo a contratiempo
+        add(0.22 * _saw(roots[bar_i], tk, 5) * np.exp(-tk * 6), t0 + beat / 2)
+    for k in range(int(seconds / six) + 1):  # hi-hats y arpegio
+        t0 = k * six
+        m = int(0.05 * SR); tk = np.arange(m) / SR
+        add((0.10 if k % 2 else 0.05) * rng.standard_normal(m) * np.exp(-tk * 90), t0)
+        bar_i = int(t0 / bar) % 4
+        notes = triads[bar_i] + (triads[bar_i][0] * 2,)
+        f = notes[[0, 1, 2, 3, 2, 1, 2, 3][k % 8]]
+        m = int(six * 1.8 * SR); tk = np.arange(m) / SR
+        add(0.07 * _saw(f, tk, 4) * np.exp(-tk * 14), t0)
+    out = out[:n] * pump[:n]
+    return out / (np.abs(out).max() + 1e-9) * 0.7
+
+
+def background(seconds: float, style: str = "animada") -> np.ndarray:
     tracks = sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".ogg", ".m4a")) if MUSIC_DIR.exists() else []
     if tracks:
         print(f"[música] {tracks[0].name}")
@@ -57,7 +106,7 @@ def background(seconds: float) -> np.ndarray:
         m = np.tile(m, reps)[: int(seconds * SR)]
     else:
         print("[música] sin pista en assets/music/: uso un fondo sintetizado")
-        m = synth_lofi(seconds)
+        m = synth_upbeat(seconds) if style == "animada" else synth_lofi(seconds)
     fade = int(1.5 * SR)  # fundido final
     m[-fade:] *= np.linspace(1, 0, fade)
     return m.astype(np.float32)
