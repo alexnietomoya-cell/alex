@@ -53,6 +53,17 @@ def ding(dur: float = 0.6) -> np.ndarray:
     return (out / 1.5 * 0.7).astype(np.float32)
 
 
+def impact(dur: float = 0.9) -> np.ndarray:
+    """Golpe grave para el gancho: sub-bombo + ruido de impacto."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * (38 + 90 * np.exp(-t * 18)) * t) * np.exp(-t * 4.5)
+    rng = np.random.default_rng(7)
+    crack = rng.standard_normal(n) * np.exp(-t * 28) * 0.5
+    out = sub + crack
+    return (out / np.abs(out).max() * 0.95).astype(np.float32)
+
+
 _CACHE: dict[str, np.ndarray] = {}
 
 
@@ -62,5 +73,5 @@ def get(name: str) -> np.ndarray:
         if custom.exists():
             _CACHE[name] = load_audio(custom)
         else:
-            _CACHE[name] = {"whoosh": whoosh, "pop": pop, "ding": ding}[name]()
+            _CACHE[name] = {"whoosh": whoosh, "pop": pop, "ding": ding, "impact": impact}[name]()
     return _CACHE[name]

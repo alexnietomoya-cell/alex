@@ -26,7 +26,7 @@ def font(path: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 # Símbolos que Inter no tiene: se dibujan con DejaVu Sans Bold (incluida en assets/fonts).
-MATH_CHARS = set("ℝℕℤℚℂ∈∉∩∪⊂⊆⊄∀∃∄∑∏∫√∞≈≡⊥∥⟨⟩")
+MATH_CHARS = set("ℝℕℤℚℂ∈∉∩∪⊂⊆⊄∀∃∄∑∏∫√∞≈≡⊥∥⟨⟩✓✗✔✘⊕")
 FALLBACK = str(Path(__file__).resolve().parents[2] / "assets" / "fonts" / "DejaVuSans-Bold.ttf")
 
 
@@ -93,12 +93,13 @@ def wrap(text: str, fnt, max_w: int) -> list[str]:
     return lines
 
 
-def headline(text: str, cfg: RenderConfig, accent=(255, 230, 0)) -> Image.Image:
+def headline(text: str, cfg: RenderConfig, accent=(255, 230, 0), big: bool = False) -> Image.Image:
     """Texto clave de la escena (texto_pantalla) dentro de una píldora de color."""
     s = cfg.width / 1080
-    fnt = font(cfg.font_path, int(78 * s))
-    lines = wrap(text.upper(), fnt, int(cfg.width * 0.80))
-    lh = int(92 * s)
+    fs = 100 if big else 78
+    fnt = font(cfg.font_path, int(fs * s))
+    lines = wrap(text.upper(), fnt, int(cfg.width * 0.84))
+    lh = int(fs * 1.18 * s)
     tw = int(max(text_len(l, fnt) for l in lines))
     padx, pady = int(40 * s), int(26 * s)
     img = Image.new("RGBA", (tw + padx * 2, lh * len(lines) + pady * 2), (0, 0, 0, 0))
@@ -283,3 +284,91 @@ class VectorDiagram:
                 ly = min(max(ly, 8 * s), self.H - lh - 12 * s)
                 draw_text(d, (lx, ly), label, lf, fill=col, stroke_width=max(2, int(5 * s)), stroke_fill=(0, 0, 0))
         return img
+
+
+def popup(g, cfg: RenderConfig) -> Image.Image:
+    """Gráfico corto (fórmula, ✓/✗, texto, matriz o vectores) para mostrar unos segundos."""
+    s = cfg.width / 1080
+    if g.tipo in ("check", "cruz"):
+        ok = g.tipo == "check"
+        col = (57, 230, 90) if ok else (255, 70, 70)
+        r = int(78 * s)
+        tf = font(cfg.font_path, int(70 * s))
+        txt = (g.texto or "").upper()
+        tw = int(text_len(txt, tf)) if txt else 0
+        w = r * 2 + (tw + int(50 * s) if txt else 0) + int(40 * s)
+        img = Image.new("RGBA", (w, r * 2 + int(40 * s)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([0, 0, w - 1, img.height - 1], radius=int(40 * s), fill=(12, 12, 22, 225))
+        cx, cy = int(20 * s) + r, img.height // 2
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
+        lw = max(6, int(16 * s))
+        if ok:
+            d.line([(cx - r * 0.45, cy), (cx - r * 0.1, cy + r * 0.38), (cx + r * 0.5, cy - r * 0.4)], fill=(255, 255, 255), width=lw, joint="curve")
+        else:
+            d.line([(cx - r * 0.4, cy - r * 0.4), (cx + r * 0.4, cy + r * 0.4)], fill=(255, 255, 255), width=lw)
+            d.line([(cx - r * 0.4, cy + r * 0.4), (cx + r * 0.4, cy - r * 0.4)], fill=(255, 255, 255), width=lw)
+        if txt:
+            draw_text(d, (cx + r + int(30 * s), cy - tf.size * 0.62), txt, tf, fill=(255, 255, 255))
+        return with_shadow(img, int(8 * s), int(10 * s))
+    if g.tipo == "texto":
+        tf = font(cfg.font_path, int(120 * s))
+        txt = (g.texto or "").upper()
+        lines = wrap(txt, tf, int(cfg.width * 0.86))
+        lh = int(tf.size * 1.1)
+        w = int(max(text_len(l, tf) for l in lines)) + int(40 * s)
+        img = Image.new("RGBA", (w, lh * len(lines) + int(30 * s)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        for i, l in enumerate(lines):
+            x = (w - text_len(l, tf)) / 2
+            draw_text(d, (x, int(10 * s) + i * lh), l, tf, fill=(255, 230, 0), stroke_width=max(4, int(12 * s)), stroke_fill=(0, 0, 0))
+        return with_shadow(img, int(8 * s), int(10 * s))
+    if g.tipo == "matriz" and g.filas:
+        cf = font(cfg.font_path, int(66 * s))
+        rows = g.filas
+        ncol = max(len(r) for r in rows)
+        colw = [max(text_len(r[j], cf) if j < len(r) else 0 for r in rows) for j in range(ncol)]
+        gap, lh = int(44 * s), int(88 * s)
+        title = g.texto or ""
+        tf = font(cfg.font_path, int(56 * s))
+        th = int(76 * s) if title else 0
+        mw = int(sum(colw) + gap * (ncol - 1))
+        bw = int(30 * s)
+        w = mw + bw * 2 + int(80 * s) + (int(text_len(title, tf)) + int(30 * s) if title else 0)
+        h = lh * len(rows) + int(60 * s)
+        img = Image.new("RGBA", (max(w, 10), h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([0, 0, img.width - 1, h - 1], radius=int(36 * s), fill=(12, 12, 22, 225), outline=(0, 230, 255, 255), width=max(3, int(5 * s)))
+        x0 = int(30 * s)
+        if title:
+            draw_text(d, (x0, h / 2 - tf.size * 0.6), title, tf, fill=(0, 230, 255))
+            x0 += int(text_len(title, tf)) + int(30 * s)
+        top, bot = int(26 * s), h - int(26 * s)
+        lw = max(3, int(7 * s))
+        for bx, sgn in ((x0, 1), (x0 + bw * 2 + mw, -1)):  # corchetes
+            d.line([(bx + sgn * bw * 0.6, top), (bx, top), (bx, bot), (bx + sgn * bw * 0.6, bot)], fill=(255, 255, 255), width=lw)
+        y = int(30 * s)
+        for r in rows:
+            x = x0 + bw
+            for j in range(ncol):
+                cell = r[j] if j < len(r) else ""
+                draw_text(d, (x + (colw[j] - text_len(cell, cf)) / 2, y), cell, cf, fill=(255, 255, 255))
+                x += colw[j] + gap
+            y += lh
+        return with_shadow(img, int(8 * s), int(10 * s))
+    if g.tipo == "vectores" and g.vectores:
+        from types import SimpleNamespace
+
+        vd = VectorDiagram(SimpleNamespace(vectores=g.vectores), cfg, int(cfg.width * 0.62), int(cfg.height * 0.2))
+        return with_shadow(vd.render([1.0] * len(vd.segments)), int(8 * s), int(10 * s))
+    # fórmula (por defecto)
+    ff = font(cfg.font_path, int(92 * s))
+    txt = g.texto or ""
+    while text_len(txt, ff) > cfg.width * 0.82 and ff.size > 40:
+        ff = font(cfg.font_path, ff.size - 6)
+    w = int(text_len(txt, ff)) + int(80 * s)
+    img = Image.new("RGBA", (w, int(ff.size * 1.55)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, img.height - 1], radius=int(36 * s), fill=(12, 12, 22, 230), outline=(255, 230, 0, 255), width=max(3, int(6 * s)))
+    draw_text(d, (int(40 * s), int(ff.size * 0.2)), txt, ff, fill=(255, 255, 255))
+    return with_shadow(img, int(8 * s), int(10 * s))

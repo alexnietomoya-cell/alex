@@ -31,6 +31,10 @@ Reglas de cada campo:
 - emocion: una de entusiasmo, curiosidad, calma, serio, divertido, sorpresa. Varíala entre escenas.
 - palabras_clave: 1-3 palabras que aparezcan LITERALMENTE en texto_narracion.
 - tarjeta: solo en escenas que presentan un concepto clave y en el resumen; máx. 3 puntos muy cortos.
+- graficos: 2-3 por escena de desarrollo/ejemplo. Cada uno salta cuando la voz dice `en_palabra`
+  (palabra literal de texto_narracion): fórmulas, ✓/✗ con etiqueta, matrices, vectores o un texto gritado.
+- El hook debe ser una pregunta o afirmación llamativa, sorprendente o un poco loca, pero 100% correcta
+  y conectada con el contenido; texto_pantalla del hook en 3-5 palabras.
 Duración total: entre 130 y 190 palabras de narración sumando todas las escenas."""
 
 

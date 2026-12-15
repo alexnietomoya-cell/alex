@@ -9,15 +9,41 @@
       "texto_pantalla": "3 vectores en el plano = 1 sobra",
       "prompt_visual": "arrows blackboard mathematics",
       "emocion": "sorpresa",
-      "palabras_clave": ["sobra", "cuenta"],
+      "palabras_clave": [
+        "sobra",
+        "cuenta"
+      ],
       "tarjeta": null,
       "diagrama": {
         "vectores": [
-          {"nombre": "u", "x": 2, "y": 0, "color": "amarillo"},
-          {"nombre": "w", "x": 0, "y": 2, "color": "verde"},
-          {"nombre": "z", "x": 1.5, "y": 1.5, "color": "rojo"}
+          {
+            "nombre": "u",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo"
+          },
+          {
+            "nombre": "w",
+            "x": 0,
+            "y": 2,
+            "color": "verde"
+          },
+          {
+            "nombre": "z",
+            "x": 1.5,
+            "y": 1.5,
+            "color": "rojo"
+          }
         ]
-      }
+      },
+      "graficos": [
+        {
+          "en_palabra": "sobra",
+          "tipo": "texto",
+          "texto": "¡UNO SOBRA!",
+          "duracion": 1.6
+        }
+      ]
     },
     {
       "id": 2,
@@ -26,17 +52,68 @@
       "texto_pantalla": "Combinación lineal",
       "prompt_visual": "recipe ingredients kitchen",
       "emocion": "curiosidad",
-      "palabras_clave": ["estiras", "sumas", "receta"],
-      "tarjeta": {"titulo": "Combinación lineal", "puntos": ["v = a·u + b·w", "a, b ∈ ℝ"]},
+      "palabras_clave": [
+        "estiras",
+        "sumas",
+        "receta"
+      ],
+      "tarjeta": {
+        "titulo": "Combinación lineal",
+        "puntos": [
+          "v = a·u + b·w",
+          "a, b ∈ ℝ"
+        ]
+      },
       "diagrama": {
         "vectores": [
-          {"nombre": "u", "x": 1, "y": 0, "color": "gris"},
-          {"nombre": "w", "x": 0, "y": 1, "color": "gris"},
-          {"nombre": "2u", "x": 2, "y": 0, "color": "amarillo"},
-          {"nombre": "w ", "x": 0, "y": 1, "desde": "2u", "color": "verde"},
-          {"nombre": "v = 2u + w", "x": 2, "y": 1, "color": "blanco", "discontinuo": true}
+          {
+            "nombre": "u",
+            "x": 1,
+            "y": 0,
+            "color": "gris"
+          },
+          {
+            "nombre": "w",
+            "x": 0,
+            "y": 1,
+            "color": "gris"
+          },
+          {
+            "nombre": "2u",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo"
+          },
+          {
+            "nombre": "w ",
+            "x": 0,
+            "y": 1,
+            "desde": "2u",
+            "color": "verde"
+          },
+          {
+            "nombre": "v = 2u + w",
+            "x": 2,
+            "y": 1,
+            "color": "blanco",
+            "discontinuo": true
+          }
         ]
-      }
+      },
+      "graficos": [
+        {
+          "en_palabra": "multiplicándolos",
+          "tipo": "formula",
+          "texto": "2 · u",
+          "duracion": 1.4
+        },
+        {
+          "en_palabra": "sumas",
+          "tipo": "formula",
+          "texto": "2u + w",
+          "duracion": 1.4
+        }
+      ]
     },
     {
       "id": 3,
@@ -45,9 +122,41 @@
       "texto_pantalla": "Independiente: ninguno sobra",
       "prompt_visual": "team puzzle pieces",
       "emocion": "entusiasmo",
-      "palabras_clave": ["independiente", "imprescindibles", "cero"],
-      "tarjeta": {"titulo": "Lin. independiente", "puntos": ["a·u + b·w = 0", "→ a = b = 0"]},
-      "diagrama": null
+      "palabras_clave": [
+        "independiente",
+        "imprescindibles",
+        "cero"
+      ],
+      "tarjeta": {
+        "titulo": "Lin. independiente",
+        "puntos": [
+          "a·u + b·w = 0",
+          "→ a = b = 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "imprescindibles",
+          "tipo": "check",
+          "texto": "ninguno sobra",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "cero",
+          "tipo": "matriz",
+          "texto": "a·u + b·w =",
+          "filas": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "duracion": 2.0
+        }
+      ]
     },
     {
       "id": 4,
@@ -56,15 +165,43 @@
       "texto_pantalla": "Dependiente: uno es copia",
       "prompt_visual": "parrot repeating",
       "emocion": "divertido",
-      "palabras_clave": ["dependiente", "redundante", "repite"],
+      "palabras_clave": [
+        "dependiente",
+        "redundante",
+        "repite"
+      ],
       "tarjeta": null,
       "diagrama": {
         "vectores": [
-          {"nombre": "u", "x": 2, "y": 0, "color": "amarillo"},
-          {"nombre": "w", "x": 0, "y": 2, "color": "verde"},
-          {"nombre": "z = u + w", "x": 2, "y": 2, "color": "rojo", "discontinuo": true}
+          {
+            "nombre": "u",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo"
+          },
+          {
+            "nombre": "w",
+            "x": 0,
+            "y": 2,
+            "color": "verde"
+          },
+          {
+            "nombre": "z = u + w",
+            "x": 2,
+            "y": 2,
+            "color": "rojo",
+            "discontinuo": true
+          }
         ]
-      }
+      },
+      "graficos": [
+        {
+          "en_palabra": "redundante",
+          "tipo": "cruz",
+          "texto": "redundante",
+          "duracion": 1.8
+        }
+      ]
     },
     {
       "id": 5,
@@ -73,9 +210,33 @@
       "texto_pantalla": "¡TRAMPA DE EXAMEN!",
       "prompt_visual": "student exam stress",
       "emocion": "serio",
-      "palabras_clave": ["cero", "siempre", "mucho"],
-      "tarjeta": {"titulo": "Trampas", "puntos": ["0 ∈ S → dependiente", "En ℝⁿ: máx. n indep."]},
-      "diagrama": null
+      "palabras_clave": [
+        "cero",
+        "siempre",
+        "mucho"
+      ],
+      "tarjeta": {
+        "titulo": "Trampas",
+        "puntos": [
+          "0 ∈ S → dependiente",
+          "En ℝⁿ: máx. n indep."
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "siempre",
+          "tipo": "cruz",
+          "texto": "0 ∈ S → dep.",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "ene",
+          "tipo": "formula",
+          "texto": "máx. n en ℝⁿ",
+          "duracion": 1.8
+        }
+      ]
     },
     {
       "id": 6,
@@ -84,9 +245,40 @@
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
-      "palabras_clave": ["examen", "sobra", "bases"],
-      "tarjeta": {"titulo": "Resumen", "puntos": ["C. L.: a·u + b·w", "Indep.: ninguno sobra", "Dep.: uno es C. L."]},
-      "diagrama": null
+      "palabras_clave": [
+        "examen",
+        "sobra",
+        "bases"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "C. L.: a·u + b·w",
+          "Indep.: ninguno sobra",
+          "Dep.: uno es C. L."
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "estirar",
+          "tipo": "formula",
+          "texto": "a·u + b·w",
+          "duracion": 1.4
+        },
+        {
+          "en_palabra": "ninguno",
+          "tipo": "check",
+          "texto": "independiente",
+          "duracion": 1.4
+        },
+        {
+          "en_palabra": "Dependiente",
+          "tipo": "cruz",
+          "texto": "dependiente",
+          "duracion": 1.5
+        }
+      ]
     }
   ]
 }

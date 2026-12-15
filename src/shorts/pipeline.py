@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -13,10 +14,10 @@ from . import music, sfx
 from .audio import SR, envelope, load_audio, mix_at, save_wav
 from .backgrounds import KenBurns, VideoBackground, scene_background
 from .config import RenderConfig
-from .graphics import VectorDiagram, card, ease_out_back, formula_strip, headline, subtitle
+from .graphics import VectorDiagram, card, ease_out, ease_out_back, formula_strip, headline, popup, subtitle
 from .mascot import load_mascot
 from .schema import Escena, Guion
-from .subtitles import Chunk, estimate_words, make_chunks, whisper_words
+from .subtitles import Chunk, estimate_words, make_chunks, norm, whisper_words
 from .tts import get_provider
 from .tts.base import Word
 
@@ -61,6 +62,8 @@ def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.nd
         if cfg.sfx:
             if i > 0:
                 mix_at(track, sfx.get("whoosh"), max(0, st.start - 0.32), cfg.sfx_volume)
+            if i == 0 and st.scene.tipo == "hook":
+                mix_at(track, sfx.get("impact"), max(0, st.start - 0.12), cfg.sfx_volume * 1.6)
             if st.scene.tipo == "resumen":
                 mix_at(track, sfx.get("ding"), st.start, cfg.sfx_volume * 0.8)
             for when in element_times(st):
@@ -79,9 +82,31 @@ def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.nd
     return voice[: int(total * SR)]
 
 
+def popup_times(st: SceneTiming) -> list[tuple[float, float, object]]:
+    """(inicio, fin, grafico) en tiempo local de la escena. Cada gráfico salta cuando la voz
+    dice su palabra; si la palabra no aparece, se reparten a lo largo de la escena."""
+    out, used = [], set()
+    gs = st.scene.graficos
+    for k, g in enumerate(gs):
+        target = norm(g.en_palabra.split()[0]) if g.en_palabra.strip() else ""
+        t0 = None
+        for j, w in enumerate(st.words):
+            if j not in used and norm(w.text) == target:
+                t0 = w.start
+                used.add(j)
+                break
+        if t0 is None:
+            t0 = st.voice_dur * (0.15 + 0.7 * k / max(1, len(gs)))
+        out.append([t0, t0 + g.duracion, g])
+    out.sort(key=lambda x: x[0])
+    for a, b in zip(out, out[1:]):  # sin solaparse
+        a[1] = min(a[1], b[0] - 0.05)
+    return [tuple(x) for x in out]
+
+
 def element_times(st: SceneTiming) -> list[float]:
-    """Momentos (globales) en que aparece cada punto de tarjeta o vector: llevan 'pop'."""
-    sc, times = st.scene, []
+    """Momentos (globales) en que aparece cada punto de tarjeta, vector o gráfico: llevan 'pop'."""
+    sc, times = st.scene, [st.start + a for a, _, _ in popup_times(st)]
     if sc.diagrama:
         times += [st.start + t for t in _stagger(len(sc.diagrama.vectores), st.voice_dur)]
     elif sc.tarjeta:
@@ -108,7 +133,11 @@ class Renderer:
             KenBurns(scene_background(st.scene, cfg, bg_mode, cache), cfg, i) for i, st in enumerate(timings)
         ]
         accents = [(255, 230, 0), (57, 255, 20), (0, 230, 255), (255, 120, 200)]
-        self.heads = [headline(st.scene.texto_pantalla, cfg, accents[i % len(accents)]) for i, st in enumerate(timings)]
+        self.heads = [
+            headline(st.scene.texto_pantalla, cfg, accents[i % len(accents)], big=(st.scene.tipo == "hook"))
+            for i, st in enumerate(timings)
+        ]
+        self.popups = [[(a, b, popup(g, cfg)) for a, b, g in popup_times(st)] for st in timings]
         W, H = cfg.width, cfg.height
         self.diagrams = [
             VectorDiagram(st.scene.diagrama, cfg, int(W * 0.84), int(H * 0.27)) if st.scene.diagrama else None
@@ -137,16 +166,25 @@ class Renderer:
         else:
             frame = self.kb[i].frame(p).convert("RGBA")
 
-        # titular con "pop" al entrar
-        k = ease_out_back((t - block_start) / 0.35)
+        # titular con "pop" al entrar (en el gancho, cae de golpe desde grande)
+        hook = i == 0 and sc_is_hook(st)
+        k = 2.2 - 1.2 * ease_out((t - block_start) / 0.28) if hook else ease_out_back((t - block_start) / 0.35)
         hd = self.heads[i]
         if k > 0.02:
             hdk = hd if abs(k - 1) < 0.01 else hd.resize((max(1, int(hd.width * k)), max(1, int(hd.height * k))), Image.BILINEAR)
-            frame.alpha_composite(hdk, ((W - hdk.width) // 2, int(H * 0.115) - hdk.height // 2))
+            if hdk.width > W * 1.6:
+                hdk = hdk.crop(((hdk.width - int(W * 1.6)) // 2, 0, (hdk.width + int(W * 1.6)) // 2, hdk.height))
+            _paste_clipped(frame, hdk, (W - hdk.width) // 2, int(H * 0.115) - hdk.height // 2)
 
-        # diagrama o tarjeta
+        # gráfico corto activo (salta con su palabra)
         sc = st.scene
-        top = int(H * 0.19)
+        active_pop = next(((a, b, im) for a, b, im in self.popups[i] if a <= lt < b), None)
+        base_frame = frame
+        if active_pop is not None:
+            frame = Image.new("RGBA", (W, H), (0, 0, 0, 0))  # capa de tarjeta/diagrama, se atenúa
+
+        # diagrama o tarjeta, siempre debajo del titular
+        top = max(int(H * 0.19), int(H * 0.115) + self.heads[i].height // 2 + int(H * 0.005))
         if self.diagrams[i] is not None:
             times = _stagger(len(sc.diagrama.vectores), st.voice_dur)
             prog = [min(1.0, max(0.0, (lt - a) / 0.45)) for a in times]
@@ -171,6 +209,21 @@ class Renderer:
                 ci = c if abs(kk - 1) < 0.01 else c.resize((max(1, int(c.width * kk)), max(1, int(c.height * kk))), Image.BILINEAR)
                 frame.alpha_composite(ci, ((W - ci.width) // 2, top + (c.height - ci.height) // 2))
 
+        if active_pop is not None:
+            a, b, im = active_pop
+            layer = frame
+            layer.putalpha(layer.getchannel("A").point(lambda v: v * 30 // 100))
+            frame = base_frame
+            frame.alpha_composite(layer)
+            kk = ease_out_back((lt - a) / 0.22)
+            fade = min(1.0, (b - lt) / 0.15)
+            if kk > 0.02 and fade > 0:
+                pim = im if abs(kk - 1) < 0.01 else im.resize((max(1, int(im.width * kk)), max(1, int(im.height * kk))), Image.BILINEAR)
+                if fade < 1:
+                    pim = pim.copy()
+                    pim.putalpha(pim.getchannel("A").point(lambda v: int(v * fade)))
+                _paste_clipped(frame, pim, (W - pim.width) // 2, int(H * 0.33) - pim.height // 2)
+
         # mascota (antes que los subtítulos: los subtítulos siempre encima)
         if self.mascot is not None:
             amp = float(self.env[min(len(self.env) - 1, int(t * cfg.fps))])
@@ -192,10 +245,28 @@ class Renderer:
                 frame.alpha_composite(s, ((W - s.width) // 2, int(H * cfg.subtitle_y) - s.height // 2))
                 break
 
+        # gancho: zoom de golpe + sacudida + destello en el primer medio segundo
+        if hook and t < 0.6:
+            z = 1.0 + 0.14 * (1 - ease_out(t / 0.45))
+            amp_px = 18 * (W / 1080) * max(0.0, 1 - t / 0.5)
+            dx = math.sin(t * 90) * amp_px
+            dy = math.cos(t * 77) * amp_px
+            cw, ch = W / z, H / z
+            x0 = min(max(0.0, (W - cw) / 2 + dx), W - cw)
+            y0 = min(max(0.0, (H - ch) / 2 + dy), H - ch)
+            frame = frame.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+            if t < 0.12:
+                flash = Image.new("RGBA", (W, H), (255, 255, 255, int(200 * (1 - t / 0.12))))
+                frame.alpha_composite(flash)
+
         # barra de progreso
         bar = int(W * min(1.0, t / self.total))
         frame.paste((255, 230, 0, 255), (0, 0, max(1, bar), max(4, H // 240)))
         return np.asarray(frame.convert("RGB"))
+
+
+def sc_is_hook(st: SceneTiming) -> bool:
+    return st.scene.tipo == "hook"
 
 
 def _paste_clipped(frame: Image.Image, img: Image.Image, x: int, y: int) -> None:

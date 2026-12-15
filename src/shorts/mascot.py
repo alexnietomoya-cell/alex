@@ -120,9 +120,70 @@ class Sprites3D:
         return img, (x, y)
 
 
+RIG_EXPR = {
+    "entusiasmo": "feliz", "divertido": "feliz", "curiosidad": "neutral",
+    "calma": "neutral", "serio": "serio", "sorpresa": "sorpresa",
+}
+
+
+class Rig3D:
+    """Castor 3D modelado en Blender (tools/build_mascot3d.py): sprites con 5 posiciones
+    de boca, ojos abiertos/cerrados y 4 expresiones. La boca sigue la voz fotograma a fotograma."""
+
+    def __init__(self, cfg: RenderConfig, root: Path, height_frac: float = 0.34):
+        self.cfg = cfg
+        self.files = {p.stem: p for p in root.glob("*.png")}
+        first = Image.open(next(iter(self.files.values())))
+        bbox = first.getbbox()
+        self.crop = (0, bbox[1] - 10, first.width, first.height)  # quita el aire de arriba
+        self.scale = cfg.height * height_frac / (self.crop[3] - self.crop[1])
+        self._cache: dict[str, Image.Image] = {}
+        self.level = 0.0
+        self.rng = __import__("random").Random(11)
+        self.next_blink = 1.5
+        self.blink_until = -1.0
+
+    def _get(self, expr: str, eyes: str, mouth: int) -> Image.Image:
+        key = f"{expr}_{eyes}_{mouth}"
+        if key not in self.files:
+            if eyes == "c":
+                mouth = min((0, 2, 4), key=lambda m: abs(m - mouth))
+                key = f"{expr}_c_{mouth}"
+            if key not in self.files:
+                key = f"{expr}_o_{mouth}" if f"{expr}_o_{mouth}" in self.files else next(iter(self.files))
+        if key not in self._cache:
+            im = Image.open(self.files[key]).convert("RGBA").crop(self.crop)
+            self._cache[key] = im.resize((round(im.width * self.scale), round(im.height * self.scale)), Image.LANCZOS)
+        return self._cache[key]
+
+    def frame(self, t: float, emocion: str, amp: float):
+        # boca: sube rápido, baja algo más lento; cerrada en silencios
+        target = 0.0 if amp < 0.12 else min(1.0, (amp - 0.12) / 0.7)
+        self.level += (target - self.level) * (0.75 if target > self.level else 0.5)
+        mouth = int(round(self.level * 4))
+        # parpadeo aleatorio cada 2-5 s
+        if t >= self.next_blink:
+            self.blink_until = t + 0.1
+            self.next_blink = t + self.rng.uniform(2.0, 5.0)
+        eyes = "c" if t < self.blink_until else "o"
+        img = self._get(RIG_EXPR.get(emocion, "neutral"), eyes, mouth)
+
+        bob = math.sin(t * 2.3) * 5 * self.scale + self.level * 16 * self.scale
+        angle = math.sin(t * 1.4) * 2.0 + math.sin(t * 6.1) * self.level * 1.5
+        img = img.rotate(angle, resample=Image.BICUBIC, expand=True)
+        enter = _ease_out_back(min(1.0, t / 0.5))
+        x = round(-0.03 * self.cfg.width - (1 - enter) * img.width)
+        y = round(self.cfg.height - img.height + 0.06 * self.cfg.height - bob)
+        return img, (x, y)
+
+
 def load_mascot(cfg: RenderConfig, mode: str = "auto"):
     if mode == "none":
         return None
+    rig = MASCOT_DIR / "rig3d"
+    if mode in ("auto", "3d") and rig.exists() and any(rig.glob("*_o_0.png")):
+        print("[mascota] Castor 3D (rig de Blender)")
+        return Rig3D(cfg, rig)
     root3d = MASCOT_DIR / "3d"
     if mode in ("auto", "3d") and root3d.exists() and any(root3d.glob("idle/*.png")):
         print("[mascota] Uso las secuencias 3D")
