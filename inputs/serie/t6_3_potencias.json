@@ -197,13 +197,13 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: el orden es P, D a la r, P inversa. Y si el enunciado dice que no hagas el cálculo directo, multiplicar A cuatro veces no puntúa.",
+      "texto_narracion": "Para el examen: el orden es P, D a la r, P inversa. Y comprueba con la traza.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
         "orden",
-        "directo"
+        "traza"
       ],
       "tarjeta": {
         "titulo": "Resumen",

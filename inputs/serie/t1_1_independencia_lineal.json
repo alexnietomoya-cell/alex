@@ -278,7 +278,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen quédate con esto. Combinación lineal: estirar y sumar. Independiente: ninguno sobra. Dependiente: al menos uno es combinación de los otros. Sígueme, que en el siguiente vemos qué es de verdad un espacio vectorial.",
+      "texto_narracion": "Para el examen: combinación, estirar y sumar. Independiente, ninguno sobra. Dependiente, uno es copia de los otros.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

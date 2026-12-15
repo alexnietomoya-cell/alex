@@ -5,7 +5,7 @@
     {
       "id": 1,
       "tipo": "hook",
-      "texto_narracion": "Antes de resolver un sistema puedes saber si tiene cero, una o infinitas soluciones. Sin resolverlo. Es como leer el final del libro primero.",
+      "texto_narracion": "Antes de resolver un sistema puedes saber si tiene cero, una o infinitas soluciones. Como leer el final del libro primero.",
       "texto_pantalla": "¿0, 1 o ∞ soluciones?",
       "prompt_visual": "book last page spoiler",
       "emocion": "sorpresa",
@@ -67,7 +67,7 @@
     {
       "id": 3,
       "tipo": "desarrollo",
-      "texto_narracion": "Teorema de Rouché-Frobenius. Si el rango de A es distinto del de la ampliada, incompatible: no hay solución. Si son iguales y valen n, el número de incógnitas, una solución. Si son iguales pero menores que n, infinitas.",
+      "texto_narracion": "Rouché-Frobenius. Si el rango de A no es el de la ampliada: incompatible, sin solución. Si son iguales y valen n, las incógnitas: una solución. Si son iguales pero menores que n: infinitas.",
       "texto_pantalla": "Rouché-Frobenius",
       "prompt_visual": "traffic light red yellow green",
       "emocion": "serio",
@@ -163,7 +163,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Si k no es cuatro, esa fila dice cero igual a algo que no es cero: incompatible. Si k es cuatro, los rangos valen dos, hay tres incógnitas, así que compatible indeterminado con un parámetro.",
+      "texto_narracion": "Si k no es cuatro, esa fila dice cero igual a algo no nulo: incompatible. Si k es cuatro, los rangos valen dos con tres incógnitas: compatible indeterminado, con un parámetro.",
       "texto_pantalla": "k = 4 → infinitas",
       "prompt_visual": "fork in the road",
       "emocion": "entusiasmo",
@@ -203,7 +203,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: primero clasifica comparando rangos, y solo después resuelve. Y si te piden discutir según k, la respuesta tiene que cubrir todos los valores de k.",
+      "texto_narracion": "Para el examen: primero clasifica con los rangos, después resuelve, y cubre todos los valores de k.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

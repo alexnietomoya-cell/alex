@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Un operador es un endomorfismo de un espacio euclídeo. Su traspuesto es el que cumple que el producto de T de x con y es igual al de x con el traspuesto aplicado a y. En base ortonormal, su matriz es simplemente la traspuesta.",
+      "texto_narracion": "Un operador es un endomorfismo de un espacio euclídeo. Su traspuesto cumple que T de x con y da lo mismo que x con el traspuesto de y. En base ortonormal, su matriz es la traspuesta.",
       "texto_pantalla": "Operador traspuesto",
       "prompt_visual": "mirror reflection",
       "emocion": "curiosidad",
@@ -193,7 +193,7 @@
     {
       "id": 6,
       "tipo": "ejemplo",
-      "texto_narracion": "Trampa extra: todo esto vale si la base es ortonormal. En otra base, que la matriz sea simétrica no dice nada: necesitas G inversa por A traspuesta por G.",
+      "texto_narracion": "Trampa extra: todo esto vale en base ortonormal. En otra base, que la matriz sea simétrica no dice nada.",
       "texto_pantalla": "¿Base ortonormal?",
       "prompt_visual": "warning sign yellow",
       "emocion": "serio",
@@ -209,19 +209,13 @@
           "tipo": "cruz",
           "texto": "Base no ortonormal",
           "duracion": 1.6
-        },
-        {
-          "en_palabra": "inversa",
-          "tipo": "formula",
-          "texto": "[ᵗT] = G⁻¹·Aᵀ·G",
-          "duracion": 2.0
         }
       ]
     },
     {
       "id": 7,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: ortogonal es que la inversa sea la traspuesta, no que haya vectores perpendiculares. Y mira siempre si la base es ortonormal antes de usar la traspuesta.",
+      "texto_narracion": "Para el examen: ortogonal significa inversa igual a traspuesta. Y solo en base ortonormal.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

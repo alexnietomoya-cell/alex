@@ -69,7 +69,7 @@
     {
       "id": 3,
       "tipo": "desarrollo",
-      "texto_narracion": "Además, esas operaciones cumplen ocho reglas. Las de siempre: conmutativa, asociativa, existe el vector cero y cada vector tiene su opuesto. Y cuatro más para multiplicar por números, como que uno por v da v.",
+      "texto_narracion": "Además, cumplen ocho reglas. Las de siempre: conmutativa, asociativa, existe el vector cero y cada vector tiene su opuesto. Y cuatro para multiplicar por números, como que uno por v da v.",
       "texto_pantalla": "8 reglas",
       "prompt_visual": "checklist clipboard",
       "emocion": "entusiasmo",
@@ -154,7 +154,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Trampa de examen: los polinomios de grado exactamente dos no son espacio vectorial. Suma x cuadrado más menos x cuadrado y te sale cero, que no tiene grado dos. Te has salido del conjunto.",
+      "texto_narracion": "Trampa: los polinomios de grado exactamente dos no son espacio vectorial. Suma x cuadrado y menos x cuadrado: da cero, que no tiene grado dos. Te has salido.",
       "texto_pantalla": "¡Grado EXACTO 2 no vale!",
       "prompt_visual": "trap mouse cheese",
       "emocion": "serio",
@@ -195,7 +195,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: espacio vectorial es poder sumar y multiplicar por números sin salirte, cumpliendo las ocho reglas. Y si te preguntan por el neutro de los polinomios, es el polinomio cero.",
+      "texto_narracion": "Para el examen: sumar y escalar sin salirte, con ocho reglas. Y el neutro de los polinomios es el polinomio cero.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

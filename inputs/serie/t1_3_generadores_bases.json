@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Un sistema generador es un conjunto de vectores que, combinándolos, fabrica todo el espacio. El subespacio generado por S, entre ángulos, son todas sus combinaciones lineales.",
+      "texto_narracion": "Un sistema generador es un conjunto de vectores que, combinándolos, fabrica todo el espacio. Entre ángulos, S genera todas sus combinaciones lineales.",
       "texto_pantalla": "Sistema generador",
       "prompt_visual": "factory production line",
       "emocion": "curiosidad",
@@ -196,7 +196,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Todas las bases tienen el mismo número de vectores: la dimensión. Erre ene tiene dimensión n. Pero ojo: los polinomios de grado como mucho n tienen dimensión n más uno. La base es uno, x, hasta x a la n.",
+      "texto_narracion": "Todas las bases tienen el mismo número de vectores: la dimensión. Pero ojo: los polinomios de grado como mucho n tienen dimensión n más uno. La base es uno, x, hasta x a la n.",
       "texto_pantalla": "dim ℝₙ[x] = n + 1",
       "prompt_visual": "counting fingers",
       "emocion": "serio",
@@ -237,7 +237,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: el generador lo fabrica todo, la base es un generador sin vectores de sobra y la dimensión cuenta los vectores de la base. ¿Cuántas componentes tiene un polinomio de grado dos? Tres.",
+      "texto_narracion": "Para el examen: la base no tiene sobrantes y la dimensión los cuenta. ¿Componentes de un polinomio de grado dos? Tres.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

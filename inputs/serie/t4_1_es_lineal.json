@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Una aplicación lineal es una función entre espacios vectoriales que respeta las dos operaciones: la imagen de lambda u más v es lambda por la imagen de u más la imagen de v.",
+      "texto_narracion": "Una aplicación lineal respeta las dos operaciones: la imagen de lambda u más v es lambda por la imagen de u más la imagen de v.",
       "texto_pantalla": "Respeta + y ·",
       "prompt_visual": "conveyor belt factory",
       "emocion": "curiosidad",
@@ -139,7 +139,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Otra trampa: f de x, y igual a x más y, x por y. El cero va al cero, pero el producto x por y la rompe. Duplica el vector y la segunda componente se multiplica por cuatro, no por dos.",
+      "texto_narracion": "Otra trampa: f de x, y igual a x más y, x por y. El cero va al cero, pero el producto la rompe: si duplicas el vector, la segunda componente se multiplica por cuatro, no por dos.",
       "texto_pantalla": "x·y rompe la linealidad",
       "prompt_visual": "broken chain",
       "emocion": "serio",
@@ -179,13 +179,13 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: primero mira si el cero va al cero. Si pasa el filtro, comprueba la condición con lambda u más v. Productos, cuadrados o constantes sueltas: mala señal.",
+      "texto_narracion": "Para el examen: primero, ¿el cero va al cero? Si pasa el filtro, comprueba la condición entera.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
         "filtro",
-        "constantes"
+        "condición"
       ],
       "tarjeta": {
         "titulo": "Resumen",

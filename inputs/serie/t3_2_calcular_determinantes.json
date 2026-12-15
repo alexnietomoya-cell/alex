@@ -27,13 +27,13 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Con Gauss: si intercambias dos filas, el determinante cambia de signo. Si multiplicas una fila por k, el determinante queda multiplicado por k. Y si a una fila le sumas un múltiplo de otra, no cambia. Esa es tu amiga.",
+      "texto_narracion": "Con Gauss: intercambiar dos filas cambia el signo. Multiplicar una fila por k multiplica el determinante por k. Y sumarle a una fila un múltiplo de otra no lo cambia. Esa es tu amiga.",
       "texto_pantalla": "Gauss en determinantes",
       "prompt_visual": "three doors choice",
       "emocion": "curiosidad",
       "palabras_clave": [
         "signo",
-        "multiplicado",
+        "multiplica",
         "amiga"
       ],
       "tarjeta": {
@@ -47,19 +47,19 @@
       "diagrama": null,
       "graficos": [
         {
-          "en_palabra": "intercambias",
+          "en_palabra": "intercambiar",
           "tipo": "formula",
           "texto": "fᵢ↔fⱼ → −det",
           "duracion": 2.0
         },
         {
-          "en_palabra": "multiplicas",
+          "en_palabra": "Multiplicar",
           "tipo": "formula",
           "texto": "k·fᵢ → k·det",
           "duracion": 2.0
         },
         {
-          "en_palabra": "sumas",
+          "en_palabra": "sumarle",
           "tipo": "check",
           "texto": "fᵢ+λfⱼ → igual",
           "duracion": 1.6
@@ -114,7 +114,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "Ejemplo: uno dos tres, dos cinco siete, uno tres cinco. Restas dos veces la fila uno a la dos y la fila uno a la tres. Luego la dos a la tres. Diagonal uno, uno, uno: determinante uno. Solo has sumado múltiplos, así que no has cambiado nada.",
+      "texto_narracion": "Ejemplo: uno dos tres, dos cinco siete, uno tres cinco. Restas dos veces la fila uno a la dos, y la uno a la tres. Luego la dos a la tres. Diagonal uno, uno, uno: determinante uno. Sin cambiar nada.",
       "texto_pantalla": "det = 1·1·1 = 1",
       "prompt_visual": "domino falling",
       "emocion": "curiosidad",
@@ -262,7 +262,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: haz ceros con la operación que no cambia nada y luego desarrolla por Laplace por la fila con más ceros. Y vigila los cambios de signo al intercambiar filas.",
+      "texto_narracion": "Para el examen: haz ceros sumando filas, Laplace por la fila con más ceros, y vigila el signo.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

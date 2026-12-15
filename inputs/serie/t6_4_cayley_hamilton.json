@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Teorema de Cayley-Hamilton: si sustituyes la matriz en su polinomio característico, da la matriz cero. Ojo: el término independiente va multiplicado por la identidad.",
+      "texto_narracion": "Teorema de Cayley-Hamilton: si sustituyes la matriz en su polinomio característico, da la matriz cero. Ojo: el término independiente va por la identidad.",
       "texto_pantalla": "P(A) = 0",
       "prompt_visual": "key fitting lock",
       "emocion": "curiosidad",
@@ -112,7 +112,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "¿Es invertible? El término independiente es el determinante, menos dos, que no es cero: sí. Pasas el dos I al otro lado y sacas factor común A: A por menos A cuadrado más dos A más I da dos I.",
+      "texto_narracion": "El término independiente es el determinante: menos dos, no es cero, así que es invertible. Pasas el dos I al otro lado y sacas factor común: A por menos A cuadrado más dos A más I da dos I.",
       "texto_pantalla": "det A = −2 ≠ 0",
       "prompt_visual": "unlock padlock",
       "emocion": "entusiasmo",
@@ -140,7 +140,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Así que la inversa es un medio de menos A cuadrado más dos A más I. Y para A a la cuarta: despejas A cubo, multiplicas por A y vuelves a sustituir. Sale cinco A cuadrado menos cuatro I.",
+      "texto_narracion": "Así que la inversa es un medio de menos A cuadrado más dos A más I. Y para A a la cuarta: despejas A cubo, multiplicas por A y sustituyes. Sale cinco A cuadrado menos cuatro I.",
       "texto_pantalla": "Inversa y A⁴ sin diagonalizar",
       "prompt_visual": "magic trick reveal",
       "emocion": "sorpresa",
@@ -180,7 +180,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: Cayley-Hamilton te da la inversa y las potencias sin diagonalizar. Vigila el signo al pasar el término independiente al otro lado: ahí se pierden los puntos.",
+      "texto_narracion": "Para el examen: inversa y potencias sin diagonalizar. Vigila el signo del término independiente.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

@@ -118,7 +118,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "Paso cuatro: Gram-Schmidt solo dentro del plano. Te sale uno, uno, uno. Entre subespacios de valores propios distintos no hace falta: ya son ortogonales, gracias al teorema.",
+      "texto_narracion": "Paso cuatro: Gram-Schmidt solo dentro del plano. Te sale uno, uno, uno. Entre subespacios de valores propios distintos no hace falta: ya son ortogonales.",
       "texto_pantalla": "4. Gram-Schmidt dentro",
       "prompt_visual": "tidy room organizing",
       "emocion": "entusiasmo",
@@ -132,7 +132,7 @@
         {
           "en_palabra": "dentro",
           "tipo": "formula",
-          "texto": "u₂ = (2,0,1) + (−1,1,0)",
+          "texto": "u₂=(2,0,1) + (−1,1,0)",
           "duracion": 2.0
         },
         {
@@ -152,7 +152,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Paso cinco: normaliza. Divides por raíz de dos, raíz de tres y raíz de seis. Esa es la base N, y la matriz en N es la diagonal menos uno, menos uno, uno, en el mismo orden.",
+      "texto_narracion": "Paso cinco: normaliza, dividiendo por raíz de dos, de tres y de seis. Esa es la base N, y la matriz en N es la diagonal menos uno, menos uno, uno, en el mismo orden.",
       "texto_pantalla": "5. Normaliza",
       "prompt_visual": "finish line",
       "emocion": "sorpresa",
@@ -210,12 +210,12 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: justificar, valores, vectores, Gram-Schmidt dentro de cada subespacio y normalizar. Y nunca mezcles vectores de valores propios distintos en Gram-Schmidt: dejarían de ser propios.",
+      "texto_narracion": "Para el examen: justifica, valores, vectores, Gram-Schmidt dentro y normaliza. Y nunca mezcles valores propios distintos.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
-        "justificar",
+        "justifica",
         "mezcles"
       ],
       "tarjeta": {

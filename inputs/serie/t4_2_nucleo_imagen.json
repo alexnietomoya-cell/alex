@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Esos vectores forman el núcleo: todo lo que f manda al cero. La imagen, en cambio, es todo lo que f consigue alcanzar en el espacio de llegada.",
+      "texto_narracion": "Esos vectores forman el núcleo: lo que f manda al cero. La imagen es todo lo que f alcanza en el espacio de llegada.",
       "texto_pantalla": "Núcleo e imagen",
       "prompt_visual": "black hole vs spotlight",
       "emocion": "curiosidad",
@@ -61,7 +61,7 @@
     {
       "id": 3,
       "tipo": "desarrollo",
-      "texto_narracion": "Y el teorema de la dimensión los une: la dimensión del núcleo más la de la imagen es la dimensión del espacio de salida. Lo que se pierde más lo que llega es todo lo que había.",
+      "texto_narracion": "Y el teorema de la dimensión: dimensión del núcleo más dimensión de la imagen es la dimensión del espacio de salida. Lo que se pierde más lo que llega es todo.",
       "texto_pantalla": "dim Ker + dim Im = dim E",
       "prompt_visual": "balance scale",
       "emocion": "entusiasmo",
@@ -100,7 +100,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "Ejemplo: f de x, y, z igual a x más y, y más z. El núcleo es la recta generada por uno, menos uno, uno: dimensión uno. La matriz tiene rango dos, así que la imagen es todo erre dos. Uno más dos, tres. Cuadra.",
+      "texto_narracion": "Ejemplo: f de x, y, z igual a x más y, y más z. El núcleo es la recta de uno, menos uno, uno: dimensión uno. La matriz tiene rango dos: la imagen es erre dos. Uno más dos, tres. Cuadra.",
       "texto_pantalla": "1 + 2 = 3 ✓",
       "prompt_visual": "check mark green",
       "emocion": "curiosidad",
@@ -205,7 +205,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: el núcleo se calcula resolviendo f de u igual a cero, la imagen con el rango de la matriz, y el teorema de la dimensión para comprobar que todo cuadra.",
+      "texto_narracion": "Para el examen: núcleo resolviendo f igual a cero, imagen con el rango, y el teorema para cuadrar.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

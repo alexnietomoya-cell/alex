@@ -223,7 +223,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: columnas, los vectores de la base nueva escritos en la vieja. Para ir al revés, inversa. Y antes de multiplicar, comprueba de qué base a qué base vas.",
+      "texto_narracion": "Para el examen: columnas, la base nueva escrita en la vieja. Para volver, inversa.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

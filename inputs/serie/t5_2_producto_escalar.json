@@ -236,7 +236,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: escribe que es simétrica, diagonaliza con fila y columna, y concluye por los signos. Sin justificarlo no puntúa: lo dice el propio enunciado.",
+      "texto_narracion": "Para el examen: di que es simétrica, diagonaliza con fila y columna y concluye por los signos.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

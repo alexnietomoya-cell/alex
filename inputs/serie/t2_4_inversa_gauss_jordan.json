@@ -182,7 +182,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Si en el camino te sale una fila de ceros a la izquierda, se acabó: el rango no es completo y no hay inversa. Y solo operaciones de fila: una de columna te la destroza.",
+      "texto_narracion": "Si te sale una fila de ceros a la izquierda, se acabó: el rango no es completo y no hay inversa. Y solo operaciones de fila: una de columna te la destroza.",
       "texto_pantalla": "Fila de ceros → sin inversa",
       "prompt_visual": "broken key",
       "emocion": "serio",
@@ -236,13 +236,13 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: comprueba siempre multiplicando A por tu inversa. Si no sale la identidad, algo has hecho mal. Y recuerda: la inversa de A por B es B inversa por A inversa, al revés.",
+      "texto_narracion": "Para el examen: comprueba que A por tu inversa da la identidad. Si no, hay un error.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
         "comprueba",
-        "revés"
+        "identidad"
       ],
       "tarjeta": {
         "titulo": "Resumen",

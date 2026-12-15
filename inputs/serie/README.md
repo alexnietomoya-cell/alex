@@ -1,6 +1,6 @@
 # Sèrie «Álgebra Armada» · Àlgebra Lineal T1–T7 · índex de shorts
 
-28 shorts de 60–75 s, narració en castellà. Fonts: apunts del Drive (Q1 > Àlgebra Lineal), «Resum temes 1-4», fitxes d'artilleria T5–T7 i els E2 de 2025 i 2026.
+28 shorts de ~60 s, narració en castellà. Fonts: apunts del Drive (Q1 > Àlgebra Lineal), «Resum temes 1-4», fitxes d'artilleria T5–T7 i els E2 de 2025 i 2026.
 Guions: `inputs/serie/tX_Y_nom.json` al repo (format de `src/shorts/schema.py`).
 
 | # | Títol del short (castellà) | Idea central | Ganxo (primers 3 s) |
@@ -41,6 +41,6 @@ Guions: `inputs/serie/tX_Y_nom.json` al repo (format de `src/shorts/schema.py`).
 | 7.2 | Teorema espectral | simètric ⇔ base ortonormal de vectors propis; P⁻¹ = Pᵀ | «Las matrices simétricas tienen un superpoder: nunca te dan valores propios imaginarios.» |
 | 7.3 | El problema de 4 puntos | justificar + vaps + veps + Gram-Schmidt dins de cada subespai + normalitzar (E2 2026) | «Este ejercicio ha caído en los dos últimos exámenes. Vale 4 puntos. Te lo resumo en 60 segundos.» |
 
-**Què porta cada guió:** 6–7 escenes amb `texto_narracion` (~185 paraules), `texto_pantalla` (al hook, 3–5 paraules), `palabras_clave`, `emocion`, `tarjeta` o `diagrama`, i `graficos`: 2–4 insercions curtes per escena de desenvolupament (fórmula, check, creu, text, matriu o vectors) que salten quan la veu diu `en_palabra`. Format acordat amb el fil del render.
+**Què porta cada guió:** 6–7 escenes amb `texto_narracion` (150–167 paraules), `texto_pantalla` (al hook, 3–5 paraules), `palabras_clave`, `emocion`, `tarjeta` o `diagrama`, i `graficos`: 2–4 insercions curtes per escena de desenvolupament (fórmula, check, creu, text, matriu o vectors) que salten quan la veu diu `en_palabra`. Format acordat amb el fil del render.
 
 **Fórmules verificades** amb càlcul numèric: r = 11 i s = −4 (T1), A·B ≠ B·A i la inversa 2×2 (T2), Vandermonde = 2 i el det per Gauss = 1 (T3), A⁴ = [29 26; 26 68] (T6, E2 2025), A⁻¹ = ½(−A²+2A+I) i A⁴ = 5A²−4I (T6, E2 2026), Gram-Schmidt, W⊥ i la projecció (T5, E2 2026), i valors propis i base ortonormal del problema III (T7, E2 2026).

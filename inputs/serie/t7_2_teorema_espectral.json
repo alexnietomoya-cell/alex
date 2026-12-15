@@ -186,13 +186,13 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: simétrica en base ortonormal significa base ortonormal de vectores propios, y el cambio de base se invierte trasponiendo. Escribe la justificación antes de calcular nada.",
+      "texto_narracion": "Para el examen: escribe la justificación antes de calcular nada. Es parte de la nota.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
-        "simétrica",
-        "justificación"
+        "justificación",
+        "nota"
       ],
       "tarjeta": {
         "titulo": "Resumen",

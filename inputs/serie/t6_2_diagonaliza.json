@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Diagonalizar es encontrar una base formada solo por vectores propios. En esa base la matriz es diagonal, con los valores propios en la diagonal: P inversa por A por P igual a D.",
+      "texto_narracion": "Diagonalizar es encontrar una base de vectores propios. En esa base la matriz es diagonal, con los valores propios en la diagonal: P inversa por A por P igual a D.",
       "texto_pantalla": "P⁻¹·A·P = D",
       "prompt_visual": "organizing shelves neat",
       "emocion": "curiosidad",
@@ -77,7 +77,7 @@
     {
       "id": 3,
       "tipo": "desarrollo",
-      "texto_narracion": "El teorema: diagonaliza si todas las raíces del polinomio característico están en tu cuerpo y, para cada lambda, la dimensión de su núcleo coincide con su multiplicidad.",
+      "texto_narracion": "Diagonaliza si todas las raíces del característico están en tu cuerpo y, para cada lambda, la dimensión del núcleo coincide con su multiplicidad.",
       "texto_pantalla": "dim Ker = multiplicidad",
       "prompt_visual": "two keys matching lock",
       "emocion": "serio",
@@ -117,7 +117,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "Atajo: si hay n valores propios distintos, diagonaliza seguro. Las raíces simples nunca fallan; el problema son las repetidas.",
+      "texto_narracion": "Atajo: si hay n valores propios distintos, diagonaliza seguro. El problema son las raíces repetidas.",
       "texto_pantalla": "n distintos → sí",
       "prompt_visual": "shortcut path",
       "emocion": "entusiasmo",
@@ -145,7 +145,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Las gemelas: dos uno, cero dos tiene el dos doble. A menos dos I es cero uno, cero cero: rango uno, así que el núcleo tiene dimensión uno. Uno no es dos: no diagonaliza. En cambio, dos cero, cero dos ya es diagonal.",
+      "texto_narracion": "Las gemelas: dos uno, cero dos tiene el dos doble. A menos dos I tiene rango uno, así que su núcleo tiene dimensión uno. Uno no es dos: no diagonaliza. En cambio, dos cero, cero dos ya es diagonal.",
       "texto_pantalla": "1 ≠ 2 → no diagonaliza",
       "prompt_visual": "red cross mark",
       "emocion": "serio",
@@ -205,7 +205,7 @@
     {
       "id": 6,
       "tipo": "ejemplo",
-      "texto_narracion": "Y ojo: una matriz real puede no diagonalizar en los reales porque sus raíces son complejas, y sí hacerlo en los complejos. Di siempre en qué cuerpo trabajas.",
+      "texto_narracion": "Y ojo: una matriz real puede no diagonalizar en los reales por tener raíces complejas, y sí en los complejos. Di siempre en qué cuerpo trabajas.",
       "texto_pantalla": "¿ℝ o ℂ?",
       "prompt_visual": "complex plane",
       "emocion": "serio",
@@ -249,7 +249,7 @@
     {
       "id": 7,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: raíces en tu cuerpo y dimensión igual a multiplicidad en las raíces repetidas. Con raíces simples no hace falta mirar nada más.",
+      "texto_narracion": "Para el examen: con raíces repetidas, compara dimensión y multiplicidad. Con raíces simples, diagonaliza seguro.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

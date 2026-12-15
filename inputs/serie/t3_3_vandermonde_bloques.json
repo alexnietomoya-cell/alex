@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Es la matriz de Vandermonde: cada fila es uno, a, a cuadrado, a cubo, con un número distinto en cada fila. Su determinante es el producto de todas las restas a sub j menos a sub i, con j mayor que i.",
+      "texto_narracion": "Es la matriz de Vandermonde: cada fila es uno, a, a cuadrado, a cubo, con un número distinto por fila. Su determinante es el producto de las restas a sub j menos a sub i, con j mayor que i.",
       "texto_pantalla": "Vandermonde",
       "prompt_visual": "staircase powers",
       "emocion": "curiosidad",
@@ -171,7 +171,7 @@
     {
       "id": 5,
       "tipo": "desarrollo",
-      "texto_narracion": "El segundo truco son las matrices por bloques. Si la matriz es diagonal por bloques, o triangular por bloques con un bloque de ceros en una esquina, el determinante es el producto de los determinantes de los bloques de la diagonal.",
+      "texto_narracion": "El segundo truco: matrices por bloques. Si es diagonal o triangular por bloques, con un bloque de ceros en una esquina, el determinante es el producto de los determinantes de los bloques diagonales.",
       "texto_pantalla": "Bloques: det A · det B",
       "prompt_visual": "building blocks stacked",
       "emocion": "serio",
@@ -215,7 +215,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: antes de calcular, mira la forma de la matriz. Si ves potencias, Vandermonde. Si ves un bloque de ceros, bloques. Te ahorras diez minutos.",
+      "texto_narracion": "Para el examen: si ves potencias, Vandermonde. Si ves un bloque de ceros, bloques.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

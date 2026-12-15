@@ -168,13 +168,12 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Para tres sale y igual a dos x: el vector uno dos. Para menos dos, x igual a menos dos y: el vector dos, menos uno. Comprueba: A por uno dos da tres, seis. Tres veces el vector.",
+      "texto_narracion": "Para tres sale y igual a dos x: el vector uno dos. Para menos dos, x igual a menos dos y: el vector dos, menos uno. Comprueba: A por uno dos da tres, seis.",
       "texto_pantalla": "v₁ = (1,2), v₂ = (2,−1)",
       "prompt_visual": "check mark green",
       "emocion": "entusiasmo",
       "palabras_clave": [
-        "Comprueba",
-        "veces"
+        "Comprueba"
       ],
       "tarjeta": null,
       "diagrama": null,
@@ -202,7 +201,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Truco para el examen: la suma de los valores propios es la traza y su producto es el determinante. Tres menos dos da uno, igual que menos uno más dos. Y comprueba siempre A por v.",
+      "texto_narracion": "Para el examen: la suma de los valores propios es la traza, y su producto, el determinante.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "La regla de Cramer funciona si el sistema es cuadrado y el determinante de A no es cero. Cada incógnita es un cociente: arriba, el determinante de A con su columna cambiada por los términos independientes; abajo, el de A.",
+      "texto_narracion": "La regla de Cramer funciona si el sistema es cuadrado y el determinante de A no es cero. Cada incógnita es un cociente: arriba, A con su columna cambiada por los términos independientes; abajo, A sola.",
       "texto_pantalla": "Regla de Cramer",
       "prompt_visual": "swap exchange",
       "emocion": "curiosidad",
@@ -130,7 +130,7 @@
     {
       "id": 4,
       "tipo": "desarrollo",
-      "texto_narracion": "La inversa también sale con determinantes: la matriz de adjuntos, traspuesta, dividida por el determinante. En dos por dos: intercambias la diagonal, cambias de signo la otra y divides.",
+      "texto_narracion": "La inversa también sale con determinantes: adjuntos, traspuesta, entre el determinante. En dos por dos: intercambias la diagonal, cambias el signo de la otra y divides.",
       "texto_pantalla": "A⁻¹ = adj(A)ᵀ / det A",
       "prompt_visual": "puzzle reverse",
       "emocion": "serio",
@@ -174,7 +174,7 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Y el rango por menores: el rango es el orden del menor más grande con determinante distinto de cero. Si encuentras un menor de tres por tres que no es cero, el rango es al menos tres.",
+      "texto_narracion": "Y el rango por menores: es el orden del menor más grande con determinante no nulo. Si un menor tres por tres no es cero, el rango es al menos tres.",
       "texto_pantalla": "Rango = mayor menor ≠ 0",
       "prompt_visual": "zoom magnifier",
       "emocion": "curiosidad",
@@ -192,7 +192,7 @@
           "duracion": 2.0
         },
         {
-          "en_palabra": "encuentras",
+          "en_palabra": "Si",
           "tipo": "check",
           "texto": "menor 3×3 ≠ 0",
           "duracion": 1.6
@@ -208,7 +208,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: Cramer solo con sistema cuadrado y determinante distinto de cero. Inversa: adjunta traspuesta entre determinante. Rango: el menor no nulo más grande.",
+      "texto_narracion": "Para el examen: Cramer solo si el determinante no es cero, y rango por el menor más grande.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Una matriz dos por dos transforma el plano. El determinante te dice por cuánto se multiplican las áreas. El cuadrado unidad de área uno se convierte en un paralelogramo de área el valor absoluto del determinante.",
+      "texto_narracion": "Una matriz dos por dos transforma el plano, y el determinante dice por cuánto se multiplican las áreas: el cuadrado unidad se convierte en un paralelogramo de área el valor absoluto del determinante.",
       "texto_pantalla": "det = factor de área",
       "prompt_visual": "stretching rubber sheet",
       "emocion": "curiosidad",
@@ -174,7 +174,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "¿Y si da cero? Mira uno dos, uno dos. La segunda columna es el doble de la primera: todo el plano cae sobre una recta. Has perdido una dimensión y no puedes recuperarla. Por eso no tiene inversa.",
+      "texto_narracion": "¿Y si da cero? Mira uno dos, uno dos. La segunda columna es el doble de la primera: todo el plano cae sobre una recta. Has perdido una dimensión. Por eso no tiene inversa.",
       "texto_pantalla": "det = 0 → sin inversa",
       "prompt_visual": "flattened can crushed",
       "emocion": "serio",
@@ -269,7 +269,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: determinante es factor de volumen. Cero significa que aplasta, que las filas son dependientes y que no hay inversa. Tres frases, una sola idea.",
+      "texto_narracion": "Para el examen: determinante cero significa que aplasta, filas dependientes y sin inversa.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "Primero, el rango de un conjunto: el número máximo de vectores linealmente independientes que puedes sacar de él. Si el rango es menor que el número de vectores, el conjunto es dependiente.",
+      "texto_narracion": "El rango de un conjunto es el máximo de vectores linealmente independientes que contiene. Si es menor que el número de vectores, el conjunto es dependiente.",
       "texto_pantalla": "Rango",
       "prompt_visual": "podium ranking",
       "emocion": "curiosidad",
@@ -67,7 +67,7 @@
     {
       "id": 3,
       "tipo": "ejemplo",
-      "texto_narracion": "El ejercicio de los apuntes: tres vectores en erre cuatro, y el último es uno, cero, r, s. Los dos primeros no son proporcionales, así que son independientes. Solo puede sobrar el tercero.",
+      "texto_narracion": "El ejercicio de los apuntes: tres vectores en erre cuatro, y el último es uno, cero, r, s. Los dos primeros no son proporcionales: son independientes. Solo puede sobrar el tercero.",
       "texto_pantalla": "¿Cuándo sobra el tercero?",
       "prompt_visual": "three suspects interrogation",
       "emocion": "serio",
@@ -121,7 +121,7 @@
     {
       "id": 4,
       "tipo": "ejemplo",
-      "texto_narracion": "Imponemos que el tercero sea alfa por el primero más beta por el segundo. Las dos primeras coordenadas no tienen letras: menos alfa más dos beta da uno, y menos cuatro alfa más cuatro beta da cero. Sale alfa igual a beta igual a uno.",
+      "texto_narracion": "Imponemos que el tercero sea alfa por el primero más beta por el segundo. Sin letras: menos alfa más dos beta da uno, y menos cuatro alfa más cuatro beta da cero. Alfa y beta valen uno.",
       "texto_pantalla": "α = β = 1",
       "prompt_visual": "detective solving puzzle",
       "emocion": "entusiasmo",
@@ -158,7 +158,7 @@
           "duracion": 2.0
         },
         {
-          "en_palabra": "Sale",
+          "en_palabra": "valen",
           "tipo": "check",
           "texto": "α = β = 1",
           "duracion": 1.6
@@ -208,7 +208,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: usa las coordenadas sin letras para sacar los coeficientes y las que tienen letras para despejar. Y comprueba siempre sustituyendo, que es gratis.",
+      "texto_narracion": "Para el examen: coordenadas sin letras para alfa y beta, con letras para r y s. Y comprueba sustituyendo.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

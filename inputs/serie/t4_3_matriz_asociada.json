@@ -47,7 +47,7 @@
         {
           "en_palabra": "combinación",
           "tipo": "formula",
-          "texto": "f(v) = x·f(e₁) + y·f(e₂)",
+          "texto": "f(v)=x·f(e₁)+y·f(e₂)",
           "duracion": 2.4
         }
       ]
@@ -195,7 +195,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: imágenes de la base en columnas, y fíjate siempre en qué bases te dan la salida y la llegada. Con otras bases, la matriz cambia.",
+      "texto_narracion": "Para el examen: imágenes de la base en columnas, y fíjate en qué bases trabajas.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

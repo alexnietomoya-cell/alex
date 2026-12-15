@@ -27,7 +27,7 @@
     {
       "id": 2,
       "tipo": "desarrollo",
-      "texto_narracion": "El ortogonal de W son los vectores perpendiculares a todo W. Truco: basta imponerlo con una base de W. Y la dimensión de W más la de su ortogonal es n.",
+      "texto_narracion": "El ortogonal de W son los vectores perpendiculares a todo W. Basta imponerlo con una base de W. Y la dimensión de W más la de su ortogonal es n.",
       "texto_pantalla": "W⊥",
       "prompt_visual": "right angle ruler",
       "emocion": "curiosidad",
@@ -67,7 +67,7 @@
     {
       "id": 3,
       "tipo": "ejemplo",
-      "texto_narracion": "Con el examen de antes, imponer producto cero con los dos vectores de W da dos ecuaciones: x uno menos x dos más x tres igual a cero, y x dos más x tres igual a cero.",
+      "texto_narracion": "Con el examen de antes salen dos ecuaciones: x uno menos x dos más x tres igual a cero, y x dos más x tres igual a cero.",
       "texto_pantalla": "Dos ecuaciones",
       "prompt_visual": "equations chalkboard",
       "emocion": "curiosidad",
@@ -134,7 +134,7 @@
     {
       "id": 5,
       "tipo": "desarrollo",
-      "texto_narracion": "La proyección sobre W, con una base ortogonal: sumas cada vector por su coeficiente de Fourier, el producto con z entre el del vector consigo mismo. Lo que sobra está en W ortogonal.",
+      "texto_narracion": "La proyección sobre W, con base ortogonal: cada vector por su coeficiente de Fourier, el producto con z entre el del vector consigo mismo. Lo que sobra está en W ortogonal.",
       "texto_pantalla": "Proyección ortogonal",
       "prompt_visual": "flashlight shadow projection",
       "emocion": "entusiasmo",
@@ -175,7 +175,7 @@
     {
       "id": 6,
       "tipo": "ejemplo",
-      "texto_narracion": "Con z igual a uno cero cero, la proyección es un tercio, menos un tercio, un tercio. Lo que sobra es menos un tercio por el vector de W ortogonal. Todo cuadra.",
+      "texto_narracion": "Con z igual a uno cero cero, la proyección es un tercio, menos un tercio, un tercio. Lo que sobra es menos un tercio por el vector de W ortogonal. Cuadra.",
       "texto_pantalla": "Todo cuadra",
       "prompt_visual": "gears fitting perfectly",
       "emocion": "sorpresa",
@@ -209,13 +209,13 @@
     {
       "id": 7,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: W ortogonal, producto cero con la base de W. Proyección, solo con base ortogonal. Y lo que sobra tiene que caer en W ortogonal.",
+      "texto_narracion": "Para el examen: lo que sobra al proyectar tiene que caer en W ortogonal. Si no, revisa.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
-        "ortogonal",
-        "sobra"
+        "sobra",
+        "ortogonal"
       ],
       "tarjeta": {
         "titulo": "Resumen",

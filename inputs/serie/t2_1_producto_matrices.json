@@ -191,13 +191,12 @@
     {
       "id": 5,
       "tipo": "ejemplo",
-      "texto_narracion": "Consecuencia trampa: a más b al cuadrado ya no es a cuadrado más dos a b más b cuadrado. Es A cuadrado más A B más B A más B cuadrado, porque A B y B A no se juntan.",
+      "texto_narracion": "Consecuencia trampa: a más b al cuadrado ya no es a cuadrado más dos a b más b cuadrado. Es A cuadrado más A B más B A más B cuadrado.",
       "texto_pantalla": "(A+B)² ≠ A²+2AB+B²",
       "prompt_visual": "trap warning sign",
       "emocion": "serio",
       "palabras_clave": [
-        "trampa",
-        "juntan"
+        "trampa"
       ],
       "tarjeta": {
         "titulo": "¡Trampa!",
@@ -231,7 +230,7 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: fila por columna, comprueba las medidas antes de empezar, y nunca cambies el orden de un producto de matrices sin pensarlo dos veces.",
+      "texto_narracion": "Para el examen: fila por columna, mira las medidas y nunca cambies el orden.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",

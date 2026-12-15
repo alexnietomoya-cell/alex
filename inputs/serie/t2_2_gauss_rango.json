@@ -245,13 +245,13 @@
     {
       "id": 6,
       "tipo": "resumen",
-      "texto_narracion": "Para el examen: escribe cada operación que haces, tipo f dos menos dos f uno, porque sin justificar no puntúa. Y si hay un parámetro, no dividas por él sin separar casos.",
+      "texto_narracion": "Para el examen: escribe cada operación, y con parámetros, separa casos antes de dividir.",
       "texto_pantalla": "Para el examen",
       "prompt_visual": "notebook study desk top view",
       "emocion": "calma",
       "palabras_clave": [
-        "justificar",
-        "parámetro"
+        "operación",
+        "casos"
       ],
       "tarjeta": {
         "titulo": "Resumen",
