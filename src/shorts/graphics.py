@@ -2,6 +2,8 @@
 Todo se dibuja con Pillow en RGBA y se cachea, para que cada fotograma solo componga."""
 from __future__ import annotations
 
+import re
+
 import math
 from functools import lru_cache
 from pathlib import Path
@@ -93,12 +95,24 @@ def wrap(text: str, fnt, max_w: int) -> list[str]:
     return lines
 
 
+_MATHY = re.compile(r"[\[\]()=+\-*/^_∈∩∪⊂⊆ℝℂℕℤ⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉λ·|]|\d")
+
+
+def smart_upper(text: str) -> str:
+    """Mayúsculas para impacto, pero sin romper la notación: ℝ₂[x], v₁, A^-1, dim(V)…"""
+    out = []
+    for tok in re.split(r"(\s+)", text):
+        out.append(tok if (_MATHY.search(tok) or len(tok) == 1) else tok.upper())
+    return "".join(out)
+
+
+
 def headline(text: str, cfg: RenderConfig, accent=(255, 230, 0), big: bool = False) -> Image.Image:
     """Texto clave de la escena (texto_pantalla) dentro de una píldora de color."""
     s = cfg.width / 1080
     fs = 100 if big else 78
     fnt = font(cfg.font_path, int(fs * s))
-    lines = wrap(text.upper(), fnt, int(cfg.width * 0.84))
+    lines = wrap(smart_upper(text), fnt, int(cfg.width * 0.84))
     lh = int(fs * 1.18 * s)
     tw = int(max(text_len(l, fnt) for l in lines))
     padx, pady = int(40 * s), int(26 * s)
@@ -118,7 +132,7 @@ def subtitle(words: list[str], active: int, keywords: set[int], cfg: RenderConfi
     big = font(cfg.font_path, int(size * 1.12))
     stroke = max(4, size // 11)
     space = fnt.getlength(" ")
-    words = [w.upper().rstrip(".,;:") or w.upper() for w in words]
+    words = [smart_upper(w).rstrip(".,;:") or smart_upper(w) for w in words]
     fonts = [big if i == active else fnt for i in range(len(words))]
     widths = [f.getlength(w) for f, w in zip(fonts, words)]
     # 2 líneas si no cabe
@@ -165,7 +179,7 @@ def card(title: str, points: list[str], visible: int, cfg: RenderConfig) -> Imag
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(40 * s), fill=(12, 12, 22, 215), outline=(255, 230, 0, 255), width=max(3, int(6 * s)))
-    d.text((pad, pad - int(6 * s)), title.upper(), font=tf, fill=(255, 230, 0))
+    d.text((pad, pad - int(6 * s)), smart_upper(title), font=tf, fill=(255, 230, 0))
     for i, p in enumerate(points[:visible]):
         y = pad + int(84 * s) + i * lh
         fnt = pf
@@ -294,7 +308,7 @@ def popup(g, cfg: RenderConfig) -> Image.Image:
         col = (57, 230, 90) if ok else (255, 70, 70)
         r = int(78 * s)
         tf = font(cfg.font_path, int(70 * s))
-        txt = (g.texto or "").upper()
+        txt = smart_upper(g.texto or "")
         tw = int(text_len(txt, tf)) if txt else 0
         w = r * 2 + (tw + int(50 * s) if txt else 0) + int(40 * s)
         img = Image.new("RGBA", (w, r * 2 + int(40 * s)), (0, 0, 0, 0))
@@ -313,7 +327,7 @@ def popup(g, cfg: RenderConfig) -> Image.Image:
         return with_shadow(img, int(8 * s), int(10 * s))
     if g.tipo == "texto":
         tf = font(cfg.font_path, int(120 * s))
-        txt = (g.texto or "").upper()
+        txt = smart_upper(g.texto or "")
         lines = wrap(txt, tf, int(cfg.width * 0.86))
         lh = int(tf.size * 1.1)
         w = int(max(text_len(l, tf) for l in lines)) + int(40 * s)
