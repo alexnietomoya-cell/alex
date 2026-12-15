@@ -6,6 +6,7 @@ python-dotenv>=1.0
 pydantic>=2.6
 requests>=2.31
 pypdf>=4
+reportlab>=4            # PDF del calendario de publicación (tools/publicar.py)
 # Opcionales:
 # anthropic>=0.70        # generar guiones con Claude (API de pago)
 # faster-whisper>=1.0    # tiempos por palabra para TTS que no los dan (OpenAI)

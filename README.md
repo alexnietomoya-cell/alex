@@ -98,3 +98,17 @@ símbolos en `texto_pantalla` / `tarjeta` ("ℝⁿ").
 - Usa material con licencia para fondos de vídeo (el gameplay suele tener copyright).
 
 Fuentes incluidas: Inter (OFL) y DejaVu Sans (licencia libre), ver `assets/fonts/`.
+
+## Publicar en TikTok e Instagram
+
+`tools/publicar.py` planifica la serie y deja cada día listo para programar (no publica solo: TikTok deja en privado lo que sube una app no auditada y la API de Instagram pide cuenta profesional y app de Meta).
+
+```bash
+python tools/publicar.py calendario --inicio 2026-12-19 --examen 2027-01-18   # fechas + PDF + .ics
+python tools/publicar.py renderizar --tema 1 2     # renderiza lo que falte en output/serie/
+python tools/publicar.py estado                    # qué está hecho y qué urge
+python tools/publicar.py preparar                  # output/publicar/<fecha>_<hora>_<id>/ con vídeo, textos y portada
+python tools/publicar.py hoy                       # textos de hoy (copia el de TikTok al portapapeles en Windows)
+```
+
+Textos, ganchos y hashtags de cada short: `publicacion/shorts.json`. Programa en TikTok Studio (hasta 30 días antes) y en Meta Business Suite; `publicacion/calendario_publicacion.ics` se importa en Google Calendar con un aviso 30 min antes.

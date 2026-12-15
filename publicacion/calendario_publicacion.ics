@@ -1,0 +1,384 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Algebra Armada//publicar//ES
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:STANDARD
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:algebra-armada-1.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261219T120000
+DTEND;TZID=Europe/Madrid:20261219T123000
+SUMMARY:Short 1.1 · Independencia lineal
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-1.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261220T120000
+DTEND;TZID=Europe/Madrid:20261220T123000
+SUMMARY:Short 1.2 · ¿Qué es un espacio vectorial?
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-1.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261221T193000
+DTEND;TZID=Europe/Madrid:20261221T200000
+SUMMARY:Short 1.3 · Generadores, bases y dimensión
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-1.4@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261222T193000
+DTEND;TZID=Europe/Madrid:20261222T200000
+SUMMARY:Short 1.4 · Rango y el truco de r y s
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-1.5@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261223T193000
+DTEND;TZID=Europe/Madrid:20261223T200000
+SUMMARY:Short 1.5 · Subespacios y Grassmann
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-2.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261224T120000
+DTEND;TZID=Europe/Madrid:20261224T123000
+SUMMARY:Short 2.1 · Producto de matrices
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-2.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261225T120000
+DTEND;TZID=Europe/Madrid:20261225T123000
+SUMMARY:Short 2.2 · Gauss y rango de una matriz
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-2.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261226T120000
+DTEND;TZID=Europe/Madrid:20261226T123000
+SUMMARY:Short 2.3 · Rouché-Frobenius
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-2.4@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261227T120000
+DTEND;TZID=Europe/Madrid:20261227T123000
+SUMMARY:Short 2.4 · Inversa por Gauss-Jordan
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-3.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261228T193000
+DTEND;TZID=Europe/Madrid:20261228T200000
+SUMMARY:Short 3.1 · El determinante es un área
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-3.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261229T193000
+DTEND;TZID=Europe/Madrid:20261229T200000
+SUMMARY:Short 3.2 · Calcular determinantes sin sufrir
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-3.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261230T193000
+DTEND;TZID=Europe/Madrid:20261230T200000
+SUMMARY:Short 3.3 · Vandermonde y bloques
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-3.4@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20261231T120000
+DTEND;TZID=Europe/Madrid:20261231T123000
+SUMMARY:Short 3.4 · Cramer, inversa y menores
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-4.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270101T120000
+DTEND;TZID=Europe/Madrid:20270101T123000
+SUMMARY:Short 4.1 · ¿Es lineal o te engaña?
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-4.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270102T120000
+DTEND;TZID=Europe/Madrid:20270102T123000
+SUMMARY:Short 4.2 · Núcleo, imagen y dimensión
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-4.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270103T120000
+DTEND;TZID=Europe/Madrid:20270103T123000
+SUMMARY:Short 4.3 · La matriz de una aplicación lineal
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-4.4@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270104T193000
+DTEND;TZID=Europe/Madrid:20270104T200000
+SUMMARY:Short 4.4 · Cambio de base
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-5.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270105T193000
+DTEND;TZID=Europe/Madrid:20270105T200000
+SUMMARY:Short 5.1 · Formas bilineales
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-5.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270106T120000
+DTEND;TZID=Europe/Madrid:20270106T123000
+SUMMARY:Short 5.2 · ¿Es un producto escalar?
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-5.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270107T193000
+DTEND;TZID=Europe/Madrid:20270107T200000
+SUMMARY:Short 5.3 · Gram-Schmidt
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-5.4@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270108T193000
+DTEND;TZID=Europe/Madrid:20270108T200000
+SUMMARY:Short 5.4 · Ortogonal y proyección
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-6.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270109T120000
+DTEND;TZID=Europe/Madrid:20270109T123000
+SUMMARY:Short 6.1 · Valores y vectores propios
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-6.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270110T120000
+DTEND;TZID=Europe/Madrid:20270110T123000
+SUMMARY:Short 6.2 · ¿Diagonaliza o no?
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-6.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270111T193000
+DTEND;TZID=Europe/Madrid:20270111T200000
+SUMMARY:Short 6.3 · Potencias con diagonalización
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-6.4@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270112T193000
+DTEND;TZID=Europe/Madrid:20270112T200000
+SUMMARY:Short 6.4 · Cayley-Hamilton
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-7.1@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270113T193000
+DTEND;TZID=Europe/Madrid:20270113T200000
+SUMMARY:Short 7.1 · Tipos de operadores
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-7.2@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270114T193000
+DTEND;TZID=Europe/Madrid:20270114T200000
+SUMMARY:Short 7.2 · Teorema espectral
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:algebra-armada-7.3@publicar
+DTSTAMP:20261215T172146Z
+DTSTART;TZID=Europe/Madrid:20270115T193000
+DTEND;TZID=Europe/Madrid:20270115T200000
+SUMMARY:Short 7.3 · El problema de 4 puntos
+DESCRIPTION:Sale en TikTok y Reels. Contesta los comentarios de la primera hora.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Short en 30 min
+END:VALARM
+END:VEVENT
+END:VCALENDAR
