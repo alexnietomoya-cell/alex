@@ -1,0 +1,168 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz, mat } from '/web3d/voz.js';
+import { taza, cruasan, etiqueta } from '/web3d/models.js';
+
+const V = await initVoz('v3_t3_4_cramer');
+await document.fonts.load('900 80px Inter');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.22, fov: 40, bg: [0x0b0d24, 0x1d1240] });
+floor(scene);
+
+// plano de precios: x = café (€), y = cruasán (€) -> mundo (x, 0, -y)
+const P = (x, y, h = 0.02) => new THREE.Vector3(x, h, -y);
+
+// ejes
+const ax = arrow(scene, 0xffffff, { r: 0.03, glow: 0.25 }), ay = arrow(scene, 0xffffff, { r: 0.03, glow: 0.25 });
+const lx = label(scene, 'café €', { color: '#ffd400', size: 0.6 }), ly = label(scene, 'cruasán €', { color: '#39ff6a', size: 0.6 });
+const ticks = [];
+for (let i = 1; i <= 4; i++) { const a = label(scene, String(i), { size: 0.5 }); a.sprite.position.copy(P(i, -0.45, 0.05)); ticks.push(a); }
+for (let i = 1; i <= 3; i++) { const a = label(scene, String(i), { size: 0.5 }); a.sprite.position.copy(P(-0.45, i, 0.05)); ticks.push(a); }
+
+// rectas de las dos pistas
+const L1 = tube(scene, COL.amarillo, 0.05, { glow: 0.8 }), L2 = tube(scene, COL.verde, 0.05, { glow: 0.8 });
+const t1 = label(scene, 'café + cruasán = 3', { color: '#ffd400', size: 0.3 }), t2 = label(scene, 'café + 2 cruasán = 4', { color: '#39ff6a', size: 0.3 });
+
+// solución
+const dot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 32, 20), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.2 }));
+scene.add(dot);
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.26, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, side: THREE.DoubleSide }));
+ring.rotation.x = -Math.PI / 2; scene.add(ring);
+const dx = tube(scene, 0xffffff, 0.012, { glow: 0.5, opacity: 0.7 }), dy = tube(scene, 0xffffff, 0.012, { glow: 0.5, opacity: 0.7 });
+
+// paralelogramo de columnas (det = área)
+const pgGeo = new THREE.BufferGeometry(); pgGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); pgGeo.setIndex([0, 1, 2, 0, 2, 3]);
+const pgMat = new THREE.MeshStandardMaterial({ color: 0x8a5cff, emissive: 0x5a2fd0, emissiveIntensity: 0.6, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+const pg = new THREE.Mesh(pgGeo, pgMat); scene.add(pg);
+const c1 = arrow(scene, COL.amarillo, { r: 0.05 }), c2 = arrow(scene, COL.verde, { r: 0.05 });
+const areaLbl = label(scene, 'área 1', { size: 0.5 });
+const pgE = [0, 1, 2, 3].map(() => tube(scene, 0xcbb8ff, 0.02, { glow: 0.6 }));
+
+// mesa de cafetería con la taza y el cruasán (gancho y final)
+const TB = new THREE.Vector3(-3.4, 0, 1.6), TOP = 1.05;
+const wood = new THREE.MeshPhysicalMaterial({ color: 0x8a5a33, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+const metal = new THREE.MeshStandardMaterial({ color: 0x2a2a33, metalness: 0.8, roughness: 0.3 });
+const table = new THREE.Group();
+const top = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.07, 64), wood); top.position.y = TOP - 0.035; table.add(top);
+const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, TOP, 20), metal); leg.position.y = TOP / 2; table.add(leg);
+const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.05, 40), metal); foot.position.y = 0.025; table.add(foot);
+table.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+table.position.copy(TB); scene.add(table);
+const cup = taza(); scene.add(cup);
+const cro = cruasan(); scene.add(cro);
+const pr2 = label(scene, '2 €', { color: '#ffd400', size: 0.6 }), pr1 = label(scene, '1 €', { color: '#39ff6a', size: 0.6 });
+const tagC = etiqueta('? €'), tagR = etiqueta('? €', { bg: '#39ff6a' }); scene.add(tagC.mesh, tagR.mesh);
+
+const hb = (t, a) => easeOutBack(seg(t, a, a + 0.5));
+const tw = { tres: w(1, 'tres'), cuatro: w(1, 'cuatro'), cuanto: w(1, 'cuanto') };
+const s2 = { tabla: w(2, 'tabla'), r1: w(2, 'uno', 0), r2: w(2, 'uno', 2), det: w(2, 'determinante'), p1: w(2, 'por', 0), m: w(2, 'menos'), r: w(2, 'uno', 6) };
+const s3 = { cambia: w(3, 'cambia'), prec: w(3, 'precios'), p1: w(3, 'por', 1), m: w(3, 'menos'), r: w(3, 'dos', 2) };
+const s4 = { dos: w(4, 'dos', 0), vale: w(4, 'vale'), cro: w(4, 'cruasan'), euro: w(4, 'euro', 1) };
+const s5 = { cero: w(5, 'cero'), no: w(5, 'no', 0) };
+
+const reveal = (t, a, html) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">${html}</span>`;
+V.set({
+  pregunta: '¿CUÁNTO VALE <em>CADA UNO</em>?',
+  castor: [{ a: 0, b: 2.4, expr: 'sorpresa', big: true }, { a: S(5), b: E(5), expr: 'serio', big: true },
+           { a: S(6) - 0.1, b: V.dur - 0.3, expr: 'feliz', big: true }, { a: 2.7, b: S(5) - 0.4, expr: 'neutral' }],
+  cards: [
+    { a: w(1, 'cafe', 0), b: S(2) - 0.1, html: '<span class="yel">café</span> + <span class="grn">cruasán</span> = 3 €' },
+    { a: w(1, 'cafe', 1), b: S(2) - 0.1, top: 560, html: '<span class="yel">café</span> + 2 <span class="grn">cruasán</span> = 4 €' },
+    { a: s2.tabla, b: S(3) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = 'A = ' + mat([[reveal(t, s2.r1, '1'), reveal(t, s2.r1, '1')], [reveal(t, s2.r2, '1'), reveal(t, s2.r2, '2')]], { '0,0': 'yel', '1,0': 'yel', '0,1': 'grn', '1,1': 'grn' }); } },
+    { a: s2.det, b: S(3) - 0.1, top: 640, sfx: null, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="s">determinante</span>' + reveal(t, s2.p1 - 0.2, '1·2') + reveal(t, s2.m, ' − 1·1') + reveal(t, s2.r, ' = <span class="yel">1</span>'); } },
+    { a: s3.cambia, b: S(4) - 0.1, html: '', live: (el, t) => {
+        const k = t >= s3.prec;
+        el.innerHTML = mat([[k ? '3' : '1', '1'], [k ? '4' : '1', '2']], { '0,0': k ? 'red' : 'yel', '1,0': k ? 'red' : 'yel', '0,1': 'grn', '1,1': 'grn' }) +
+          (k ? '<span class="s" style="display:inline;margin-left:14px">← precios</span>' : ''); } },
+    { a: s3.p1 - 0.2, b: S(4) - 0.1, top: 640, sfx: null, html: '', live: (el, t) => {
+        el.innerHTML = reveal(t, s3.p1 - 0.2, '3·2') + reveal(t, s3.m, ' − 1·4') + reveal(t, s3.r, ' = <span class="red">2</span>'); } },
+    { a: s4.dos, b: S(5) - 0.1, html: '<span class="yel">café</span> = <span class="red">2</span> / <span class="yel">1</span> = <span class="yel">2 €</span>' },
+    { a: s4.cro, b: S(5) - 0.1, top: 560, html: '<span class="grn">cruasán</span> = 3 − 2 = <span class="grn">1 €</span>' },
+    { a: s5.cero - 0.1, b: S(6) - 0.1, html: '<span class="red">det = 0</span> → sin precio único', sfx: 'impact' },
+  ],
+  tags: [{ a: S(5), b: S(5) + 1.4, text: '⚠ OJO' }],
+  flashes: [{ t: s5.cero, color: 'rgba(255,40,70,.5)' }, { t: s4.vale, color: 'rgba(255,212,0,.45)' }],
+});
+V.sfx(tw.tres, 'whoosh', 0.4); V.sfx(tw.cuatro, 'whoosh', 0.4); V.sfx(s4.vale, 'ding', 0.8); V.sfx(s4.cro, 'ding', 0.7); V.sfx(s3.prec, 'whoosh', 0.5);
+
+const OV = { tgt: [2.15, 0, -1.95], r: 14.0, az: 0.1, el: 1.0 };
+const TBV = { tgt: [TB.x + 0.05, TOP + 0.95, TB.z + 0.1], r: 4.8, az: 0.25, el: 0.24 };
+const CAM = [
+  { ...TBV },
+  { t: tw.tres - 0.5, dur: 2.0, ...OV },
+  { t: S(2), dur: 1.4, tgt: [1.15, 0, -1.6], r: 11.0, az: 0.08, el: 1.1 },
+  { t: s3.prec, dur: 1.4, tgt: [2.1, 0, -3.0], r: 15.0, az: 0.06, el: 1.12 },
+  { t: S(4) - 0.2, dur: 1.4, ...OV },
+  { t: s4.cro + 0.2, dur: 1.5, ...TBV, az: 0.2 },
+  { t: S(5), dur: 1.5, tgt: [2.05, 0, -1.9], r: 13.5, az: -0.05, el: 1.0 },
+  { t: E(5) - 0.1, dur: 1.0, ...TBV, az: 0.1 },
+];
+
+const lineEnds = (t) => {
+  const k = easeInOut(seg(t, s5.no - 1.2, s5.cero));   // en el "ojo" la verde pasa a ser paralela
+  return { a1: P(-0.4, 3.4), b1: P(3.4, -0.4), a2: P(-0.4, 2.2), b2: P(lerp(4.4, 2.4, k), lerp(-0.2, -0.4, k)), par: k };
+};
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.06 * Math.sin(t * 0.35) });
+  // ejes (se atenúan mientras se ve el paralelogramo)
+  const pgOn = clamp(seg(t, S(2) + 0.2, S(2) + 0.8)) * (1 - seg(t, S(4) - 0.4, S(4) + 0.2));
+  ax.set(P(0, 0), P(4.6, 0)); ay.set(P(0, 0), P(0, 3.8));
+  lx.sprite.position.copy(P(4.0, 0.45, 0.3)); ly.sprite.position.copy(P(0.9, 3.9, 0.3));
+  const axO = 1 - 0.85 * pgOn; [lx, ly, ...ticks].forEach(l => (l.mat.opacity = axO));
+  // rectas
+  const le = lineEnds(t);
+  const g1 = easeOut(seg(t, tw.tres - 0.1, tw.tres + 0.9)), g2 = easeOut(seg(t, tw.cuatro - 0.1, tw.cuatro + 0.9));
+  L1.set(le.a1, le.a1.clone().lerp(le.b1, g1)); L2.set(le.a2, le.a2.clone().lerp(le.b2, g2));
+  const lo = 1 - 0.85 * pgOn;
+  L1.mat.opacity = L2.mat.opacity = lo; L1.mat.transparent = L2.mat.transparent = true;
+  L1.mat.emissiveIntensity = 0.9 + 1.4 * (seg(t, s2.r1, s2.r1 + 0.2) - seg(t, s2.r2, s2.r2 + 0.2)) * (pgOn < 0.5 ? 1 : 0);
+  L2.mat.color.setHex(le.par > 0.5 ? COL.rojo : COL.verde); L2.mat.emissive.setHex(le.par > 0.5 ? COL.rojo : COL.verde);
+  t1.sprite.position.copy(P(0.25, 3.05, 0.35)); t2.sprite.position.copy(le.a2.clone().lerp(le.b2, 0.82).add(new THREE.Vector3(0.2, 0.35, 0.55)));
+  t1.mat.opacity = 0; t2.mat.opacity = 0;
+  // solución (2,1)
+  const sOn = easeOutBack(seg(t, s4.vale - 0.1, s4.vale + 0.4)) * (1 - seg(t, s5.no - 1.0, s5.no - 0.4));
+  dot.position.copy(P(2, 1, 0.13)); dot.scale.setScalar(Math.max(1e-3, sOn));
+  ring.position.copy(P(2, 1, 0.03)); const rp = ((t - s4.vale) % 1.2) / 1.2; ring.scale.setScalar(sOn > 0.01 ? 1 + 2.2 * rp : 1e-3); ring.material.opacity = (1 - rp) * sOn;
+  const dOn = clamp(seg(t, s4.vale + 0.2, s4.vale + 0.7)) * (sOn > 0.01 ? 1 : 0);
+  dx.set(P(2, 1), P(2, 1 - dOn)); dy.set(P(2, 1), P(2 - 2 * dOn, 1)); dx.mesh.visible = dy.mesh.visible = dOn > 0.01;
+  // paralelogramo
+  const k3 = easeInOut(seg(t, s3.prec, s3.prec + 1.0));
+  const u = new THREE.Vector2(lerp(1, 3, k3), lerp(1, 4, k3)), v = new THREE.Vector2(1, 2);
+  const pts = [P(0, 0, 0.03), P(u.x, u.y, 0.03), P(u.x + v.x, u.y + v.y, 0.03), P(v.x, v.y, 0.03)];
+  const pos = pgGeo.attributes.position; pts.forEach((p, i) => pos.setXYZ(i, p.x, p.y, p.z)); pos.needsUpdate = true; pgGeo.computeVertexNormals();
+  pg.visible = pgOn > 0.01; pgMat.opacity = 0.5 * pgOn;
+  pgMat.color.setHex(k3 > 0.5 ? 0xff4d5e : 0x8a5cff); pgMat.emissive.setHex(k3 > 0.5 ? 0xa01a2a : 0x5a2fd0);
+  pgE.forEach((e, i) => { e.set(pts[i], pts[(i + 1) % 4]); e.mesh.visible = pgOn > 0.05; e.mat.opacity = pgOn; e.mat.transparent = true; });
+  c1.set(P(0, 0, 0.06), P(u.x, u.y, 0.06), pgOn); c2.set(P(0, 0, 0.06), P(v.x, v.y, 0.06), pgOn);
+  c1.group.visible = c2.group.visible = pgOn > 0.02;
+  areaLbl.set(k3 > 0.5 ? 'área 2' : 'área 1', k3 > 0.5 ? '#ff4d5e' : '#ffffff');
+  areaLbl.sprite.position.copy(P((u.x + v.x) / 2, (u.y + v.y) / 2, 0.6)); areaLbl.mat.opacity = pgOn * clamp(seg(t, s2.det, s2.det + 0.3));
+  // taza y cruasán sobre la mesa (caen al empezar)
+  const drop = easeOutBack(seg(t, 0.0, 0.55)), drop2 = easeOutBack(seg(t, 0.2, 0.75));
+  cup.position.set(TB.x - 0.42, TOP + (1 - drop) * 0.7, TB.z + 0.1); cro.position.set(TB.x + 0.45, TOP + (1 - drop2) * 0.7, TB.z + 0.25);
+  cup.rotation.y = 0.6 + 0.1 * Math.sin(t * 0.8); cro.rotation.y = -0.5;
+  cup.scale.setScalar(0.9); cro.scale.setScalar(0.95);
+  tagC.mesh.position.copy(cup.position).add(new THREE.Vector3(0, 0.95 + 0.04 * Math.sin(t * 3), 0)); tagC.mesh.quaternion.copy(camera.quaternion);
+  tagR.mesh.position.copy(cro.position).add(new THREE.Vector3(0, 0.8 + 0.04 * Math.sin(t * 3 + 1), 0)); tagR.mesh.quaternion.copy(camera.quaternion);
+  const known = t >= s4.cro && t < S(5) + 0.3 || t >= S(6) - 0.2;
+  tagC.set(known ? '2 €' : '? €'); tagR.set(known ? '1 €' : '? €');
+  tagC.mesh.scale.setScalar(Math.max(1e-3, hb(t, 0.5)) * (1 + 0.25 * Math.max(0, 1 - Math.abs(t - s4.cro - 0.9) * 3)));
+  tagR.mesh.scale.setScalar(Math.max(1e-3, hb(t, 0.7)) * (1 + 0.25 * Math.max(0, 1 - Math.abs(t - s4.cro - 1.1) * 3)));
+  // precios en los ejes
+  pr2.sprite.position.copy(P(2.45, 0.4, 0.25)); pr1.sprite.position.copy(P(0.55, 1.35, 0.25));
+  pr2.mat.opacity = pr1.mat.opacity = dOn;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>

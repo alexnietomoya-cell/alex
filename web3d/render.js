@@ -30,6 +30,8 @@ const srv = http.createServer((req, res) => {
   p.on('pageerror', e => console.error('[pageerror]', e.message));
   await p.goto(`http://127.0.0.1:${port}/${page_}`);
   await p.waitForFunction('window.ready === true', null, { timeout: 60000 });
+  const meta = await p.evaluate(() => window.SFX ? { sfx: window.SFX, silencio: window.SILENCIO || [] } : null);
+  if (meta) fs.writeFileSync(path.join(outDir, 'sfx.json'), JSON.stringify(meta));
   const t0 = Date.now();
   let done = 0;
   for (let i = from; i < Math.min(n, to); i++) {

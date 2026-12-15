@@ -1,0 +1,317 @@
+{
+ "v3_t3_4_cramer": [
+  [
+   1,
+   "sorpresa",
+   "Café más cruasán: tres euros. Café más dos cruasanes: cuatro euros. ¿Cuánto vale cada uno? Sin despejar nada."
+  ],
+  [
+   2,
+   "curiosidad",
+   "Pon los números en una tabla. Uno, uno. Uno, dos. Su determinante: uno por dos, menos uno por uno. Uno."
+  ],
+  [
+   3,
+   "calma",
+   "Ahora cambia la columna del café por los precios. Tres, uno. Cuatro, dos. Tres por dos, menos uno por cuatro. Dos."
+  ],
+  [
+   4,
+   "entusiasmo",
+   "Dos entre uno: el café vale dos euros. Y el cruasán, tres menos dos: un euro."
+  ],
+  [
+   5,
+   "serio",
+   "Ojo: si el determinante de abajo da cero, no hay un precio único. Ahí Cramer no sirve."
+  ],
+  [
+   6,
+   "divertido",
+   "Guárdalo para el examen."
+  ]
+ ],
+ "v3_t2_4_inversa": [
+  [
+   1,
+   "sorpresa",
+   "Esta matriz estira una foto. ¿Cómo la deshaces? Con su inversa. Y sale en cinco segundos."
+  ],
+  [
+   2,
+   "curiosidad",
+   "Matriz: dos, uno; uno, uno. Paso uno: intercambia los de la diagonal."
+  ],
+  [
+   3,
+   "calma",
+   "Paso dos: a los otros dos, cámbiales el signo. Menos uno y menos uno."
+  ],
+  [
+   4,
+   "calma",
+   "Paso tres: divide entre el determinante. Dos por uno, menos uno por uno: uno. Dividir entre uno no cambia nada."
+  ],
+  [
+   5,
+   "entusiasmo",
+   "Inversa: uno, menos uno; menos uno, dos. Y la foto vuelve a ser como antes."
+  ],
+  [
+   6,
+   "serio",
+   "Ojo: si el determinante es cero, no hay inversa. Ese movimiento no se puede deshacer."
+  ],
+  [
+   7,
+   "divertido",
+   "Guárdalo para el examen."
+  ]
+ ],
+ "v3_t5_2_escalar": [
+  [
+   1,
+   "sorpresa",
+   "Empujas un carrito, pero tirando un poco hacia arriba. ¿Cuánta de tu fuerza sirve de verdad?"
+  ],
+  [
+   2,
+   "curiosidad",
+   "Fuerza: tres, uno. Camino: uno, cero. Multiplica por parejas y suma. Tres por uno, más uno por cero. Tres."
+  ],
+  [
+   3,
+   "calma",
+   "Solo cuenta la parte de la fuerza que va hacia donde avanzas. Lo que tiras hacia arriba, se pierde."
+  ],
+  [
+   4,
+   "entusiasmo",
+   "Y el truco de examen: si el producto escalar da cero, son perpendiculares. Dos, uno, por uno, menos dos. Dos menos dos: cero. Noventa grados."
+  ],
+  [
+   5,
+   "serio",
+   "Ojo: el producto escalar da un número, no un vector."
+  ],
+  [
+   6,
+   "divertido",
+   "Guárdalo para el examen."
+  ]
+ ],
+ "v3_t1_1_botones": [
+  [
+   1,
+   "sorpresa",
+   "Este dron tiene tres botones. Uno sobra. ¿Cuál?"
+  ],
+  [
+   2,
+   "curiosidad",
+   "Botón A: avanza. Botón B: sube. Botón C: avanza y sube a la vez. Piénsalo."
+  ],
+  [
+   3,
+   "entusiasmo",
+   "El C. Es A más B: pulsar A y luego B te deja en el mismo sitio."
+  ],
+  [
+   4,
+   "sorpresa",
+   "Pero ojo, trampa: también puedes quitar el A, porque A es C menos B. Con dos botones cualesquiera llegas a todo."
+  ],
+  [
+   5,
+   "calma",
+   "Tres vectores en un plano siempre son dependientes. Con dos ya tienes una base."
+  ],
+  [
+   6,
+   "divertido",
+   "¿Cuál habías dicho? Comenta A, B o C."
+  ]
+ ],
+ "v3_t2_3_solucion": [
+  [
+   1,
+   "sorpresa",
+   "Un café y un cruasán: tres euros. Dos cafés y dos cruasanes: siete euros. ¿Tiene solución?"
+  ],
+  [
+   2,
+   "curiosidad",
+   "Piénsalo sin hacer ninguna cuenta."
+  ],
+  [
+   3,
+   "entusiasmo",
+   "No tiene. La segunda compra es el doble de la primera: debería costar seis, no siete."
+  ],
+  [
+   4,
+   "calma",
+   "En el examen se mira con rangos. Rango de la matriz: uno. Con los precios añadidos: dos. Si no coinciden, no hay solución."
+  ],
+  [
+   5,
+   "serio",
+   "Y si coinciden, pero son menos que las incógnitas, hay infinitas soluciones."
+  ],
+  [
+   6,
+   "divertido",
+   "¿Acertaste? Comenta sí o no."
+  ]
+ ],
+ "v3_t4_2_nulidad": [
+  [
+   1,
+   "sorpresa",
+   "El sol aplasta cada flecha contra el suelo. ¿Qué flechas tienen sombra cero?"
+  ],
+  [
+   2,
+   "curiosidad",
+   "Pista: la sombra guarda el ancho y el largo, y borra la altura. Piénsalo."
+  ],
+  [
+   3,
+   "entusiasmo",
+   "Las verticales. Un palo recto al mediodía no tiene sombra. Eso es el núcleo."
+  ],
+  [
+   4,
+   "calma",
+   "El núcleo es una recta: nulidad uno. Las sombras llenan el suelo: rango dos. Uno más dos, tres. Las dimensiones del espacio."
+  ],
+  [
+   5,
+   "divertido",
+   "¿Lo sacaste? Comenta tu respuesta."
+  ]
+ ],
+ "v3_t4_1_taxi": [
+  [
+   1,
+   "sorpresa",
+   "El taxi cobra dos euros al subir y un euro por kilómetro. ¿Es una aplicación lineal?"
+  ],
+  [
+   2,
+   "curiosidad",
+   "Es una recta. Pero piénsalo bien."
+  ],
+  [
+   3,
+   "entusiasmo",
+   "No lo es. Con cero kilómetros ya pagas dos euros, y una aplicación lineal siempre manda el cero al cero."
+  ],
+  [
+   4,
+   "calma",
+   "Compruébalo: un kilómetro, tres euros. Dos kilómetros, cuatro euros, no seis. Doble de viaje, pero no doble de precio."
+  ],
+  [
+   5,
+   "divertido",
+   "¿Te la han colado? Comenta."
+  ]
+ ],
+ "v3_t6_3_potencias": [
+  [
+   1,
+   "sorpresa",
+   "Multiplicar una matriz por sí misma cien veces. A mano, imposible. Con este truco, tres pasos."
+  ],
+  [
+   2,
+   "curiosidad",
+   "Paso uno: busca sus vectores propios. Las direcciones que la matriz solo estira."
+  ],
+  [
+   3,
+   "calma",
+   "Paso dos: en esa base, la matriz es diagonal. Por ejemplo, un dos y un uno en la diagonal, y ceros fuera."
+  ],
+  [
+   4,
+   "entusiasmo",
+   "Y una diagonal elevada a cien es facilísima: dos elevado a cien, y uno elevado a cien, que es uno."
+  ],
+  [
+   5,
+   "calma",
+   "Paso tres: vuelve a la base de antes. A elevado a cien es P, por D elevado a cien, por P inversa."
+  ],
+  [
+   6,
+   "serio",
+   "Ojo: solo funciona si la matriz es diagonalizable."
+  ],
+  [
+   7,
+   "divertido",
+   "Guárdalo para el examen."
+  ]
+ ],
+ "v3_t3_2_det4x4": [
+  [
+   1,
+   "sorpresa",
+   "Un determinante cuatro por cuatro. Dieciséis números. Te lo hago en veinte segundos."
+  ],
+  [
+   2,
+   "curiosidad",
+   "El truco: haz ceros debajo de la diagonal con Gauss, como una escalera."
+  ],
+  [
+   3,
+   "calma",
+   "Restar a una fila un múltiplo de otra no cambia el determinante."
+  ],
+  [
+   4,
+   "entusiasmo",
+   "Cuando queda triangular, multiplica la diagonal y listo. Uno, por dos, por tres, por uno. Seis."
+  ],
+  [
+   5,
+   "serio",
+   "Ojo: si intercambias dos filas, el signo cambia."
+  ],
+  [
+   6,
+   "divertido",
+   "Guárdalo para el examen."
+  ]
+ ],
+ "v3_t2_1_orden": [
+  [
+   1,
+   "sorpresa",
+   "Primero calcetines y luego zapatos. ¿Da igual el orden? Con matrices: ¿A por B es igual que B por A?"
+  ],
+  [
+   2,
+   "curiosidad",
+   "Una gira noventa grados. La otra estira el doble a lo ancho. Piénsalo."
+  ],
+  [
+   3,
+   "entusiasmo",
+   "No. Estira y luego gira: la flecha acaba midiendo dos. Gira y luego estira: sigue midiendo uno."
+  ],
+  [
+   4,
+   "calma",
+   "El producto de matrices no es conmutativo. El orden importa, como con los calcetines."
+  ],
+  [
+   5,
+   "divertido",
+   "¿Acertaste? Comenta sí o no."
+  ]
+ ]
+}

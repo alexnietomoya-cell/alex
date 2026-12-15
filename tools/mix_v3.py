@@ -22,13 +22,24 @@ from shorts import music, sfx  # noqa: E402
 from shorts.audio import SR, load_audio, mix_at, save_wav  # noqa: E402
 
 
+def _measure_i(path: Path, af: str = "anull") -> float:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"{af},ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    line = [l for l in r.stderr.splitlines() if l.strip().startswith("I:")][-1]
+    return float(line.split()[1])
+
+
 def loudnorm(src: Path, dst: Path, target: float = -14.0) -> None:
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-1:LRA=9:print_format=json",
-                        "-f", "null", "-"], capture_output=True, text=True)
-    j = json.loads(r.stderr[r.stderr.rindex("{"):])
-    f = (f"loudnorm=I={target}:TP=-1:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
-         f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f, "-ar", "48000", str(dst)], check=True)
+    """Ganancia + limitador (techo -3,3 dBFS, deja margen para el AAC) iterando hasta -14 LUFS ±0,3."""
+    gain = target - _measure_i(src)
+    lim = "alimiter=limit=0.68:attack=2:release=60:level=false"
+    for _ in range(4):
+        af = f"volume={gain:.2f}dB,{lim}"
+        err = target - _measure_i(src, af)
+        if abs(err) < 0.3:
+            break
+        gain += err
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", "48000", str(dst)], check=True)
 
 
 def main() -> None:
@@ -42,6 +53,7 @@ def main() -> None:
     ap.add_argument("--sfx", default="", help="t:nombre[:vol],...")
     ap.add_argument("--silencio", default="", help="a:b,... tramos con la música en silencio (tensión)")
     ap.add_argument("--voz", default=None, help="wav/mp3 de voz ya montado (opcional)")
+    ap.add_argument("--sfx-file", default=None, help="sfx.json de la página: [[t, nombre, vol], ...] o {sfx:[...], silencio:[[a,b]]}")
     ap.add_argument("--music-vol", type=float, default=0.5)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -63,7 +75,16 @@ def main() -> None:
     if a.voz:
         v = load_audio(a.voz)[:n]
         voice[:len(v)] = v
-        gain *= np.where(music.duck_gain(voice, 1.0, 0.35) < 1, 0.35, 1.0)[:n] if hasattr(music, "duck_gain") else 1
+        gain *= music.duck_gain(voice, 1.0, 0.3)[:n]
+    if a.sfx_file:
+        d = json.loads(Path(a.sfx_file).read_text(encoding="utf-8"))
+        evs = d["sfx"] if isinstance(d, dict) else d
+        a.sfx = ",".join(filter(None, [a.sfx] + [f"{t}:{nm}:{v}" for t, nm, v in evs]))
+        if isinstance(d, dict) and d.get("silencio"):
+            a.silencio = ",".join(filter(None, [a.silencio] + [f"{x}:{y}" for x, y in d["silencio"]]))
+            for tr in d["silencio"]:
+                i0, i1 = int(tr[0] * SR), int(tr[1] * SR)
+                gain[i0:i1] = 0
     fx = np.zeros(n, np.float32)
     for item in filter(None, a.sfx.split(",")):
         parts = item.split(":")

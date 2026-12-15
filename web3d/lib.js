@@ -109,3 +109,46 @@ export function orbit(camera, target, { radius, az, el }) {
   camera.position.set(target.x + radius * Math.cos(el) * Math.sin(az), target.y + radius * Math.sin(el), target.z + radius * Math.cos(el) * Math.cos(az));
   camera.lookAt(target);
 }
+
+// Etiqueta de texto en 3D (sprite siempre de cara a cámara). size = altura en unidades del mundo.
+// Lienzo de tamaño fijo (WebGL2 no deja cambiar el tamaño de una textura ya subida); solo se redibuja si cambia.
+export function label(scene, text, { color = '#ffffff', size = 0.35, bg = null, weight = 900 } = {}) {
+  const CW = 1536, CH = 192;
+  const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false });
+  const sp = new THREE.Sprite(mat); sp.renderOrder = 20; scene.add(sp);
+  sp.scale.set(size * CW / CH, size, 1);
+  let last = null;
+  const draw = (txt, col = color) => {
+    if (last === txt + '|' + col) return; last = txt + '|' + col;
+    g.clearRect(0, 0, CW, CH);
+    g.font = `${weight} 128px Inter`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const wpx = Math.min(CW - 8, g.measureText(txt).width + 70);
+    if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect((CW - wpx) / 2, 4, wpx, CH - 8, 40); g.fill(); }
+    g.lineWidth = 14; g.strokeStyle = 'rgba(0,0,0,.55)'; g.strokeText(txt, CW / 2, CH / 2 + 6);
+    g.fillStyle = col; g.fillText(txt, CW / 2, CH / 2 + 6);
+    tex.needsUpdate = true;
+  };
+  draw(text);
+  return { sprite: sp, mat, set: draw };
+}
+
+// Cámara por claves: keys[0] = estado inicial; cada clave siguiente {t, dur, tgt, r, az, el} es un movimiento
+// que empieza en t y dura dur (suave). Campos omitidos se mantienen. Devuelve el estado (para derivas extra).
+export function camState(t, keys, ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)) {
+  let s = { tgt: [...keys[0].tgt], r: keys[0].r, az: keys[0].az, el: keys[0].el };
+  for (let i = 1; i < keys.length; i++) {
+    const k = keys[i]; if (t < k.t) break;
+    const x = ease(Math.min(1, (t - k.t) / (k.dur || 1)));
+    const L = (a, b) => (b === undefined ? a : a + (b - a) * x);
+    s = { tgt: s.tgt.map((v, j) => L(v, k.tgt ? k.tgt[j] : undefined)), r: L(s.r, k.r), az: L(s.az, k.az), el: L(s.el, k.el) };
+  }
+  return s;
+}
+export function camKeys(camera, t, keys, drift = { az: 0, el: 0, r: 0 }) {
+  const s = camState(t, keys);
+  const tgt = new THREE.Vector3(...s.tgt);
+  orbit(camera, tgt, { radius: s.r + (drift.r || 0), az: s.az + (drift.az || 0), el: s.el + (drift.el || 0) });
+  return s;
+}

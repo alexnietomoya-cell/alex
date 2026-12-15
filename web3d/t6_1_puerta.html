@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url('/assets/fonts/Inter-Black.otf'); font-weight: 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0a0c22; font-family: Inter, sans-serif; }
+#stage { position: absolute; inset: 0; }
+.band { position: absolute; left: 60px; right: 130px; text-align: center; color: #fff; font-weight: 900; letter-spacing: -1px;
+        text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
+#title { top: 150px; font-size: 88px; line-height: 1.0; }
+#title em { font-style: normal; color: #4fb4ff; }
+#readout { top: 1250px; font-size: 120px; line-height: 1; }
+#sub { top: 1395px; font-size: 62px; }
+.red { color: #ff4d5e !important; } .blue { color: #4fb4ff !important; }
+</style>
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<div id="title" class="band">LA <em>LÍNEA</em> QUE<br>NUNCA SE MUEVE</div>
+<div id="readout" class="band"></div>
+<div id="sub" class="band"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, orbit, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+
+const { scene, camera, composer, key } = setup({ bloom: 0.32, bg: [0x0b0d24, 0x23103d] });
+key.position.set(5, 9, 7);
+floor(scene, { color: 0x1a1530 });
+
+// madera procedural: vetas en un canvas
+function woodTex() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const g = c.getContext('2d');
+  g.fillStyle = '#b0703c'; g.fillRect(0, 0, 256, 1024);
+  for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(${70 + Math.random() * 40},${35 + Math.random() * 20},15,${0.15 + Math.random() * 0.25})`;
+    g.lineWidth = 1 + Math.random() * 3; g.beginPath(); let x = Math.random() * 256; g.moveTo(x, 0);
+    for (let y = 0; y <= 1024; y += 32) { x += (Math.random() - 0.5) * 6; g.lineTo(x, y); } g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const wood = new THREE.MeshStandardMaterial({ map: woodTex(), roughness: 0.55, metalness: 0.0 });
+const woodDark = new THREE.MeshStandardMaterial({ color: 0x7a4a26, roughness: 0.5 });
+const brass = new THREE.MeshStandardMaterial({ color: 0xe8b84a, roughness: 0.22, metalness: 1.0 });
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xbdb3d9, roughness: 0.9 });
+
+const DW = 1.0, DH = 2.1, DT = 0.06;
+// pared con hueco de puerta (en el plano z = 0, la puerta abre hacia +z)
+const wall = new THREE.Group(); scene.add(wall);
+const addBox = (w, h, d, x, y, z, m, parent = scene) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; parent.add(b); return b; };
+addBox(2.2, 2.9, 0.18, -1.1 - 0.06, 1.45, -0.09, wallMat, wall);
+addBox(2.2, 2.9, 0.18, DW + 1.1 + 0.06, 1.45, -0.09, wallMat, wall);
+addBox(DW + 0.12, 2.9 - DH - 0.06, 0.18, DW / 2, DH + 0.06 + (2.9 - DH - 0.06) / 2, -0.09, wallMat, wall);
+// marco
+addBox(0.06, DH + 0.06, 0.22, -0.03, (DH + 0.06) / 2, -0.09, woodDark, wall);
+addBox(0.06, DH + 0.06, 0.22, DW + 0.03, (DH + 0.06) / 2, -0.09, woodDark, wall);
+addBox(DW + 0.12, 0.06, 0.22, DW / 2, DH + 0.03, -0.09, woodDark, wall);
+
+// puerta: pivota en x = 0 (bisagras), el grupo gira alrededor de y
+const door = new THREE.Group(); scene.add(door);
+addBox(DW - 0.01, DH - 0.01, DT, DW / 2, DH / 2, DT / 2, wood, door);
+for (const [y, h] of [[0.55, 0.75], [1.5, 0.85]]) {           // cuarterones en relieve
+  addBox(DW * 0.7, h, 0.02, DW / 2, y, DT + 0.01, wood, door);
+  for (const [w, hh, dx, dy] of [[DW * 0.72, 0.02, 0, h / 2], [DW * 0.72, 0.02, 0, -h / 2], [0.02, h, DW * 0.36, 0], [0.02, h, -DW * 0.36, 0]])
+    addBox(w, hh, 0.03, DW / 2 + dx, y + dy, DT + 0.015, woodDark, door);
+}
+const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 32, 16), brass); knob.position.set(DW - 0.12, 1.0, DT + 0.07); knob.castShadow = true; door.add(knob);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.07, 16), brass); neck.rotation.x = Math.PI / 2; neck.position.set(DW - 0.12, 1.0, DT + 0.035); door.add(neck);
+const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 32), brass); rose.rotation.x = Math.PI / 2; rose.position.set(DW - 0.12, 1.0, DT + 0.006); door.add(rose);
+for (const y of [0.3, 1.05, 1.8]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.16, 16), brass); h.position.set(0, y, DT / 2); door.add(h); }
+
+// vectores: azul en la bisagra (vector propio, no se mueve), amarillo y verde pintados en la puerta (giran)
+const aHinge = arrow(scene, COL.azul, { r: 0.04, glow: 0.7 });
+aHinge.mat.depthTest = false; aHinge.group.renderOrder = 10; aHinge.group.children.forEach(m => { m.renderOrder = 10; });
+const aX = arrow(scene, COL.amarillo, { r: 0.035 }), aD = arrow(scene, COL.verde, { r: 0.035 });
+const arcPts = [], arc = tube(scene, COL.amarillo, 0.012, { glow: 0.9, opacity: 0.5 });
+const trail = []; for (let i = 0; i < 24; i++) trail.push(tube(scene, COL.amarillo, 0.012, { glow: 0.9, opacity: 0.55 }));
+
+const T = 15;
+const angle = t => -(easeInOut(seg(t, 1.2, 4.6)) - easeInOut(seg(t, 8.6, 12.0))) * THREE.MathUtils.degToRad(105);
+const readout = document.getElementById('readout'), sub = document.getElementById('sub');
+const tgt = new THREE.Vector3(0.25, 1.4, 0.5);
+const zv = new THREE.Vector3(0, 0, 0);
+
+window.renderAt = (t) => {
+  t = t % T;
+  const a = angle(t);
+  door.rotation.y = a;
+  const z0 = DT + 0.12;
+  const P = (x, y) => new THREE.Vector3(x, y, z0).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+  const pulse = (c, w = 0.3) => 1 + 0.5 * Math.exp(-Math.pow((t - c) / w, 2));
+  aHinge.set(new THREE.Vector3(0, 0.02, 0.0), new THREE.Vector3(0, DH + 0.45, 0.0), pulse(6.0) * pulse(12.6));
+  aX.set(P(0.02, 0.7), P(DW * 0.92, 0.7), pulse(5.2, 0.25));
+  aD.set(P(0.02, 0.7), P(DW * 0.75, 1.55), pulse(5.2, 0.25));
+  // estela del extremo amarillo (arco que recorre): se ve que el vector cambia de dirección
+  const showTrail = clamp(seg(t, 1.4, 2.0)) * (1 - seg(t, 7.6, 8.4)) + clamp(seg(t, 8.8, 9.4)) * (1 - seg(t, 13.0, 13.8));
+  for (let i = 0; i < trail.length; i++) {
+    const a0 = a * i / trail.length, a1 = a * (i + 1) / trail.length;
+    const q0 = new THREE.Vector3(DW * 0.92, 0.7, z0).applyAxisAngle(new THREE.Vector3(0, 1, 0), a0);
+    const q1 = new THREE.Vector3(DW * 0.92, 0.7, z0).applyAxisAngle(new THREE.Vector3(0, 1, 0), a1);
+    trail[i].set(q0, q1); trail[i].mesh.visible = showTrail > 0.02 && Math.abs(a) > 0.02; trail[i].mat.opacity = 0.55 * showTrail;
+  }
+  arc.mesh.visible = false;
+
+  const az = -0.5 + 0.22 * Math.sin(2 * Math.PI * t / T), el = 0.1 + 0.04 * Math.cos(2 * Math.PI * t / T);
+  orbit(camera, tgt, { radius: 7.0 - 0.5 * Math.sin(Math.PI * t / T), az, el });
+
+  // un texto cada vez
+  let r = '', s = '', cls = '';
+  if (t > 2.2 && t < 5.0) { r = 'todo gira…'; cls = ''; }
+  else if (t >= 5.0 && t < 6.0) { r = 'todo gira…'; s = 'cambia de dirección'; cls = 'red'; }
+  else if (t >= 6.0 && t < 8.6) { r = 'menos esta'; cls = 'blue'; s = 'vector propio'; }
+  else if (t >= 12.2 && t < 14.6) { r = 'λ = 1'; cls = 'blue'; s = 'A·v = v'; }
+  readout.textContent = r; readout.className = 'band ' + (cls === 'red' ? '' : cls);
+  sub.textContent = s; sub.className = 'band ' + (cls === 'red' ? 'red' : '');
+  const bump = Math.max(...[2.2, 6.0, 12.2].map(c => Math.exp(-Math.pow((t - c) / 0.15, 2))));
+  readout.style.transform = `scale(${1 + 0.2 * bump})`;
+  aHinge.mat.emissiveIntensity = 0.7 + 1.6 * Math.max(clamp(seg(t, 5.8, 6.3)) * (1 - seg(t, 8.4, 9.0)), clamp(seg(t, 12.0, 12.4)) * (1 - seg(t, 14.4, 14.9)));
+  composer.render();
+  return true;
+};
+await document.fonts.load('900 80px Inter');
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
