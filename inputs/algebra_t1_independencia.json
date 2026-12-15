@@ -1,0 +1,92 @@
+{
+  "titulo": "Independencia lineal en 60 segundos",
+  "tema": "Álgebra Lineal · Tema 1: combinación lineal e independencia lineal",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Te dan tres vectores en el plano. Sin hacer ni una cuenta, ya sabes que uno sobra. ¿Por qué?",
+      "texto_pantalla": "3 vectores en el plano = 1 sobra",
+      "prompt_visual": "arrows blackboard mathematics",
+      "emocion": "sorpresa",
+      "palabras_clave": ["sobra", "cuenta"],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {"nombre": "u", "x": 2, "y": 0, "color": "amarillo"},
+          {"nombre": "w", "x": 0, "y": 2, "color": "verde"},
+          {"nombre": "z", "x": 1.5, "y": 1.5, "color": "rojo"}
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Primero, combinación lineal. Coges unos vectores, los estiras multiplicándolos por números y los sumas. Como una receta: dos de u, más uno de w.",
+      "texto_pantalla": "Combinación lineal",
+      "prompt_visual": "recipe ingredients kitchen",
+      "emocion": "curiosidad",
+      "palabras_clave": ["estiras", "sumas", "receta"],
+      "tarjeta": {"titulo": "Combinación lineal", "puntos": ["v = a·u + b·w", "a, b ∈ ℝ"]},
+      "diagrama": {
+        "vectores": [
+          {"nombre": "u", "x": 1, "y": 0, "color": "gris"},
+          {"nombre": "w", "x": 0, "y": 1, "color": "gris"},
+          {"nombre": "2u", "x": 2, "y": 0, "color": "amarillo"},
+          {"nombre": "w ", "x": 0, "y": 1, "desde": "2u", "color": "verde"},
+          {"nombre": "v = 2u + w", "x": 2, "y": 1, "color": "blanco", "discontinuo": true}
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un conjunto es linealmente independiente si ningún vector se puede fabricar con los demás. Todos son imprescindibles. La única forma de que la combinación dé el vector cero es con todos los números a cero.",
+      "texto_pantalla": "Independiente: ninguno sobra",
+      "prompt_visual": "team puzzle pieces",
+      "emocion": "entusiasmo",
+      "palabras_clave": ["independiente", "imprescindibles", "cero"],
+      "tarjeta": {"titulo": "Lin. independiente", "puntos": ["a·u + b·w = 0", "→ a = b = 0"]},
+      "diagrama": null
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Si alguno sí se puede fabricar con los otros, es dependiente. Ese vector es redundante y lo puedes quitar sin perder información. Como el amigo que solo repite lo que dicen los demás.",
+      "texto_pantalla": "Dependiente: uno es copia",
+      "prompt_visual": "parrot repeating",
+      "emocion": "divertido",
+      "palabras_clave": ["dependiente", "redundante", "repite"],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {"nombre": "u", "x": 2, "y": 0, "color": "amarillo"},
+          {"nombre": "w", "x": 0, "y": 2, "color": "verde"},
+          {"nombre": "z = u + w", "x": 2, "y": 2, "color": "rojo", "discontinuo": true}
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Dos trampas de examen. Si el conjunto tiene el vector cero, es dependiente, siempre. Y en erre dos caben como mucho dos vectores independientes. En erre ene, como mucho ene.",
+      "texto_pantalla": "¡TRAMPA DE EXAMEN!",
+      "prompt_visual": "student exam stress",
+      "emocion": "serio",
+      "palabras_clave": ["cero", "siempre", "mucho"],
+      "tarjeta": {"titulo": "Trampas", "puntos": ["0 ∈ S → dependiente", "En ℝⁿ: máx. n indep."]},
+      "diagrama": null
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen quédate con esto. Combinación lineal: estirar y sumar. Independiente: ninguno sobra. Dependiente: al menos uno es combinación de los otros. Guárdalo, que en el siguiente vemos las bases.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": ["examen", "sobra", "bases"],
+      "tarjeta": {"titulo": "Resumen", "puntos": ["C. L.: a·u + b·w", "Indep.: ninguno sobra", "Dep.: uno es C. L."]},
+      "diagrama": null
+    }
+  ]
+}

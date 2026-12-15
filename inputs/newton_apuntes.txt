@@ -1,0 +1,12 @@
+LEYES DE NEWTON (apuntes de ejemplo)
+
+1ª Ley (inercia): todo cuerpo permanece en reposo o en movimiento rectilíneo uniforme
+mientras la fuerza neta que actúa sobre él sea nula.
+
+2ª Ley (principio fundamental de la dinámica): la fuerza neta sobre un cuerpo es igual
+al producto de su masa por su aceleración, F = m·a. La aceleración tiene la dirección
+y el sentido de la fuerza neta.
+
+3ª Ley (acción y reacción): si un cuerpo A ejerce una fuerza sobre B, B ejerce sobre A
+una fuerza de igual módulo y dirección pero sentido contrario. Las dos fuerzas actúan
+sobre cuerpos distintos, por eso no se anulan entre sí.

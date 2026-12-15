@@ -1,0 +1,12 @@
+moviepy>=2.1,<3
+numpy>=1.26
+pillow>=10
+edge-tts>=7.0
+python-dotenv>=1.0
+pydantic>=2.6
+requests>=2.31
+pypdf>=4
+# Opcionales:
+# anthropic>=0.70        # generar guiones con Claude (API de pago)
+# faster-whisper>=1.0    # tiempos por palabra para TTS que no los dan (OpenAI)
+# openai>=1.50           # TTS de OpenAI (de pago)

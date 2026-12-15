@@ -1,0 +1,230 @@
+"""Orquestador: guion -> voz por escena -> línea de tiempo -> audio mezclado -> vídeo."""
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from . import sfx
+from .audio import SR, envelope, load_audio, mix_at, save_wav
+from .backgrounds import KenBurns, VideoBackground, scene_background
+from .config import RenderConfig
+from .graphics import VectorDiagram, card, ease_out_back, formula_strip, headline, subtitle
+from .mascot import load_mascot
+from .schema import Escena, Guion
+from .subtitles import Chunk, estimate_words, make_chunks, whisper_words
+from .tts import get_provider
+from .tts.base import Word
+
+LEAD_IN = 0.15
+TAIL = 0.9
+
+
+@dataclass
+class SceneTiming:
+    scene: Escena
+    start: float  # inicio de la voz en la línea de tiempo global
+    voice_dur: float
+    end: float  # fin del bloque de la escena (incluye pausa)
+    audio: np.ndarray
+    words: list[Word]
+    chunks: list[Chunk]
+
+
+def synthesize(guion: Guion, work: Path, tts_name: str, voice: str | None, gap: float) -> list[SceneTiming]:
+    provider = get_provider(tts_name, **({"voice": voice} if voice else {}))
+    timings, t = [], LEAD_IN
+    for sc in guion.escenas:
+        t0 = time.time()
+        res = provider.synthesize(sc.texto_narracion, sc.emocion, work / f"escena_{sc.id:02d}")
+        audio = load_audio(res.audio_path)
+        dur = len(audio) / SR  # duración exacta, medida en muestras
+        words = res.words or whisper_words(res.audio_path) or estimate_words(sc.texto_narracion, dur)
+        chunks = make_chunks(words, sc.palabras_clave)
+        timings.append(SceneTiming(sc, t, dur, t + dur + gap, audio, words, chunks))
+        print(f"[voz] escena {sc.id}: {dur:.2f}s, {len(words)} palabras, {len(chunks)} bloques ({time.time()-t0:.1f}s)")
+        t += dur + gap
+    timings[-1].end += TAIL - gap
+    return timings
+
+
+def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.ndarray:
+    total = timings[-1].end
+    track = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    voice = np.zeros_like(track)
+    for i, st in enumerate(timings):
+        mix_at(voice, st.audio, st.start)
+        if cfg.sfx:
+            if i > 0:
+                mix_at(track, sfx.get("whoosh"), max(0, st.start - 0.32), cfg.sfx_volume)
+            if st.scene.tipo == "resumen":
+                mix_at(track, sfx.get("ding"), st.start, cfg.sfx_volume * 0.8)
+            for when in element_times(st):
+                mix_at(track, sfx.get("pop"), when, cfg.sfx_volume * 0.7)
+    track += voice
+    peak = np.abs(track).max()
+    if peak > 0.98:
+        track *= 0.98 / peak
+    track = track[: int(total * SR)]
+    save_wav(out, track)
+    return voice[: int(total * SR)]
+
+
+def element_times(st: SceneTiming) -> list[float]:
+    """Momentos (globales) en que aparece cada punto de tarjeta o vector: llevan 'pop'."""
+    sc, times = st.scene, []
+    if sc.diagrama:
+        times += [st.start + t for t in _stagger(len(sc.diagrama.vectores), st.voice_dur)]
+    elif sc.tarjeta:
+        times += [st.start + t for t in _stagger(len(sc.tarjeta.puntos), st.voice_dur)]
+    return times
+
+
+def _stagger(n: int, dur: float) -> list[float]:
+    """Reparte n apariciones entre el 10% y el 70% de la escena."""
+    if n <= 0:
+        return []
+    a, b = 0.35, max(0.6, dur * 0.7)
+    return [a + (b - a) * i / max(1, n - 1) for i in range(n)] if n > 1 else [a]
+
+
+class Renderer:
+    def __init__(self, guion: Guion, timings: list[SceneTiming], cfg: RenderConfig, voice: np.ndarray,
+                 bg_mode: str, mascot_mode: str, cache: Path):
+        self.g, self.T, self.cfg = guion, timings, cfg
+        self.total = timings[-1].end
+        self.env = envelope(voice, cfg.fps)
+        self.video_bg = VideoBackground(bg_mode[6:], cfg) if bg_mode.startswith("video:") else None
+        self.kb = [] if self.video_bg else [
+            KenBurns(scene_background(st.scene, cfg, bg_mode, cache), cfg, i) for i, st in enumerate(timings)
+        ]
+        accents = [(255, 230, 0), (57, 255, 20), (0, 230, 255), (255, 120, 200)]
+        self.heads = [headline(st.scene.texto_pantalla, cfg, accents[i % len(accents)]) for i, st in enumerate(timings)]
+        W, H = cfg.width, cfg.height
+        self.diagrams = [
+            VectorDiagram(st.scene.diagrama, cfg, int(W * 0.84), int(H * 0.27)) if st.scene.diagrama else None
+            for st in timings
+        ]
+        self.mascot = load_mascot(cfg, mascot_mode)
+        self._sub_cache: dict = {}
+        self._card_cache: dict = {}
+
+    def scene_at(self, t: float) -> int:
+        for i, st in enumerate(self.T):
+            if t < st.end:
+                return i
+        return len(self.T) - 1
+
+    def frame(self, t: float) -> np.ndarray:
+        cfg, W, H = self.cfg, self.cfg.width, self.cfg.height
+        i = self.scene_at(t)
+        st = self.T[i]
+        block_start = self.T[i - 1].end if i > 0 else 0.0
+        lt = t - st.start  # tiempo local respecto al inicio de la voz
+        p = (t - block_start) / max(0.01, st.end - block_start)
+
+        if self.video_bg:
+            frame = self.video_bg.frame(t).convert("RGBA")
+        else:
+            frame = self.kb[i].frame(p).convert("RGBA")
+
+        # titular con "pop" al entrar
+        k = ease_out_back((t - block_start) / 0.35)
+        hd = self.heads[i]
+        if k > 0.02:
+            hdk = hd if abs(k - 1) < 0.01 else hd.resize((max(1, int(hd.width * k)), max(1, int(hd.height * k))), Image.BILINEAR)
+            frame.alpha_composite(hdk, ((W - hdk.width) // 2, int(H * 0.115) - hdk.height // 2))
+
+        # diagrama o tarjeta
+        sc = st.scene
+        top = int(H * 0.19)
+        if self.diagrams[i] is not None:
+            times = _stagger(len(sc.diagrama.vectores), st.voice_dur)
+            prog = [min(1.0, max(0.0, (lt - a) / 0.45)) for a in times]
+            img = self.diagrams[i].render(prog)
+            frame.alpha_composite(img, ((W - img.width) // 2, top))
+            if sc.tarjeta and sc.tarjeta.puntos:
+                key = ("strip", i)
+                if key not in self._card_cache:
+                    self._card_cache[key] = formula_strip("   ".join(sc.tarjeta.puntos), cfg)
+                fs = self._card_cache[key]
+                if lt > times[-1] + 0.3:
+                    frame.alpha_composite(fs, ((W - fs.width) // 2, top + img.height - fs.height // 3))
+        elif sc.tarjeta:
+            times = _stagger(len(sc.tarjeta.puntos), st.voice_dur)
+            visible = sum(1 for a in times if lt >= a)
+            ck = (i, visible)
+            if ck not in self._card_cache:
+                self._card_cache[ck] = card(sc.tarjeta.titulo, sc.tarjeta.puntos, visible, cfg)
+            c = self._card_cache[ck]
+            kk = ease_out_back((t - block_start) / 0.4)
+            if kk > 0.02:
+                ci = c if abs(kk - 1) < 0.01 else c.resize((max(1, int(c.width * kk)), max(1, int(c.height * kk))), Image.BILINEAR)
+                frame.alpha_composite(ci, ((W - ci.width) // 2, top + (c.height - ci.height) // 2))
+
+        # mascota (antes que los subtítulos: los subtítulos siempre encima)
+        if self.mascot is not None:
+            amp = float(self.env[min(len(self.env) - 1, int(t * cfg.fps))])
+            m, (mx, my) = self.mascot.frame(t, sc.emocion, amp)
+            frame.alpha_composite(m, (mx, my)) if mx >= 0 and my >= 0 else _paste_clipped(frame, m, mx, my)
+
+        # subtítulos
+        for ch in st.chunks:
+            if ch.start <= lt < ch.end:
+                active = next((j for j, w in enumerate(ch.words) if w.start <= lt < w.end + 0.05), -1)
+                pop = 0.86 + 0.14 * ease_out_back((lt - ch.start) / 0.12)
+                pop_q = round(pop, 2)
+                key = (i, id(ch), active, pop_q)
+                if key not in self._sub_cache:
+                    if len(self._sub_cache) > 400:
+                        self._sub_cache.clear()
+                    self._sub_cache[key] = subtitle([w.text for w in ch.words], active, ch.keywords, cfg, pop_q)
+                s = self._sub_cache[key]
+                frame.alpha_composite(s, ((W - s.width) // 2, int(H * cfg.subtitle_y) - s.height // 2))
+                break
+
+        # barra de progreso
+        bar = int(W * min(1.0, t / self.total))
+        frame.paste((255, 230, 0, 255), (0, 0, max(1, bar), max(4, H // 240)))
+        return np.asarray(frame.convert("RGB"))
+
+
+def _paste_clipped(frame: Image.Image, img: Image.Image, x: int, y: int) -> None:
+    cx, cy = max(0, -x), max(0, -y)
+    if cx >= img.width or cy >= img.height:
+        return
+    frame.alpha_composite(img.crop((cx, cy, img.width, img.height)), (max(0, x), max(0, y)))
+
+
+def run(guion: Guion, out_mp4: Path, cfg: RenderConfig, tts: str = "edge", voice: str | None = None,
+        bg: str = "procedural", mascot: str = "auto", preview_frames: list[float] | None = None) -> Path:
+    from moviepy import AudioFileClip, VideoClip
+
+    work = out_mp4.parent / (out_mp4.stem + "_work")
+    work.mkdir(parents=True, exist_ok=True)
+    timings = synthesize(guion, work, tts, voice, cfg.scene_gap)
+    wav = work / "audio_final.wav"
+    voice_track = mix_audio(timings, cfg, wav)
+    (work / "timeline.json").write_text(json.dumps([
+        {"id": st.scene.id, "inicio": round(st.start, 3), "duracion_voz": round(st.voice_dur, 3), "fin": round(st.end, 3),
+         "palabras": [[w.text, round(w.start, 3), round(w.end, 3)] for w in st.words]} for st in timings
+    ], ensure_ascii=False, indent=1), encoding="utf-8")
+
+    r = Renderer(guion, timings, cfg, voice_track, bg, mascot, out_mp4.parent / "cache")
+    if preview_frames:
+        for tt in preview_frames:
+            Image.fromarray(r.frame(tt)).save(work / f"preview_{tt:05.1f}.png")
+        print(f"[preview] fotogramas en {work}")
+    total = timings[-1].end
+    print(f"[render] {total:.1f}s a {cfg.width}x{cfg.height} {cfg.fps}fps -> {out_mp4}")
+    clip = VideoClip(frame_function=r.frame, duration=total).with_audio(AudioFileClip(str(wav)))
+    clip.write_videofile(
+        str(out_mp4), fps=cfg.fps, codec="libx264", audio_codec="aac", audio_bitrate="192k",
+        preset="medium", threads=4, ffmpeg_params=["-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart"],
+        logger="bar",
+    )
+    return out_mp4

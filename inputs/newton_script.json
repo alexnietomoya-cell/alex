@@ -1,0 +1,78 @@
+{
+  "titulo": "Las 3 Leyes de Newton en 60 segundos",
+  "tema": "Leyes de Newton",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "¿Por qué sales disparado hacia delante cuando el bus frena de golpe? Newton lo explicó hace más de trescientos años.",
+      "texto_pantalla": "¿Por qué sales disparado?",
+      "prompt_visual": "city bus interior passengers standing",
+      "emocion": "sorpresa",
+      "palabras_clave": ["disparado", "Newton"],
+      "tarjeta": null
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Primera ley, la inercia. Un cuerpo sigue quieto, o moviéndose en línea recta a velocidad constante, si nadie lo empuja. El bus frena, pero tu cuerpo quiere seguir. Por eso vas hacia delante.",
+      "texto_pantalla": "1ª ley: INERCIA",
+      "prompt_visual": "hockey puck sliding on ice",
+      "emocion": "entusiasmo",
+      "palabras_clave": ["inercia", "constante", "seguir"],
+      "tarjeta": {
+        "titulo": "1ª Ley · Inercia",
+        "puntos": ["Fuerza neta = 0", "Velocidad constante", "(o reposo)"]
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Segunda ley. Fuerza igual a masa por aceleración. Empuja un carrito vacío y sale volando. Empuja uno lleno con la misma fuerza y apenas acelera. Más masa, menos aceleración.",
+      "texto_pantalla": "F = m · a",
+      "prompt_visual": "shopping cart supermarket",
+      "emocion": "divertido",
+      "palabras_clave": ["masa", "aceleración", "fuerza"],
+      "tarjeta": {
+        "titulo": "2ª Ley · Dinámica",
+        "puntos": ["F = m · a", "Más masa → menos a"]
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Tercera ley, acción y reacción. Si empujas una pared, la pared te empuja a ti con la misma fuerza en sentido contrario. Así despega un cohete: empuja los gases hacia abajo y los gases lo empujan hacia arriba.",
+      "texto_pantalla": "Acción = Reacción",
+      "prompt_visual": "rocket launch smoke",
+      "emocion": "entusiasmo",
+      "palabras_clave": ["misma", "contrario", "cohete"],
+      "tarjeta": {
+        "titulo": "3ª Ley · Acción-Reacción",
+        "puntos": ["Mismo módulo", "Sentido contrario"]
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ojo, trampa de examen. Acción y reacción nunca se anulan, porque actúan sobre cuerpos distintos.",
+      "texto_pantalla": "¡TRAMPA DE EXAMEN!",
+      "prompt_visual": "student exam classroom stress",
+      "emocion": "serio",
+      "palabras_clave": ["nunca", "distintos"],
+      "tarjeta": null
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen quédate con esto. Uno: sin fuerza neta, no cambia el movimiento. Dos: efe igual a eme por a. Tres: toda acción tiene una reacción igual y opuesta. Guárdalo y sígueme para más.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": ["examen", "neta", "reacción"],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": ["1. ΣF = 0 → v constante", "2. F = m · a", "3. Acción = −Reacción"]
+      }
+    }
+  ]
+}
