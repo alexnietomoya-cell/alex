@@ -104,7 +104,7 @@
    "tipo": "ejemplo",
    "emocion": "serio",
    "texto_narracion": "Ojo al regalo: el cambio de base es ortogonal, así que su inversa es su traspuesta. No calculas ninguna inversa.",
-   "texto_pantalla": "P⁻¹ = Pᵀ",
+   "texto_pantalla": "P⁻¹ = Pᵗ",
    "prompt_visual": "abstract",
    "palabras_clave": [
     "traspuesta"
@@ -114,7 +114,7 @@
      "en_palabra": "traspuesta",
      "tipo": "formula",
      "duracion": 2.6,
-     "texto": "P⁻¹ = Pᵀ"
+     "texto": "P⁻¹ = Pᵗ"
     }
    ]
   },

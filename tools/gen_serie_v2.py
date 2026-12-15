@@ -570,10 +570,10 @@ SH["t7_1_espejo_operadores"] = T("Espejos, giros y masa de pizza", "Tipos de ope
       "No cambian tamaños", ["ortogonales"],
       E3([V("v", 2, 1, 0, "amarillo", w="espejo"), V("reflejo", 2, -1, 0, "azul", dash=True, w="giro")], ejes=["", "", ""], el=80, orbita=0, az=0)),
     S(2, "desarrollo", "curiosidad", "Ortogonal: conserva longitudes y ángulos. Su inversa es su traspuesta. Y sus valores propios reales solo pueden ser uno o menos uno.",
-      "A⁻¹ = Aᵀ", ["traspuesta"],
-      graf=[G("traspuesta", "formula", "A⁻¹ = Aᵀ", 2.6), G("uno", "formula", "λ = ±1", 2.2)]),
+      "A⁻¹ = Aᵗ", ["traspuesta"],
+      graf=[G("traspuesta", "formula", "A⁻¹ = Aᵗ", 2.6), G("uno", "formula", "λ = ±1", 2.2)]),
     S(3, "desarrollo", "entusiasmo", "Estirar masa de pizza en dos direcciones perpendiculares es otro tipo: simétrico. Su matriz es igual a su traspuesta.",
-      "Simétrico: A = Aᵀ", ["simétrico"],
+      "Simétrico: A = Aᵗ", ["simétrico"],
       E3([V("ancho", 2, 0, 0, "amarillo", w="Estirar"), V("fondo", 0, 3, 0, "verde", w="perpendiculares")], [P("ancho", "fondo", "rojo", lab="pizza")], ejes=["", "", ""])),
     S(4, "ejemplo", "serio", "Ojo, trampa: un operador ortogonal no tiene nada que ver con que dos vectores sean ortogonales. Mismo nombre, otra cosa.",
       "Mismo nombre, otra cosa", ["trampa"],
@@ -582,7 +582,7 @@ SH["t7_1_espejo_operadores"] = T("Espejos, giros y masa de pizza", "Tipos de ope
       "Solo en ortonormal", ["ortonormal"]),
     S(6, "resumen", "calma", "Para el examen: ortogonal, inversa igual a traspuesta. Simétrico, igual a su traspuesta.",
       "Para el examen", ["traspuesta"],
-      tarjeta=("Para el examen", ["Ortogonal: A⁻¹ = Aᵀ", "Simétrico: A = Aᵀ", "Solo en ortonormal"])),
+      tarjeta=("Para el examen", ["Ortogonal: A⁻¹ = Aᵗ", "Simétrico: A = Aᵗ", "Solo en ortonormal"])),
 ])
 
 SH["t7_2_globo_espectral"] = T("Aplasta un globo", "Teorema espectral", [
@@ -596,8 +596,8 @@ SH["t7_2_globo_espectral"] = T("Aplasta un globo", "Teorema espectral", [
       "Diagonal en esa base", ["diagonal"],
       graf=[G("diagonal", "matriz", filas=[["3", "0", "0"], ["0", "2", "0"], ["0", "0", "1"]], dur=3.0)]),
     S(4, "ejemplo", "serio", "Ojo al regalo: el cambio de base es ortogonal, así que su inversa es su traspuesta. No calculas ninguna inversa.",
-      "P⁻¹ = Pᵀ", ["traspuesta"],
-      graf=[G("traspuesta", "formula", "P⁻¹ = Pᵀ", 2.6)]),
+      "P⁻¹ = Pᵗ", ["traspuesta"],
+      graf=[G("traspuesta", "formula", "P⁻¹ = Pᵗ", 2.6)]),
     S(5, "desarrollo", "entusiasmo", "Y los vectores propios de valores distintos ya salen perpendiculares. Gram-Schmidt solo dentro de cada valor repetido.",
       "Distintos: ya ⟂", ["perpendiculares"],
       graf=[G("perpendiculares", "check", "YA SON ⟂", 2.2)]),

@@ -49,7 +49,7 @@
    "tipo": "desarrollo",
    "emocion": "curiosidad",
    "texto_narracion": "Ortogonal: conserva longitudes y ángulos. Su inversa es su traspuesta. Y sus valores propios reales solo pueden ser uno o menos uno.",
-   "texto_pantalla": "A⁻¹ = Aᵀ",
+   "texto_pantalla": "A⁻¹ = Aᵗ",
    "prompt_visual": "abstract",
    "palabras_clave": [
     "traspuesta"
@@ -59,7 +59,7 @@
      "en_palabra": "traspuesta",
      "tipo": "formula",
      "duracion": 2.6,
-     "texto": "A⁻¹ = Aᵀ"
+     "texto": "A⁻¹ = Aᵗ"
     },
     {
      "en_palabra": "uno",
@@ -74,7 +74,7 @@
    "tipo": "desarrollo",
    "emocion": "entusiasmo",
    "texto_narracion": "Estirar masa de pizza en dos direcciones perpendiculares es otro tipo: simétrico. Su matriz es igual a su traspuesta.",
-   "texto_pantalla": "Simétrico: A = Aᵀ",
+   "texto_pantalla": "Simétrico: A = Aᵗ",
    "prompt_visual": "abstract",
    "palabras_clave": [
     "simétrico"
@@ -164,8 +164,8 @@
    "tarjeta": {
     "titulo": "Para el examen",
     "puntos": [
-     "Ortogonal: A⁻¹ = Aᵀ",
-     "Simétrico: A = Aᵀ",
+     "Ortogonal: A⁻¹ = Aᵗ",
+     "Simétrico: A = Aᵗ",
      "Solo en ortonormal"
     ]
    }

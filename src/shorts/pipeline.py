@@ -123,7 +123,9 @@ def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.nd
                 mix_at(track, sfx.get("riser"), max(0, p.t - 0.8), cfg.sfx_volume * 1.0)
                 mix_at(track, sfx.get("impact"), p.t, cfg.sfx_volume * 1.5)
     if cfg.music:
-        bg = music.background(len(track) / SR, cfg.music_style)
+        bg = music.background(len(track) / SR + 0.1, cfg.music_style)
+        if len(bg) < len(track):
+            bg = np.pad(bg, (0, len(track) - len(bg)))
         gain = music.duck_gain(voice, cfg.music_volume, cfg.music_ducked)
         track += bg[: len(track)] * gain[: len(track)] * tension_gain(len(track), points)
     track += voice
