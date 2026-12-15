@@ -6,3 +6,5 @@ __pycache__/
 assets/mascot/3d/**/*.blend1
 out/
 logs/
+b3d/
+web3d/node_modules/

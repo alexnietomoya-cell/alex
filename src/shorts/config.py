@@ -73,6 +73,10 @@ class RenderConfig:
     bg_blur: float = 0.0  # radio de desenfoque para fondos foto (los vídeo usan bg_video_blur)
     bg_video_blur: float = 12.0
     bg_video_opacity: float = 0.55
+    b3d_dir: str = ""  # carpeta con fotogramas Blender por escena (escena_NN/0000.png); vacío = vista 3D 2D
+    b3d_fps: int = 15
+    b3d_w: int = 828
+    b3d_h: int = 640
 
     def scaled(self, factor: float) -> "RenderConfig":
         """Versión reducida para previsualizar rápido (--draft)."""

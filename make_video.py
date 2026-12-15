@@ -51,6 +51,8 @@ def main() -> None:
     ap.add_argument("--sin-tension", action="store_true", help="sin parones de música ni efectos de tensión")
     ap.add_argument("--sin-musica", action="store_true", help="sin música de fondo (pon tu pista en assets/music/)")
     ap.add_argument("--preview", action="store_true", help="guarda también algunos fotogramas PNG")
+    ap.add_argument("--b3d", default=None, help="carpeta de fotogramas Blender (tools/b3d_render.py) para las escenas 3D")
+    ap.add_argument("--solo-3d", action="store_true", help="solo escribe los jobs Blender en --b3d y termina")
     ap.add_argument("--out", type=Path, help="ruta del .mp4 de salida")
     a = ap.parse_args()
     if a.voz_dir:
@@ -69,6 +71,8 @@ def main() -> None:
         print(f"[guion] ejemplo: {DEFAULT_SCRIPT.name}")
 
     cfg = RenderConfig(fps=a.fps, sfx=not a.sin_sfx, music=not a.sin_musica, music_style=a.musica, tension=not a.sin_tension)
+    if a.b3d:
+        cfg.b3d_dir = str(a.b3d)
     if a.draft:
         cfg = cfg.scaled(0.5)
     out = a.out or OUTPUT / f"{slug(guion.titulo)}{'_draft' if a.draft else ''}.mp4"
@@ -78,7 +82,7 @@ def main() -> None:
 
     mascot = {"2d": "2d", "3d": "3d", "none": "none"}.get(a.mascota, "auto")
     run(guion, out, cfg, tts=a.tts, voice=a.voz, bg=a.fondo, mascot=mascot,
-        preview_frames=[1.0, 8.0, 20.0, 35.0, 50.0] if a.preview else None)
+        preview_frames=[1.0, 8.0, 20.0, 35.0, 50.0] if a.preview else None, solo_3d=a.solo_3d)
     print(f"\nListo en {time.time() - t0:.0f}s: {out}")
 
 

@@ -123,8 +123,10 @@ PRESETS = {
 }
 
 
-def synth_preset(seconds: float, name: str = "house") -> np.ndarray:
-    P = PRESETS[name]
+def synth_preset(seconds: float, name: str = "house", bpm: float | None = None) -> np.ndarray:
+    P = dict(PRESETS[name])
+    if bpm:
+        P["bpm"] = bpm
     n = int(seconds * SR)
     beat = 60 / P["bpm"]
     six, bar = beat / 4, beat * 4

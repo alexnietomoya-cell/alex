@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from . import music, sfx
 from .audio import SR, envelope, load_audio, mix_at, save_wav
@@ -187,6 +187,83 @@ def times3d(st: SceneTiming) -> tuple[list[float], list[float]]:
     return vs, ps
 
 
+def export_b3d_jobs(timings: list[SceneTiming], cfg: RenderConfig, out_dir: Path) -> list[Path]:
+    """Escribe un job por escena 3D para tools/b3d_render.py (Blender). Devuelve las rutas."""
+    from .graphics import COLORS
+    jobs = []
+    for i, st in enumerate(timings):
+        e3 = st.scene.escena3d
+        if not e3:
+            continue
+        block_start = timings[i - 1].end if i > 0 else 0.0
+        va, pa = times3d(st)
+        tips, segs = {}, []
+        for v, t in zip(e3.vectores, va):
+            o = tips.get(v.desde, [0.0, 0.0, 0.0]) if v.desde else [0.0, 0.0, 0.0]
+            e = [o[0] + v.x, o[1] + v.y, o[2] + v.z]
+            tips[v.nombre] = e
+            segs.append({"o": o, "e": e, "name": v.nombre, "color": COLORS.get(v.color, (255, 255, 255)),
+                         "dashed": v.discontinuo, "appear": t if v.en_palabra else (t if t > 0.3 else None)})
+        vec = {v.nombre: [v.x, v.y, v.z] for v in e3.vectores}
+        planes = []
+        for pl, t in zip(e3.planos, pa):
+            if len(pl.generadores) < 2 or any(g not in vec for g in pl.generadores[:2]):
+                continue
+            planes.append({"a": vec[pl.generadores[0]], "b": vec[pl.generadores[1]], "color": COLORS.get(pl.color, (80, 180, 255)),
+                           "label": pl.etiqueta, "appear": t if pl.en_palabra else None})
+        lt0, lt1 = block_start - st.start, st.end - st.start
+        n = int(math.ceil((lt1 - lt0) * cfg.b3d_fps)) + 1
+        d = out_dir / f"escena_{i + 1:02d}"
+        job = {"fps": cfg.b3d_fps, "w": cfg.b3d_w, "h": cfg.b3d_h, "samples": 8, "out": str(d),
+               "frames": [round(lt0 + k / cfg.b3d_fps, 4) for k in range(n)], "segs": segs, "planes": planes,
+               "objeto": e3.objeto, "ejes": list(e3.ejes), "orbita": e3.orbita, "azimut": e3.azimut, "elevacion": e3.elevacion}
+        out_dir.mkdir(parents=True, exist_ok=True)
+        jp = out_dir / f"job_{i + 1:02d}.json"
+        old = json.loads(jp.read_text()) if jp.exists() else None
+        if old != job and d.exists():  # el job cambió: fotogramas viejos no sirven
+            import shutil
+            shutil.rmtree(d)
+        jp.write_text(json.dumps(job))
+        jobs.append(jp)
+    return jobs
+
+
+class B3DFrames:
+    """Fotogramas Blender de una escena, con fundido entre fotogramas para subir a 30 fps."""
+
+    def __init__(self, d: Path, job: dict, w: int, h: int):
+        self.d, self.frames, self.fps = d, job["frames"], job["fps"]
+        self.w, self.h = w, h
+        self._cache: dict = {}
+        r = int(40 * w / 994)
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=r, fill=255)
+        self.mask = m
+
+    def _get(self, k: int) -> Image.Image:
+        k = max(0, min(len(self.frames) - 1, k))
+        if k not in self._cache:
+            if len(self._cache) > 6:
+                self._cache.pop(next(iter(self._cache)))
+            im = Image.open(self.d / f"{k:04d}.png").convert("RGB").resize((self.w, self.h), Image.LANCZOS)
+            im.putalpha(self.mask)
+            self._cache[k] = im
+        return self._cache[k]
+
+    def at(self, lt: float) -> Image.Image:
+        x = (lt - self.frames[0]) * self.fps
+        k = int(math.floor(x))
+        f = x - k
+        a = self._get(k)
+        if f < 0.2 or k + 1 >= len(self.frames):
+            return a
+        return Image.blend(a, self._get(k + 1), f) if f < 0.8 else self._get(k + 1)
+
+    @staticmethod
+    def complete(d: Path, job: dict) -> bool:
+        return d.exists() and all((d / f"{k:04d}.png").exists() for k in range(len(job["frames"])))
+
+
 def element_times(st: SceneTiming) -> list[float]:
     """Momentos (globales) en que aparece cada punto de tarjeta, vector o gráfico: llevan 'pop'."""
     sc, times = st.scene, [st.start + a for a, _, _ in popup_times(st)]
@@ -234,6 +311,17 @@ class Renderer:
             (Scene3D(st.scene.escena3d, cfg, int(W * 0.92), int(H * 0.40)), *times3d(st)) if st.scene.escena3d else None
             for st in timings
         ]
+        self.b3d = [None] * len(timings)
+        if cfg.b3d_dir:
+            bd = Path(cfg.b3d_dir)
+            for i, st in enumerate(timings):
+                jp, d = bd / f"job_{i + 1:02d}.json", bd / f"escena_{i + 1:02d}"
+                if st.scene.escena3d and jp.exists():
+                    job = json.loads(jp.read_text())
+                    if B3DFrames.complete(d, job):
+                        self.b3d[i] = B3DFrames(d, job, int(W * 0.92), int(H * 0.40))
+                    else:
+                        print(f"[b3d] escena {i + 1}: faltan fotogramas Blender, uso la vista 2D")
         self.clips = [_load_clip(st.scene.clip, int(W * 0.9)) if st.scene.clip else None for st in timings]
         self.mascot = load_mascot(cfg, mascot_mode)
         self.tension = tension_points(timings) if cfg.tension else []
@@ -297,7 +385,7 @@ class Renderer:
             frame.alpha_composite(img, ((W - img.width) // 2, top))
         elif self.s3d[i] is not None:
             sc3, va, pa = self.s3d[i]
-            img = sc3.render(lt, va, pa)
+            img = self.b3d[i].at(lt) if self.b3d[i] is not None else sc3.render(lt, va, pa)
             k3 = ease_out_back((t - block_start) / 0.4)
             if k3 < 0.99:
                 img = img.resize((max(1, int(img.width * k3)), max(1, int(img.height * k3))), Image.BILINEAR)
@@ -431,7 +519,8 @@ def _paste_clipped(frame: Image.Image, img: Image.Image, x: int, y: int) -> None
 
 
 def run(guion: Guion, out_mp4: Path, cfg: RenderConfig, tts: str = "edge", voice: str | None = None,
-        bg: str = "procedural", mascot: str = "auto", preview_frames: list[float] | None = None) -> Path:
+        bg: str = "procedural", mascot: str = "auto", preview_frames: list[float] | None = None,
+        solo_3d: bool = False) -> Path:
     from moviepy import AudioFileClip, VideoClip
 
     work = out_mp4.parent / (out_mp4.stem + "_work")
@@ -441,6 +530,10 @@ def run(guion: Guion, out_mp4: Path, cfg: RenderConfig, tts: str = "edge", voice
         from dataclasses import replace
         cfg = replace(cfg, music_style=music.pick_preset(guion.titulo))
     wav = work / "audio_final.wav"
+    if solo_3d:
+        jobs = export_b3d_jobs(timings, cfg, Path(cfg.b3d_dir))
+        print(f"[b3d] {len(jobs)} jobs en {cfg.b3d_dir}")
+        return out_mp4
     voice_track = mix_audio(timings, cfg, wav)
     (work / "timeline.json").write_text(json.dumps([
         {"id": st.scene.id, "inicio": round(st.start, 3), "duracion_voz": round(st.voice_dur, 3), "fin": round(st.end, 3),
