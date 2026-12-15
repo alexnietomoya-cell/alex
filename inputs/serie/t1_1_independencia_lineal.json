@@ -1,0 +1,240 @@
+{
+  "titulo": "El vector impostor: independencia lineal",
+  "tema": "Álgebra Lineal · Tema 1: Espacios vectoriales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Uno de estos tres vectores es un impostor. Está ahí, pero no aporta nada. Y te lo demuestro sin hacer ni una sola cuenta.",
+      "texto_pantalla": "Hay un IMPOSTOR",
+      "prompt_visual": "detective magnifying glass suspect lineup",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "impostor",
+        "cuenta"
+      ],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "u",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "w",
+            "x": 0,
+            "y": 2,
+            "color": "verde",
+            "discontinuo": false
+          },
+          {
+            "nombre": "z",
+            "x": 2,
+            "y": 2,
+            "color": "rojo",
+            "discontinuo": false
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "tipo": "texto_impacto",
+          "descripcion": "La palabra IMPOSTOR aparece encima del vector rojo z con un golpe de zoom",
+          "en_palabra": "impostor"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Primero, combinación lineal. Coges unos vectores, los estiras multiplicándolos por números y los sumas. Como una receta: dos de u, más uno de w.",
+      "texto_pantalla": "Combinación lineal",
+      "prompt_visual": "recipe ingredients kitchen",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "estiras",
+        "sumas",
+        "receta"
+      ],
+      "tarjeta": {
+        "titulo": "Combinación lineal",
+        "puntos": [
+          "v = a·u + b·w",
+          "a, b ∈ ℝ"
+        ]
+      },
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "u",
+            "x": 1,
+            "y": 0,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "w",
+            "x": 0,
+            "y": 1,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "2u",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "w ",
+            "x": 0,
+            "y": 1,
+            "color": "verde",
+            "discontinuo": false,
+            "desde": "2u"
+          },
+          {
+            "nombre": "v = 2u + w",
+            "x": 2,
+            "y": 1,
+            "color": "blanco",
+            "discontinuo": true
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "tipo": "animacion",
+          "descripcion": "u se estira hasta 2u y w se engancha en su punta; aparece v discontinuo de la cola a la punta",
+          "en_palabra": "estiras"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un conjunto es linealmente independiente si ningún vector se puede fabricar con los demás. La única forma de que la combinación dé el vector cero es poniendo todos los números a cero.",
+      "texto_pantalla": "Independiente: ninguno sobra",
+      "prompt_visual": "team puzzle pieces fitting",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "independiente",
+        "cero"
+      ],
+      "tarjeta": {
+        "titulo": "Lin. independiente",
+        "puntos": [
+          "a·u + b·w = 0",
+          "→ a = b = 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "ecuacion",
+          "descripcion": "a·u + b·w = 0 se escribe y debajo aparece en verde 'solo a = b = 0'",
+          "en_palabra": "cero"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "¿Y el impostor? z es exactamente u más w. Se puede fabricar con los otros dos, así que el conjunto es dependiente. Lo quitas y no pierdes nada.",
+      "texto_pantalla": "z = u + w",
+      "prompt_visual": "parrot repeating",
+      "emocion": "divertido",
+      "palabras_clave": [
+        "impostor",
+        "dependiente"
+      ],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "u",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "w",
+            "x": 0,
+            "y": 2,
+            "color": "verde",
+            "discontinuo": false,
+            "desde": "u"
+          },
+          {
+            "nombre": "z = u + w",
+            "x": 2,
+            "y": 2,
+            "color": "rojo",
+            "discontinuo": true
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "tipo": "animacion",
+          "descripcion": "w se desplaza a la punta de u y su punta coincide con la de z: z queda tachado",
+          "en_palabra": "fabricar"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Por eso no hacía falta ninguna cuenta: en el plano caben como mucho dos vectores independientes. Tres ya es multitud. Y otra trampa: si el conjunto tiene el vector cero, es dependiente siempre.",
+      "texto_pantalla": "¡TRAMPA DE EXAMEN!",
+      "prompt_visual": "student exam stress",
+      "emocion": "serio",
+      "palabras_clave": [
+        "multitud",
+        "siempre"
+      ],
+      "tarjeta": {
+        "titulo": "Trampas",
+        "puntos": [
+          "En ℝⁿ: máx. n indep.",
+          "0⃗ ∈ S → dependiente"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "texto_impacto",
+          "descripcion": "'3 > 2' grande en rojo con sonido de error",
+          "en_palabra": "multitud"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen quédate con esto. Combinación lineal: estirar y sumar. Independiente: ninguno sobra. Dependiente: al menos uno es combinación de los otros. Sígueme, que en el siguiente vemos qué es de verdad un espacio vectorial.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "sobra"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "C. L.: a·u + b·w",
+          "Indep.: ninguno sobra",
+          "Dep.: uno es C. L."
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

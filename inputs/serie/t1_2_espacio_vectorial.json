@@ -1,0 +1,149 @@
+{
+  "titulo": "Los polinomios son flechas: qué es un espacio vectorial",
+  "tema": "Álgebra Lineal · Tema 1: Espacios vectoriales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Un polinomio es una flecha. Una matriz, también. No me he vuelto loco: para el álgebra lineal, los dos son vectores.",
+      "texto_pantalla": "Un polinomio es una FLECHA",
+      "prompt_visual": "mind blown explosion",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "flecha",
+        "vectores"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "animacion",
+          "descripcion": "El texto 1 + 2x se transforma en la flecha (1, 2) en un plano",
+          "en_palabra": "flecha"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un espacio vectorial es un conjunto donde puedes hacer dos cosas: sumar sus elementos entre ellos y multiplicarlos por un número real. Y el resultado siempre se queda dentro del conjunto.",
+      "texto_pantalla": "Sumar y escalar",
+      "prompt_visual": "building blocks lego",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "sumar",
+        "multiplicarlos",
+        "dentro"
+      ],
+      "tarjeta": {
+        "titulo": "Espacio vectorial",
+        "puntos": [
+          "(E, +, ·)",
+          "u + v ∈ E",
+          "λ·v ∈ E"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "esquema",
+          "descripcion": "Un círculo E; dos flechas dentro se suman y el resultado rebota en el borde pero no sale",
+          "en_palabra": "dentro"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Además, esas operaciones cumplen ocho reglas. Las de siempre: conmutativa, asociativa, existe el vector cero y cada vector tiene su opuesto. Y cuatro más para multiplicar por números, como que uno por v da v.",
+      "texto_pantalla": "8 reglas",
+      "prompt_visual": "checklist clipboard",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "ocho",
+        "cero",
+        "opuesto"
+      ],
+      "tarjeta": {
+        "titulo": "8 propiedades",
+        "puntos": [
+          "neutro 0⃗ y opuesto −v",
+          "1·v = v"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplos que caen: erre ene, las flechas de siempre. Los polinomios de grado como mucho n: sumas dos y sigue siendo uno. Y las matrices de m por n.",
+      "texto_pantalla": "ℝⁿ · ℝₙ[x] · matrices",
+      "prompt_visual": "toolbox tools variety",
+      "emocion": "divertido",
+      "palabras_clave": [
+        "polinomios",
+        "matrices"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "comparacion",
+          "descripcion": "Tres columnas: (1,2)+(3,0)=(4,2) · (1+x)+(2x−x²)=1+3x−x² · suma de dos matrices 2×2",
+          "en_palabra": "polinomios"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Trampa de examen: los polinomios de grado exactamente dos no son espacio vectorial. Suma x cuadrado más menos x cuadrado y te sale cero, que no tiene grado dos. Te has salido del conjunto.",
+      "texto_pantalla": "¡Grado EXACTO 2 no vale!",
+      "prompt_visual": "trap mouse cheese",
+      "emocion": "serio",
+      "palabras_clave": [
+        "exactamente",
+        "cero",
+        "salido"
+      ],
+      "tarjeta": {
+        "titulo": "Trampa",
+        "puntos": [
+          "x² + (−x²) = 0",
+          "grado ≠ 2 → fuera"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "ecuacion",
+          "descripcion": "x² + (−x²) = 0 y el 0 sale disparado fuera del círculo del conjunto",
+          "en_palabra": "salido"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: espacio vectorial es poder sumar y multiplicar por números sin salirte, cumpliendo las ocho reglas. Y si te preguntan por el neutro de los polinomios, es el polinomio cero.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "neutro"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Suma y escalar sin salir",
+          "8 propiedades",
+          "Neutro: polinomio 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

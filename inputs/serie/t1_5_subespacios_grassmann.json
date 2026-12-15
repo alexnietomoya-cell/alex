@@ -1,0 +1,145 @@
+{
+  "titulo": "Dos planos siempre chocan: subespacios y Grassmann",
+  "tema": "Álgebra Lineal · Tema 1: Espacios vectoriales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Dos planos que pasan por el origen siempre comparten, como mínimo, una recta. Siempre. Y hay una fórmula que lo grita.",
+      "texto_pantalla": "SIEMPRE chocan",
+      "prompt_visual": "two airplanes crossing contrails sky",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "siempre",
+        "recta"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "animacion",
+          "descripcion": "Dos planos 3D por el origen giran hasta cortarse; la recta de corte brilla en amarillo",
+          "en_palabra": "recta"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un subespacio es un trozo del espacio que funciona como un espacio por sí solo. Para comprobarlo: tiene que contener el cero, y si combinas dos vectores suyos, el resultado sigue dentro.",
+      "texto_pantalla": "¿Es subespacio?",
+      "prompt_visual": "room inside house blueprint",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "subespacio",
+        "cero"
+      ],
+      "tarjeta": {
+        "titulo": "Subespacio F",
+        "puntos": [
+          "0⃗ ∈ F",
+          "λu + v ∈ F"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "La intersección son los vectores que están en los dos: se calcula juntando las ecuaciones implícitas. La suma se calcula juntando los generadores.",
+      "texto_pantalla": "∩ ecuaciones · + generadores",
+      "prompt_visual": "venn diagram circles",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "ecuaciones",
+        "generadores"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "comparacion",
+          "descripcion": "Columna F ∩ G: dos ecuaciones que se apilan en un sistema. Columna F + G: dos listas de vectores que se juntan en una",
+          "en_palabra": "juntando"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "desarrollo",
+      "texto_narracion": "Y la fórmula de Grassmann: la dimensión de la suma es la dimensión de F más la de G, menos la de la intersección.",
+      "texto_pantalla": "Fórmula de Grassmann",
+      "prompt_visual": "balance scale weights",
+      "emocion": "serio",
+      "palabras_clave": [
+        "Grassmann",
+        "intersección"
+      ],
+      "tarjeta": {
+        "titulo": "Grassmann",
+        "puntos": [
+          "dim(F+G) = dim F + dim G",
+          "− dim(F∩G)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Vuelve a los dos planos de erre tres. Dos más dos, cuatro. Pero la suma vive en erre tres, así que su dimensión es como mucho tres. Para cuadrar, la intersección tiene dimensión uno o más: una recta. Por eso nunca pueden estar en suma directa.",
+      "texto_pantalla": "dim(F∩G) ≥ 1",
+      "prompt_visual": "puzzle last piece",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "cuatro",
+        "tres",
+        "directa"
+      ],
+      "tarjeta": {
+        "titulo": "En ℝ³",
+        "puntos": [
+          "3 ≥ 2 + 2 − dim(F∩G)",
+          "→ dim(F∩G) ≥ 1"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "tipo": "ecuacion",
+          "descripcion": "3 ≥ 2 + 2 − d se reordena hasta d ≥ 1",
+          "en_palabra": "cuadrar"
+        },
+        {
+          "tipo": "texto_impacto",
+          "descripcion": "Suma directa ⇔ F ∩ G = {0⃗}",
+          "en_palabra": "directa"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: intersección, juntas ecuaciones. Suma, juntas generadores. Y Grassmann para comprobar que las dimensiones cuadran.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "Grassmann"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "F∩G: juntar ecuaciones",
+          "F+G: juntar generadores",
+          "Grassmann para cuadrar"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}
