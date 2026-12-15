@@ -13,10 +13,13 @@ def get_provider(name: str, **kwargs) -> TTSProvider:
     if name == "elevenlabs":
         from .elevenlabs import ElevenLabsTTS
         return ElevenLabsTTS(**kwargs)
+    if name == "pregrabada":
+        from .pregrabada import PregrabadaTTS
+        return PregrabadaTTS(**kwargs)
     if name == "dummy":
         from .dummy import DummyTTS
         return DummyTTS(**kwargs)
-    raise ValueError(f"TTS desconocido: {name}. Opciones: edge, openai, elevenlabs, dummy")
+    raise ValueError(f"TTS desconocido: {name}. Opciones: edge, pregrabada, openai, elevenlabs, dummy")
 
 
 __all__ = ["get_provider", "TTSProvider", "TTSResult", "Word"]

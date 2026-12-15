@@ -9,6 +9,7 @@ Ejemplos:
 """
 from __future__ import annotations
 
+import os
 import argparse
 import re
 import sys
@@ -38,7 +39,8 @@ def main() -> None:
     src.add_argument("--script", type=Path, help="script.json ya escrito (no llama al LLM)")
     src.add_argument("--tema", help="tema del vídeo (usa el LLM)")
     src.add_argument("--apuntes", type=Path, help="apuntes .txt o .pdf (usa el LLM)")
-    ap.add_argument("--tts", default=TTS_PROVIDER, help="edge (gratis, por defecto) | openai | elevenlabs | dummy (sin red, sin voz real)")
+    ap.add_argument("--tts", default=TTS_PROVIDER, help="edge (gratis, por defecto) | openai | elevenlabs | dummy (sin red, sin voz real) | pregrabada (voz hecha con tools/tts_only.py)")
+    ap.add_argument("--voz-dir", default=None, help="carpeta con voz pregrabada (tools/tts_only.py), con --tts pregrabada")
     ap.add_argument("--voz", default=EDGE_VOICE, help="voz de edge-tts, ej. es-ES-AlvaroNeural, es-ES-ElviraNeural, ca-ES-EnricNeural")
     ap.add_argument("--fondo", default="procedural", help="procedural | pexels | video:ruta.mp4")
     ap.add_argument("--mascota", default="auto", help="auto | 3d | 2d | none")
@@ -50,6 +52,8 @@ def main() -> None:
     ap.add_argument("--preview", action="store_true", help="guarda también algunos fotogramas PNG")
     ap.add_argument("--out", type=Path, help="ruta del .mp4 de salida")
     a = ap.parse_args()
+    if a.voz_dir:
+        os.environ["VOZ_DIR"] = a.voz_dir
 
     OUTPUT.mkdir(exist_ok=True)
     t0 = time.time()
