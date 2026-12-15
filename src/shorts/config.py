@@ -63,6 +63,10 @@ class RenderConfig:
     subtitle_y: float = 0.66  # posición vertical (fracción de la altura)
     sfx: bool = True
     sfx_volume: float = 0.35
+    music: bool = True
+    music_volume: float = 0.22  # música en silencios
+    music_ducked: float = 0.07  # música mientras habla la voz
+    lufs: float = -14.0  # sonoridad objetivo (TikTok/Reels/YouTube)
     bg_darken: float = 0.45  # 0 = sin oscurecer, 1 = negro
     bg_blur: float = 0.0  # radio de desenfoque para fondos foto (los vídeo usan bg_video_blur)
     bg_video_blur: float = 12.0

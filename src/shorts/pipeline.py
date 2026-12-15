@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import sfx
+from . import music, sfx
 from .audio import SR, envelope, load_audio, mix_at, save_wav
 from .backgrounds import KenBurns, VideoBackground, scene_background
 from .config import RenderConfig
@@ -65,12 +65,17 @@ def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.nd
                 mix_at(track, sfx.get("ding"), st.start, cfg.sfx_volume * 0.8)
             for when in element_times(st):
                 mix_at(track, sfx.get("pop"), when, cfg.sfx_volume * 0.7)
+    if cfg.music:
+        bg = music.background(len(track) / SR)
+        track += bg[: len(track)] * music.duck_gain(voice, cfg.music_volume, cfg.music_ducked)
     track += voice
     peak = np.abs(track).max()
     if peak > 0.98:
         track *= 0.98 / peak
     track = track[: int(total * SR)]
-    save_wav(out, track)
+    raw = out.with_name(out.stem + "_raw.wav")
+    save_wav(raw, track)
+    music.loudnorm(raw, out, cfg.lufs)
     return voice[: int(total * SR)]
 
 

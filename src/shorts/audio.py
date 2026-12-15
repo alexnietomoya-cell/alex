@@ -10,13 +10,25 @@ import numpy as np
 SR = 44100  # todo el pipeline trabaja en mono 44.1 kHz float32
 
 
+def ffmpeg_exe() -> str:
+    """FFmpeg del sistema si está en el PATH; si no, el que trae imageio-ffmpeg."""
+    import shutil
+
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    import imageio_ffmpeg
+
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def load_audio(path: str | Path) -> np.ndarray:
     """Decodifica cualquier formato (mp3, wav...) a mono float32 a 44.1 kHz.
 
     La duración exacta de un clip es len(muestras) / SR: es la medida que usamos
     para sincronizar, no la que diga la cabecera del mp3 (que puede mentir con VBR).
     """
-    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
+    cmd = [ffmpeg_exe(), "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
     raw = subprocess.run(cmd, check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
 
