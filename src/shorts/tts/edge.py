@@ -15,12 +15,12 @@ from .base import TTSProvider, TTSResult, Word
 # Las voces es-ES de edge-tts no aceptan estilos SSML (cheerful, etc.), así que
 # la "emoción" se aproxima con velocidad y tono.
 PROSODY = {
-    "entusiasmo": ("+14%", "+6Hz"),
-    "divertido": ("+12%", "+4Hz"),
-    "sorpresa": ("+10%", "+8Hz"),
-    "curiosidad": ("+8%", "+2Hz"),
-    "calma": ("+2%", "-2Hz"),
-    "serio": ("+0%", "-5Hz"),
+    "entusiasmo": ("+6%", "+4Hz"),
+    "divertido": ("+5%", "+3Hz"),
+    "sorpresa": ("+3%", "+6Hz"),
+    "curiosidad": ("+2%", "+2Hz"),
+    "calma": ("-3%", "-2Hz"),
+    "serio": ("-4%", "-4Hz"),
 }
 
 
@@ -31,7 +31,7 @@ class EdgeTTS(TTSProvider):
         self.voice = voice
 
     async def _run(self, text: str, emocion: str, out_path: Path) -> list[Word]:
-        rate, pitch = PROSODY.get(emocion, ("+8%", "+0Hz"))
+        rate, pitch = PROSODY.get(emocion, ("+2%", "+0Hz"))
         comm = edge_tts.Communicate(text, self.voice, rate=rate, pitch=pitch, boundary="WordBoundary")
         words: list[Word] = []
         with open(out_path, "wb") as f:

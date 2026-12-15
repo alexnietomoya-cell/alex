@@ -53,7 +53,7 @@ class RenderConfig:
     height: int = 1920
     fps: int = 30
     # Pausa entre escenas (s): da aire a la voz y deja sitio al whoosh.
-    scene_gap: float = 0.25
+    scene_gap: float = 0.5
     font_path: str = field(default_factory=default_font)
     # Colores estilo Hormozi
     color_text: tuple = (255, 255, 255)

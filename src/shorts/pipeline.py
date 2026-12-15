@@ -159,10 +159,38 @@ def popup_times(st: SceneTiming) -> list[tuple[float, float, object]]:
     return [tuple(x) for x in out]
 
 
+def word_time(st: SceneTiming, word: str | None, after: float = 0.0) -> float | None:
+    """Momento (local) en que la voz dice `word` (primera palabra), a partir de `after`."""
+    if not word or not word.strip():
+        return None
+    target = norm(word.split()[0])
+    return next((w.start for w in st.words if w.start >= after - 0.01 and norm(w.text) == target), None)
+
+
+def times3d(st: SceneTiming) -> tuple[list[float], list[float]]:
+    """Cuándo aparece cada vector y cada plano de la escena 3D (tiempo local)."""
+    e3 = st.scene.escena3d
+    vs, last = [], 0.0
+    fallback = _stagger(len(e3.vectores), st.voice_dur)
+    for k, v in enumerate(e3.vectores):
+        t = word_time(st, v.en_palabra, last)
+        t = fallback[k] if t is None else t
+        vs.append(t)
+        last = t
+    ps = []
+    for pl in e3.planos:
+        t = word_time(st, pl.en_palabra)
+        ps.append(t if t is not None else max(vs[:2] or [0.5]) + 0.8)
+    return vs, ps
+
+
 def element_times(st: SceneTiming) -> list[float]:
     """Momentos (globales) en que aparece cada punto de tarjeta, vector o gráfico: llevan 'pop'."""
     sc, times = st.scene, [st.start + a for a, _, _ in popup_times(st)]
-    if sc.diagrama:
+    if sc.escena3d:
+        a, b = times3d(st)
+        times += [st.start + t for t in a + b]
+    elif sc.diagrama:
         times += [st.start + t for t in _stagger(len(sc.diagrama.vectores), st.voice_dur)]
     elif sc.tarjeta:
         times += [st.start + t for t in _stagger(len(sc.tarjeta.puntos), st.voice_dur)]
@@ -198,6 +226,12 @@ class Renderer:
             VectorDiagram(st.scene.diagrama, cfg, int(W * 0.84), int(H * 0.27)) if st.scene.diagrama else None
             for st in timings
         ]
+        from .graphics3d import Scene3D
+        self.s3d = [
+            (Scene3D(st.scene.escena3d, cfg, int(W * 0.92), int(H * 0.40)), *times3d(st)) if st.scene.escena3d else None
+            for st in timings
+        ]
+        self.clips = [_load_clip(st.scene.clip, int(W * 0.9)) if st.scene.clip else None for st in timings]
         self.mascot = load_mascot(cfg, mascot_mode)
         self.tension = tension_points(timings) if cfg.tension else []
         self._sub_cache: dict = {}
@@ -255,7 +289,17 @@ class Renderer:
 
         # diagrama o tarjeta, siempre debajo del titular
         top = max(int(H * 0.19), int(H * 0.115) + self.heads[i].height // 2 + int(H * 0.005))
-        if self.diagrams[i] is not None:
+        if self.clips[i] is not None:
+            img = _clip_frame(self.clips[i], max(0.0, t - block_start))
+            frame.alpha_composite(img, ((W - img.width) // 2, top))
+        elif self.s3d[i] is not None:
+            sc3, va, pa = self.s3d[i]
+            img = sc3.render(lt, va, pa)
+            k3 = ease_out_back((t - block_start) / 0.4)
+            if k3 < 0.99:
+                img = img.resize((max(1, int(img.width * k3)), max(1, int(img.height * k3))), Image.BILINEAR)
+            frame.alpha_composite(img, ((W - img.width) // 2, top + (int(H * 0.40) - img.height) // 2))
+        elif self.diagrams[i] is not None:
             times = _stagger(len(sc.diagrama.vectores), st.voice_dur)
             prog = [min(1.0, max(0.0, (lt - a) / 0.45)) for a in times]
             img = self.diagrams[i].render(prog)
@@ -346,6 +390,17 @@ class Renderer:
         bar = int(W * min(1.0, t / self.total))
         frame.paste((255, 230, 0, 255), (0, 0, max(1, bar), max(4, H // 240)))
         return np.asarray(frame.convert("RGB"))
+
+
+def _load_clip(path: str, width: int):
+    from moviepy import VideoFileClip
+    c = VideoFileClip(path, audio=False)
+    return c.resized(width=width)
+
+
+def _clip_frame(clip, t: float) -> Image.Image:
+    t = min(t, clip.duration - 1.0 / max(1, clip.fps or 30))  # al acabar se queda en el último fotograma
+    return Image.fromarray(clip.get_frame(t)).convert("RGBA")
 
 
 def _zoom_box(W: int, H: int, z: float, dx: float = 0, dy: float = 0):

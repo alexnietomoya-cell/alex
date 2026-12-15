@@ -40,6 +40,42 @@ class Diagrama(BaseModel):
     vectores: List[Vector2D] = Field(description="2-5 vectores con coordenadas pequeñas (entre -3 y 3)")
 
 
+Color = Literal["blanco", "amarillo", "verde", "rojo", "azul", "gris"]
+
+
+class Vector3D(BaseModel):
+    nombre: str = Field(description="Etiqueta corta, ej. 'u', 'w', 'u+w'")
+    x: float
+    y: float
+    z: float
+    desde: Optional[str] = Field(default=None, description="Empieza en la punta de este vector (punta con cola)")
+    color: Color = "blanco"
+    discontinuo: bool = False
+    en_palabra: Optional[str] = Field(default=None, description="Palabra de la narración en la que aparece")
+
+
+class Plano3D(BaseModel):
+    """Plano que generan dos vectores (su span), semitransparente."""
+
+    generadores: List[str] = Field(description="Nombres de los 2 vectores que lo generan")
+    color: Color = "azul"
+    en_palabra: Optional[str] = None
+    etiqueta: Optional[str] = Field(default=None, description="Texto corto junto al plano, ej. 'span{u, w}'")
+
+
+class Escena3D(BaseModel):
+    """Vista 3D tipo GeoGebra: ejes, suelo, vectores y planos, con la cámara girando despacio."""
+
+    vectores: List[Vector3D] = Field(description="1-4 vectores con coordenadas enteras pequeñas (0-2)")
+    planos: List[Plano3D] = Field(default_factory=list)
+    objeto: Optional[Literal["dron", "coche", "taza", "pelota"]] = Field(
+        default=None, description="Objeto cotidiano que se mueve por la punta de los vectores (ejemplo de la vida real)"
+    )
+    orbita: float = Field(default=6.0, description="Grados por segundo de giro de la cámara (0 = fija)")
+    azimut: float = Field(default=-35.0, description="Ángulo inicial de la cámara")
+    elevacion: float = Field(default=28.0)
+
+
 class Grafico(BaseModel):
     """Gráfico corto que salta en pantalla justo cuando la voz dice `en_palabra`."""
 
@@ -48,7 +84,7 @@ class Grafico(BaseModel):
     texto: Optional[str] = Field(default=None, description="Fórmula o frase corta (máx. 22 caracteres)")
     filas: Optional[List[List[str]]] = Field(default=None, description="Solo para 'matriz': filas de celdas")
     vectores: Optional[List[Vector2D]] = Field(default=None, description="Solo para 'vectores'")
-    duracion: float = Field(default=2.0, description="Segundos en pantalla (1.2-3)")
+    duracion: float = Field(default=2.6, description="Segundos en pantalla (1.5-4)")
 
 
 class Escena(BaseModel):
@@ -70,6 +106,10 @@ class Escena(BaseModel):
     diagrama: Optional[Diagrama] = Field(
         default=None, description="Opcional: vectores en el plano para ilustrar la escena (sustituye a la tarjeta)"
     )
+    escena3d: Optional[Escena3D] = Field(
+        default=None, description="Opcional: vista 3D (sustituye a diagrama y tarjeta)"
+    )
+    clip: Optional[str] = Field(default=None, description="Opcional: ruta a un mp4 sin audio que se ve arriba durante la escena")
     graficos: List[Grafico] = Field(
         default_factory=list, description="2-4 gráficos cortos sincronizados con palabras de la narración"
     )
