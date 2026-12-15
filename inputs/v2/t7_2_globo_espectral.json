@@ -1,0 +1,161 @@
+{
+ "titulo": "Aplasta un globo",
+ "tema": "Teorema espectral",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Aplasta un globo como quieras. Siempre tiene tres ejes perpendiculares: uno largo, uno medio y uno corto. Eso es el teorema espectral.",
+   "texto_pantalla": "Tres ejes perpendiculares",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "espectral"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "largo",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "largo"
+     },
+     {
+      "nombre": "medio",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "medio"
+     },
+     {
+      "nombre": "corto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul",
+      "en_palabra": "corto"
+     }
+    ],
+    "planos": [],
+    "orbita": 10,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "pelota",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Teorema espectral: un operador simétrico siempre tiene una base ortonormal de vectores propios.",
+   "texto_pantalla": "Simétrico → base ortonormal",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ortonormal"
+   ],
+   "graficos": []
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "En esa base, la matriz es diagonal: solo estira cada eje. Tres, dos y uno, como el globo.",
+   "texto_pantalla": "Diagonal en esa base",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonal"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "diagonal",
+     "tipo": "matriz",
+     "duracion": 3.0,
+     "filas": [
+      [
+       "3",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "2",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo al regalo: el cambio de base es ortogonal, así que su inversa es su traspuesta. No calculas ninguna inversa.",
+   "texto_pantalla": "P⁻¹ = Pᵀ",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "traspuesta"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "traspuesta",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "P⁻¹ = Pᵀ"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Y los vectores propios de valores distintos ya salen perpendiculares. Gram-Schmidt solo dentro de cada valor repetido.",
+   "texto_pantalla": "Distintos: ya ⟂",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "perpendiculares"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "perpendiculares",
+     "tipo": "check",
+     "duracion": 2.2,
+     "texto": "YA SON ⟂"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: escribe la justificación. Base ortonormal y matriz simétrica, luego diagonaliza en base ortonormal.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "justificación"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Justifica primero",
+     "Simétrico → diagonaliza",
+     "P ortogonal"
+    ]
+   }
+  }
+ ]
+}

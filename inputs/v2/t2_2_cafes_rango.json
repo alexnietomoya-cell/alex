@@ -1,0 +1,190 @@
+{
+ "titulo": "La cuenta que no te dice nada",
+ "tema": "Gauss y rango",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Tu amigo te da dos pistas para adivinar un precio. Y resulta que una no vale nada. Te lo demuestro con Gauss.",
+   "texto_pantalla": "Una pista no vale nada",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "nada"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "pista 1",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "dos"
+     },
+     {
+      "nombre": "pista 2",
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "discontinuo": true,
+      "en_palabra": "nada"
+     }
+    ],
+    "planos": [],
+    "orbita": 4,
+    "elevacion": 60,
+    "azimut": -35,
+    "objeto": "taza",
+    "ejes": [
+     "café",
+     "cruasán",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Pista uno: un café y un cruasán cuestan tres euros. Pista dos: dos cafés y dos cruasanes, seis euros.",
+   "texto_pantalla": "Dos pistas",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "café"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "uno",
+     "tipo": "matriz",
+     "duracion": 3.0,
+     "filas": [
+      [
+       "1",
+       "1",
+       "|",
+       "3"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "dos",
+     "tipo": "matriz",
+     "duracion": 3.4,
+     "filas": [
+      [
+       "1",
+       "1",
+       "|",
+       "3"
+      ],
+      [
+       "2",
+       "2",
+       "|",
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Gauss: a la segunda fila le restas dos veces la primera. Dos menos dos, cero. Seis menos seis, cero. Fila entera de ceros.",
+   "texto_pantalla": "Fila 2 − 2·Fila 1",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ceros"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "restas",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "F2 − 2·F1"
+    },
+    {
+     "en_palabra": "Fila",
+     "tipo": "matriz",
+     "duracion": 3.0,
+     "filas": [
+      [
+       "1",
+       "1",
+       "|",
+       "3"
+      ],
+      [
+       "0",
+       "0",
+       "|",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo: la segunda pista era la primera repetida, pero por dos. No aportaba información nueva.",
+   "texto_pantalla": "Era la misma pista",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "repetida"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "repetida",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "PISTA REPETIDA"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Eso es el rango: cuántas filas no nulas quedan. Aquí, una. El rango cuenta la información de verdad.",
+   "texto_pantalla": "Rango = info real",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "rango"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "rango",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "rango = 1"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: escalona con Gauss y cuenta filas no nulas. Ese número es el rango.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "rango"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Escalona con Gauss",
+     "Cuenta filas no nulas",
+     "Eso es el rango"
+    ]
+   }
+  }
+ ]
+}

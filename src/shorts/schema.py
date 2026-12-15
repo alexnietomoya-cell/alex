@@ -71,6 +71,7 @@ class Escena3D(BaseModel):
     objeto: Optional[Literal["dron", "coche", "taza", "pelota"]] = Field(
         default=None, description="Objeto cotidiano que se mueve por la punta de los vectores (ejemplo de la vida real)"
     )
+    ejes: List[str] = Field(default_factory=lambda: ["x", "y", "z"], description="Nombres de los 3 ejes")
     orbita: float = Field(default=6.0, description="Grados por segundo de giro de la cámara (0 = fija)")
     azimut: float = Field(default=-35.0, description="Ángulo inicial de la cámara")
     elevacion: float = Field(default=28.0)

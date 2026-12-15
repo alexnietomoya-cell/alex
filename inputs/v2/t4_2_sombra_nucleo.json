@@ -1,0 +1,234 @@
+{
+ "titulo": "Lo que la sombra se come",
+ "tema": "Núcleo e imagen",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "A mediodía, la sombra de un palo vertical es un punto. El palo entero desaparece. Eso es el núcleo.",
+   "texto_pantalla": "El palo desaparece",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "núcleo"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "palo",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "azul",
+      "en_palabra": "palo"
+     },
+     {
+      "nombre": "dron",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "sombra",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "gris",
+      "discontinuo": true,
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "La sombra es una aplicación lineal: coge cualquier vector del espacio y lo aplasta contra el suelo.",
+   "texto_pantalla": "Sombra = aplicación",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "aplicación"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "color": "amarillo",
+      "en_palabra": "vector"
+     },
+     {
+      "nombre": "f(v)",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "gris",
+      "discontinuo": true,
+      "en_palabra": "aplasta"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "El núcleo es lo que va a parar al cero: la dirección vertical. Dimensión uno.",
+   "texto_pantalla": "Núcleo: lo vertical",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "núcleo"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Dimensión",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "dim Ker = 1"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "arriba",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "rojo",
+      "en_palabra": "vertical"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "La imagen es donde caen las sombras: todo el suelo. Dimensión dos.",
+   "texto_pantalla": "Imagen: el suelo",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "imagen"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Dimensión",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "dim Im = 2"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "a",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "b",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "a",
+       "b"
+      ],
+      "color": "verde",
+      "en_palabra": "suelo",
+      "etiqueta": "imagen"
+     }
+    ],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo al teorema: uno más dos, tres. Núcleo más imagen da siempre la dimensión de salida. Si no cuadra, tienes un error.",
+   "texto_pantalla": "1 + 2 = 3",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "teorema"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "uno",
+     "tipo": "formula",
+     "duracion": 3.2,
+     "texto": "dim Ker + dim Im = 3"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: núcleo, resuelve f igual a cero. Imagen, mira el rango. Y el teorema para cuadrar.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "núcleo",
+    "Imagen"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Ker: f(x) = 0",
+     "Im: rango de A",
+     "Ker + Im = dim salida"
+    ]
+   }
+  }
+ ]
+}

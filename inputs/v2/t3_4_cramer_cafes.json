@@ -1,0 +1,178 @@
+{
+ "titulo": "Los precios con Cramer",
+ "tema": "Regla de Cramer",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Adivina el precio del café y del cruasán solo dividiendo dos números. Sin despejar nada.",
+   "texto_pantalla": "Solo dividir",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "dividiendo"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "pista 1",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "café"
+     },
+     {
+      "nombre": "pista 2",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "cruasán"
+     }
+    ],
+    "planos": [],
+    "orbita": 4,
+    "elevacion": 60,
+    "azimut": -35,
+    "objeto": "taza",
+    "ejes": [
+     "café",
+     "cruasán",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Pistas: un café y un cruasán, tres euros. Un café y dos cruasanes, cuatro euros.",
+   "texto_pantalla": "Dos pistas",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "tres",
+    "cuatro"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Pistas",
+     "tipo": "matriz",
+     "duracion": 3.6,
+     "filas": [
+      [
+       "1",
+       "1",
+       "|",
+       "3"
+      ],
+      [
+       "1",
+       "2",
+       "|",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Determinante de la matriz: uno por dos menos uno por uno. Uno. Como no es cero, Cramer funciona.",
+   "texto_pantalla": "det A = 1",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "Cramer"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Determinante",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "1·2 − 1·1 = 1"
+    },
+    {
+     "en_palabra": "Cramer",
+     "tipo": "check",
+     "duracion": 2.0,
+     "texto": "det ≠ 0"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Para el café, cambias su columna por los precios: tres por dos menos uno por cuatro, dos. Dos entre uno: el café vale dos euros.",
+   "texto_pantalla": "Café = 2 €",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "café"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "tres",
+     "tipo": "matriz",
+     "duracion": 2.8,
+     "filas": [
+      [
+       "3",
+       "1"
+      ],
+      [
+       "4",
+       "2"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "Dos",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "café = 2/1 = 2 €"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo: si el determinante da cero, Cramer no sirve. Hay que volver a comparar rangos.",
+   "texto_pantalla": "Si det = 0, no",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cero"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "cero",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "det = 0: NO"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: cada incógnita, su columna cambiada, entre el determinante. Solo si no es cero.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "determinante"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "xᵢ = det(Aᵢ) / det(A)",
+     "Solo si det A ≠ 0"
+    ]
+   }
+  }
+ ]
+}

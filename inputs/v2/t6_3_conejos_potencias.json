@@ -1,0 +1,164 @@
+{
+ "titulo": "Los conejos y la potencia diez",
+ "tema": "Potencias con diagonalización",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Si cada mes los conejos se duplican, en diez meses no multiplicas diez matrices. Elevas un número. Te enseño el truco.",
+   "texto_pantalla": "A¹⁰ sin sufrir",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "truco"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "diez",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "2¹⁰ = 1024"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "conejos",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "duplican"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "pelota",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Si A diagonaliza, A es P por D por P inversa. Al elevar, las P de en medio se cancelan.",
+   "texto_pantalla": "A = PDP⁻¹",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cancelan"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "A",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "A = P·D·P⁻¹"
+    },
+    {
+     "en_palabra": "cancelan",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "Aⁿ = P·Dⁿ·P⁻¹"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Y elevar una diagonal es elevar cada número. Dos a la diez, mil veinticuatro. Uno a la diez, uno.",
+   "texto_pantalla": "Dⁿ: cada número",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "elevar"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "diez",
+     "tipo": "matriz",
+     "duracion": 2.6,
+     "filas": [
+      [
+       "2¹⁰",
+       "0"
+      ],
+      [
+       "0",
+       "1¹⁰"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "mil",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "2¹⁰ = 1024"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo al orden: P, luego D a la n, luego P inversa. Si lo cambias, el resultado está mal.",
+   "texto_pantalla": "Orden: P, Dⁿ, P⁻¹",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "orden"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "orden",
+     "tipo": "cruz",
+     "duracion": 2.2,
+     "texto": "P⁻¹ · Dⁿ · P"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Truco de comprobación: la traza de A a la n es la suma de los valores propios elevados. Mil veinticuatro más uno.",
+   "texto_pantalla": "Comprueba con la traza",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "traza"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "traza",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "tr = 1024 + 1"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: diagonaliza, eleva la diagonal, y vuelve con P y P inversa.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonal"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Aⁿ = P Dⁿ P⁻¹",
+     "Dⁿ: eleva la diagonal",
+     "Comprueba la traza"
+    ]
+   }
+  }
+ ]
+}

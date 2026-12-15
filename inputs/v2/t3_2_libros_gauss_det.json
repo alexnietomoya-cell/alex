@@ -1,0 +1,194 @@
+{
+ "titulo": "Empuja la pila de libros",
+ "tema": "Determinantes con Gauss",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Empuja una pila de libros hacia un lado. Se inclina, pero ocupa exactamente lo mismo. Ese es el truco para calcular determinantes.",
+   "texto_pantalla": "Mismo volumen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "exactamente"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "base",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "fondo",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde"
+     },
+     {
+      "nombre": "recta",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "gris",
+      "discontinuo": true
+     },
+     {
+      "nombre": "inclinada",
+      "x": 1,
+      "y": 0,
+      "z": 2,
+      "color": "azul",
+      "en_palabra": "inclina"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "base",
+       "fondo"
+      ],
+      "color": "rojo",
+      "etiqueta": "libros"
+     }
+    ],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Inclinar la pila es sumarle a una fila un múltiplo de otra. Y eso no cambia el determinante. Cero cambios.",
+   "texto_pantalla": "Sumar filas: igual",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "determinante"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "sumarle",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "F2 + k·F1"
+    },
+    {
+     "en_palabra": "Cero",
+     "tipo": "check",
+     "duracion": 2.4,
+     "texto": "det NO CAMBIA"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Así que haces ceros por debajo de la diagonal sin miedo, hasta dejar la matriz triangular.",
+   "texto_pantalla": "Hasta triangular",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "triangular"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "triangular",
+     "tipo": "matriz",
+     "duracion": 3.0,
+     "filas": [
+      [
+       "2",
+       "5",
+       "7"
+      ],
+      [
+       "0",
+       "3",
+       "1"
+      ],
+      [
+       "0",
+       "0",
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Y en una triangular el determinante es multiplicar la diagonal. Dos por tres por uno: seis. Sin más cuentas.",
+   "texto_pantalla": "Diagonal: 2·3·1 = 6",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonal"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Dos",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "2 · 3 · 1 = 6"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo con las otras dos operaciones: cambiar dos filas cambia el signo, y multiplicar una fila por k multiplica el determinante por k.",
+   "texto_pantalla": "Las otras dos",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "signo"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "signo",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "F1 ↔ F2: −det"
+    },
+    {
+     "en_palabra": "multiplica",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "k·F: k·det"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: suma filas sin miedo, deja triangular, y multiplica la diagonal.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonal"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "F + k·F: no cambia",
+     "Cambiar filas: −",
+     "Triangular: diagonal"
+    ]
+   }
+  }
+ ]
+}

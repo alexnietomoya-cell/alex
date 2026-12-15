@@ -1,0 +1,190 @@
+{
+ "titulo": "La sombra del dron a mediodía",
+ "tema": "Proyección ortogonal",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "La sombra de un dron a mediodía es la mejor aproximación que existe de ese dron en el suelo. Y eso es una proyección ortogonal.",
+   "texto_pantalla": "Sombra = proyección",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "proyección"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "dron",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "color": "azul"
+     },
+     {
+      "nombre": "sombra",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "gris",
+      "discontinuo": true,
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "El dron está en dos, uno, dos. Su sombra en el suelo: dos, uno, cero.",
+   "texto_pantalla": "(2,1,2) → (2,1,0)",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "sombra"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "color": "azul",
+      "en_palabra": "dron"
+     },
+     {
+      "nombre": "proyección",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Lo que sobra es la altura: cero, cero, dos. Y ese trozo es perpendicular al suelo.",
+   "texto_pantalla": "Resto ⟂ suelo",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "perpendicular"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "proyección",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "resto",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "rojo",
+      "desde": "proyección",
+      "en_palabra": "altura"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo, esto es lo que se comprueba en el examen: lo que sobra al proyectar tiene que caer en el ortogonal. Si no, hay un error.",
+   "texto_pantalla": "Comprueba el resto",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ortogonal"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "ortogonal",
+     "tipo": "check",
+     "duracion": 2.4,
+     "texto": "RESTO ⟂ W"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Con una base ortogonal del suelo, la proyección es sumar la sombra sobre cada vector de la base.",
+   "texto_pantalla": "Suma de sombras",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "sombra"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "proyección",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "Σ (v·uᵢ)/(uᵢ·uᵢ) uᵢ"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: proyección más resto igual al vector, y el resto perpendicular.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "perpendicular"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "v = proy + resto",
+     "resto ⟂ W",
+     "Base ortogonal"
+    ]
+   }
+  }
+ ]
+}

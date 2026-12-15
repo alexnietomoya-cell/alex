@@ -1,0 +1,201 @@
+{
+ "titulo": "Empujar el carrito en diagonal",
+ "tema": "Producto escalar",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Si empujas el carrito del súper desde arriba, en diagonal, parte de tu fuerza se pierde. El producto escalar te dice cuánta.",
+   "texto_pantalla": "Fuerza perdida",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "escalar"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "avance",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "fuerza",
+      "x": 2,
+      "y": 0,
+      "z": 1.5,
+      "color": "rojo",
+      "en_palabra": "diagonal"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "coche",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Solo cuenta la parte de la fuerza que va en la dirección del movimiento. Es la sombra de un vector sobre el otro.",
+   "texto_pantalla": "Solo cuenta la sombra",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "sombra"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "fuerza",
+      "x": 2,
+      "y": 0,
+      "z": 1.5,
+      "color": "rojo"
+     },
+     {
+      "nombre": "útil",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "discontinuo": true,
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "coche",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Producto escalar: multiplicas componente a componente y sumas. Dos, cero, por uno, uno: dos más cero, dos.",
+   "texto_pantalla": "u·v = Σ uᵢvᵢ",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "escalar"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "multiplicas",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "(2,0)·(1,1) = 2+0"
+    },
+    {
+     "en_palabra": "dos",
+     "tipo": "formula",
+     "duracion": 1.8,
+     "texto": "= 2"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo al caso clave: si empujas en perpendicular, hacia abajo, no avanza nada. Producto escalar cero. Vectores ortogonales.",
+   "texto_pantalla": "Perpendicular = 0",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ortogonales"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "ortogonales",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "u·v = 0"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "avance",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "fuerza",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "rojo",
+      "en_palabra": "perpendicular"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "coche",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Y un vector consigo mismo da su longitud al cuadrado. Siempre positivo, salvo el cero. Eso se llama definido positivo.",
+   "texto_pantalla": "v·v > 0",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "positivo"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "longitud",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "v·v = ‖v‖²"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: simétrico, definido positivo, y ortogonal significa producto cero.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ortogonal"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Simétrico",
+     "Definido positivo",
+     "u ⟂ v ⇔ u·v = 0"
+    ]
+   }
+  }
+ ]
+}

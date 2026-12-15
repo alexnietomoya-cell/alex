@@ -1,72 +1,303 @@
 {
-  "titulo": "El botón que sobra en tu dron",
-  "tema": "Combinación lineal e independencia lineal",
-  "escenas": [
+ "titulo": "El botón que sobra en tu dron",
+ "tema": "Independencia lineal",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Este dron tiene cuatro botones. Adelante, derecha, arriba… y diagonal. Uno de ellos es un timo. ¿Cuál?",
+   "texto_pantalla": "¿Qué botón sobra?",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "timo"
+   ],
+   "graficos": [
     {
-      "id": 1, "tipo": "hook", "emocion": "sorpresa",
-      "texto_narracion": "Este dron tiene cuatro botones. Adelante, derecha, arriba… y diagonal. Uno de ellos es un timo. ¿Cuál?",
-      "texto_pantalla": "¿Qué botón sobra?",
-      "prompt_visual": "drone flying indoor room",
-      "palabras_clave": ["timo"],
-      "escena3d": {"objeto": "dron", "orbita": 8, "vectores": [
-        {"nombre": "adelante", "x": 2, "y": 0, "z": 0, "color": "amarillo", "en_palabra": "Adelante"},
-        {"nombre": "derecha", "x": 0, "y": 2, "z": 0, "color": "verde", "en_palabra": "derecha"},
-        {"nombre": "arriba", "x": 0, "y": 0, "z": 2, "color": "azul", "en_palabra": "arriba"},
-        {"nombre": "diagonal", "x": 2, "y": 2, "z": 0, "color": "rojo", "en_palabra": "diagonal"}]},
-      "graficos": [{"en_palabra": "timo", "tipo": "texto", "texto": "1 SOBRA", "duracion": 2.0}]
-    },
-    {
-      "id": 2, "tipo": "desarrollo", "emocion": "curiosidad",
-      "texto_narracion": "Pulsa adelante. Luego, derecha. ¿Dónde acabas? Justo donde te deja el botón diagonal. Adelante más derecha. Nada más.",
-      "texto_pantalla": "Adelante + derecha",
-      "prompt_visual": "drone moving",
-      "palabras_clave": ["diagonal"],
-      "escena3d": {"objeto": "dron", "orbita": 5, "vectores": [
-        {"nombre": "adelante", "x": 2, "y": 0, "z": 0, "color": "amarillo", "en_palabra": "adelante"},
-        {"nombre": "derecha", "x": 0, "y": 2, "z": 0, "color": "verde", "desde": "adelante", "en_palabra": "derecha"},
-        {"nombre": "diagonal", "x": 2, "y": 2, "z": 0, "color": "rojo", "discontinuo": true, "en_palabra": "diagonal"}]},
-      "graficos": [{"en_palabra": "Nada", "tipo": "formula", "texto": "diagonal = a + d", "duracion": 3.0}]
-    },
-    {
-      "id": 3, "tipo": "desarrollo", "emocion": "entusiasmo",
-      "texto_narracion": "Eso es una combinación lineal: sumar vectores, cada uno las veces que quieras. Y si un vector se puede fabricar con los demás, sobra. Decimos que son dependientes.",
-      "texto_pantalla": "Si se fabrica, sobra",
-      "prompt_visual": "lego bricks",
-      "palabras_clave": ["combinación", "dependientes"],
-      "tarjeta": {"titulo": "Combinación lineal", "puntos": ["a·u + b·v", "Se fabrica → sobra"]},
-      "graficos": [{"en_palabra": "dependientes", "tipo": "cruz", "texto": "DEPENDIENTES", "duracion": 2.4}]
-    },
-    {
-      "id": 4, "tipo": "ejemplo", "emocion": "serio",
-      "texto_narracion": "Pero ojo. Con adelante y derecha solo te mueves por el suelo. Combínalos como quieras: no despegas ni un centímetro.",
-      "texto_pantalla": "Atrapado en el suelo",
-      "prompt_visual": "floor",
-      "palabras_clave": ["suelo"],
-      "escena3d": {"objeto": "dron", "orbita": 6, "elevacion": 32, "vectores": [
-        {"nombre": "adelante", "x": 2, "y": 0, "z": 0, "color": "amarillo", "en_palabra": "adelante"},
-        {"nombre": "derecha", "x": 0, "y": 2, "z": 0, "color": "verde", "desde": "adelante", "en_palabra": "derecha"}],
-        "planos": [{"generadores": ["adelante", "derecha"], "color": "azul", "en_palabra": "suelo", "etiqueta": "el suelo"}]}
-    },
-    {
-      "id": 5, "tipo": "desarrollo", "emocion": "entusiasmo",
-      "texto_narracion": "Para despegar necesitas arriba. Ese no lo fabrica nadie: es independiente. Con estos tres llegas a cualquier punto de la habitación.",
-      "texto_pantalla": "Tres y ninguno sobra",
-      "prompt_visual": "drone taking off",
-      "palabras_clave": ["independiente"],
-      "escena3d": {"objeto": "dron", "orbita": 7, "elevacion": 26, "vectores": [
-        {"nombre": "adelante", "x": 2, "y": 0, "z": 0, "color": "amarillo"},
-        {"nombre": "derecha", "x": 0, "y": 2, "z": 0, "color": "verde", "desde": "adelante"},
-        {"nombre": "arriba", "x": 0, "y": 0, "z": 2, "color": "azul", "desde": "derecha", "en_palabra": "arriba"}],
-        "planos": [{"generadores": ["adelante", "derecha"], "color": "azul"}]},
-      "graficos": [{"en_palabra": "independiente", "tipo": "check", "texto": "INDEPENDIENTE", "duracion": 2.4}]
-    },
-    {
-      "id": 6, "tipo": "resumen", "emocion": "calma",
-      "texto_narracion": "Para el examen: dependientes, uno se fabrica con los demás. Independientes, ninguno sobra. Y en el espacio, como mucho tres.",
-      "texto_pantalla": "Para el examen",
-      "prompt_visual": "student desk",
-      "palabras_clave": ["dependientes", "Independientes"],
-      "tarjeta": {"titulo": "Para el examen", "puntos": ["Dependientes: uno sobra", "Independientes: ninguno", "En ℝ³: máximo 3"]}
+     "en_palabra": "timo",
+     "tipo": "texto",
+     "duracion": 2.0,
+     "texto": "1 SOBRA"
     }
-  ]
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "adelante",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Adelante"
+     },
+     {
+      "nombre": "derecha",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "derecha"
+     },
+     {
+      "nombre": "arriba",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "azul",
+      "en_palabra": "arriba"
+     },
+     {
+      "nombre": "diagonal",
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "diagonal"
+     }
+    ],
+    "planos": [],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron"
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Pulsa adelante. Luego, derecha. Acabas justo donde te deja diagonal. O sea: diagonal es adelante más derecha.",
+   "texto_pantalla": "Adelante + derecha",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonal"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "O",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "diagonal = a + d"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "adelante",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "adelante"
+     },
+     {
+      "nombre": "derecha",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "desde": "adelante",
+      "en_palabra": "derecha"
+     },
+     {
+      "nombre": "diagonal",
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "discontinuo": true,
+      "en_palabra": "Acabas"
+     }
+    ],
+    "planos": [],
+    "orbita": 5,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron"
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Eso es una combinación lineal: sumar botones, cada uno las veces que quieras. Dos de adelante y uno de derecha, por ejemplo.",
+   "texto_pantalla": "Combinación lineal",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "combinación"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "ejemplo",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "2a + 1d"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "a",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Dos"
+     },
+     {
+      "nombre": "a ",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "desde": "a",
+      "en_palabra": "adelante"
+     },
+     {
+      "nombre": "d",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "desde": "a ",
+      "en_palabra": "uno"
+     }
+    ],
+    "planos": [],
+    "orbita": 5,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron"
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Pero ojo. Con adelante y derecha solo te mueves por el suelo. Combínalos como quieras: no despegas ni un centímetro.",
+   "texto_pantalla": "Atrapado en el suelo",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "suelo"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "adelante",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "adelante"
+     },
+     {
+      "nombre": "derecha",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "desde": "adelante",
+      "en_palabra": "derecha"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "adelante",
+       "derecha"
+      ],
+      "color": "azul",
+      "en_palabra": "suelo",
+      "etiqueta": "el suelo"
+     }
+    ],
+    "orbita": 6,
+    "elevacion": 32,
+    "azimut": -35,
+    "objeto": "dron"
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Para despegar necesitas arriba. Ese no lo fabrica nadie: es independiente. Con estos tres llegas a cualquier punto.",
+   "texto_pantalla": "Tres y ninguno sobra",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "independiente"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "independiente",
+     "tipo": "check",
+     "duracion": 2.4,
+     "texto": "INDEPENDIENTE"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "adelante",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "derecha",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "desde": "adelante"
+     },
+     {
+      "nombre": "arriba",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "azul",
+      "desde": "derecha",
+      "en_palabra": "arriba"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "adelante",
+       "derecha"
+      ],
+      "color": "azul"
+     }
+    ],
+    "orbita": 7,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron"
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: dependientes, uno se fabrica con los demás. Independientes, ninguno sobra.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "dependientes",
+    "Independientes"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Dependientes: uno sobra",
+     "Independientes: ninguno",
+     "En ℝ³: máximo 3"
+    ]
+   }
+  }
+ ]
 }

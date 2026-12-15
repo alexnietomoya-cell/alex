@@ -1,0 +1,228 @@
+{
+ "titulo": "Tus batidos son vectores",
+ "tema": "Espacio vectorial",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Tu batido de fresa y plátano es un vector. En serio.",
+   "texto_pantalla": "Un batido = un vector",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "vector"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "batido",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "batido"
+     }
+    ],
+    "planos": [],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "taza",
+    "ejes": [
+     "fresa",
+     "plátano",
+     "leche"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Apunta cuánto lleva de cada cosa: dos de fresa, uno de plátano, cero de leche. Tres números. Un vector.",
+   "texto_pantalla": "(fresa, plátano, leche)",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "Tres"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "vector",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "(2, 1, 0)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "fresa",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "dos"
+     },
+     {
+      "nombre": "plátano",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "desde": "fresa",
+      "en_palabra": "uno"
+     },
+     {
+      "nombre": "batido",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "blanco",
+      "discontinuo": true,
+      "en_palabra": "Tres"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "taza",
+    "ejes": [
+     "fresa",
+     "plátano",
+     "leche"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Mezcla dos batidos: otro batido. Doble de receta: sigue siendo batido. Sumar y escalar sin salirte: espacio vectorial.",
+   "texto_pantalla": "Sumar y escalar",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "espacio"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "espacio",
+     "tipo": "check",
+     "duracion": 2.6,
+     "texto": "ESPACIO VECTORIAL"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "A",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "Mezcla"
+     },
+     {
+      "nombre": "B",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul",
+      "desde": "A",
+      "en_palabra": "batidos"
+     },
+     {
+      "nombre": "A+B",
+      "x": 2,
+      "y": 1,
+      "z": 1,
+      "color": "verde",
+      "discontinuo": true,
+      "en_palabra": "otro"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "taza",
+    "ejes": [
+     "fresa",
+     "plátano",
+     "leche"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Pero ojo, trampa de examen. Los batidos con exactamente dos plátanos no son espacio vectorial. Suma dos de ellos: cuatro plátanos. Te has salido.",
+   "texto_pantalla": "Trampa: te sales",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "exactamente"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "exactamente",
+     "tipo": "texto",
+     "duracion": 2.4,
+     "texto": "2 + 2 = 4"
+    },
+    {
+     "en_palabra": "salido",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "NO ES ESPACIO"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "divertido",
+   "texto_narracion": "Igual con polinomios de grado exactamente dos: x cuadrado menos x cuadrado da cero. Ya no es de grado dos.",
+   "texto_pantalla": "Polinomios: igual",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cero"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "cuadrado",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "x² + (−x²) = 0"
+    },
+    {
+     "en_palabra": "Ya",
+     "tipo": "cruz",
+     "duracion": 2.2,
+     "texto": "GRADO 2"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: si sumas o escalas y te sales del conjunto, no es espacio vectorial.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "sales"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Sumar: sigue dentro",
+     "Escalar: sigue dentro",
+     "Si te sales: NO"
+    ]
+   }
+  }
+ ]
+}

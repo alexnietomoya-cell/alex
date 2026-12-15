@@ -1,0 +1,248 @@
+{
+ "titulo": "El número que mide cuánto aplastas",
+ "tema": "Determinante como volumen",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Hay un número que te dice si una matriz aplasta tu caja de pizza hasta dejarla plana. Se llama determinante.",
+   "texto_pantalla": "¿Aplasta o no?",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "determinante"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "ancho",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "fondo",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "ancho",
+       "fondo"
+      ],
+      "color": "rojo",
+      "etiqueta": "caja"
+     }
+    ],
+    "orbita": 10,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Una caja de uno por uno por uno tiene volumen uno. Si una matriz la estira al doble de ancho, el volumen pasa a dos.",
+   "texto_pantalla": "Volumen × 2",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "doble"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "ancho",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "caja"
+     },
+     {
+      "nombre": "fondo",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul"
+     },
+     {
+      "nombre": "estirado",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "rojo",
+      "discontinuo": true,
+      "en_palabra": "doble"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "ancho",
+       "fondo"
+      ],
+      "color": "gris"
+     }
+    ],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Ese factor es el determinante: por cuánto se multiplica el volumen. Aquí, dos.",
+   "texto_pantalla": "det = factor de volumen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "determinante"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "determinante",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "det A = 2"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo, el caso peligroso: si el alto se va a cero, la caja queda plana. Volumen cero. Determinante cero.",
+   "texto_pantalla": "det = 0: plana",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cero"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Determinante",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "det A = 0"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "ancho",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "fondo",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul",
+      "discontinuo": true,
+      "en_palabra": "alto"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "ancho",
+       "fondo"
+      ],
+      "color": "rojo",
+      "en_palabra": "plana",
+      "etiqueta": "plana"
+     }
+    ],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Y una caja plana no se puede desaplastar. Por eso, determinante cero significa que no hay inversa.",
+   "texto_pantalla": "Sin inversa",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "inversa"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "inversa",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "NO HAY INVERSA"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: determinante cero, aplasta, filas dependientes y sin inversa.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cero"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "det = factor de volumen",
+     "det = 0 → aplasta",
+     "det ≠ 0 → invertible"
+    ]
+   }
+  }
+ ]
+}

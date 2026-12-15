@@ -1,0 +1,257 @@
+{
+ "titulo": "Estirar una goma elástica",
+ "tema": "Diagonalización",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Estira una goma a lo ancho y a lo alto. Parece complicado, pero en la base correcta solo son dos números. Eso es diagonalizar.",
+   "texto_pantalla": "Solo dos números",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonalizar"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "dos",
+     "tipo": "matriz",
+     "duracion": 2.6,
+     "filas": [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "0",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "ancho",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "2·ancho",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "discontinuo": true,
+      "en_palabra": "ancho"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul"
+     },
+     {
+      "nombre": "3·alto",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "color": "azul",
+      "discontinuo": true,
+      "en_palabra": "alto"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Diagonalizar es encontrar una base de vectores propios. En esa base, la matriz solo estira cada eje.",
+   "texto_pantalla": "Base de propios",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "propios"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "e1",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "2·e1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "discontinuo": true,
+      "en_palabra": "estira"
+     },
+     {
+      "nombre": "e2",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul"
+     },
+     {
+      "nombre": "3·e2",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "color": "azul",
+      "discontinuo": true,
+      "en_palabra": "eje"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo con la pila de libros empujada: uno uno, cero uno. Solo hay una dirección que no se tuerce. Le falta otra: no diagonaliza.",
+   "texto_pantalla": "Cizalla: no diagonaliza",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "diagonaliza"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "uno",
+     "tipo": "matriz",
+     "duracion": 2.6,
+     "filas": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "diagonaliza",
+     "tipo": "cruz",
+     "duracion": 2.2,
+     "texto": "NO DIAGONALIZA"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "base",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "dirección"
+     },
+     {
+      "nombre": "inclinada",
+      "x": 1,
+      "y": 0,
+      "z": 2,
+      "color": "rojo",
+      "en_palabra": "pila"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "La regla: para cada lambda, la dimensión de su núcleo tiene que igualar su multiplicidad. Aquí, uno contra dos.",
+   "texto_pantalla": "dim = multiplicidad",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "multiplicidad"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "multiplicidad",
+     "tipo": "formula",
+     "duracion": 3.2,
+     "texto": "dim Ker(A−λI) = m(λ)"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "divertido",
+   "texto_narracion": "Atajo: si todos los valores propios son distintos, diagonaliza seguro.",
+   "texto_pantalla": "Distintos → sí",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "distintos"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "distintos",
+     "tipo": "check",
+     "duracion": 2.2,
+     "texto": "SEGURO QUE SÍ"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: con raíces repetidas, compara dimensión y multiplicidad.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "repetidas"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "λ distintos: sí",
+     "Repetidos: dim = m",
+     "P⁻¹AP = D"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "titulo": "El botón de deshacer",
+ "tema": "Matriz inversa",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Hay movimientos que tienen control zeta. Y otros que, si los haces, ya no hay vuelta atrás. Las matrices también.",
+   "texto_pantalla": "Ctrl + Z",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "vuelta"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "zeta",
+     "tipo": "texto",
+     "duracion": 2.2,
+     "texto": "CTRL + Z"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "antes",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "movimientos"
+     },
+     {
+      "nombre": "girado",
+      "x": -1,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "control"
+     },
+     {
+      "nombre": "deshecho",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "blanco",
+      "discontinuo": true,
+      "en_palabra": "vuelta"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Girar noventa grados tiene deshacer: girar noventa hacia el otro lado. Esa matriz de deshacer es la inversa.",
+   "texto_pantalla": "Deshacer = inversa",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "inversa"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "inversa",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "A⁻¹·A = I"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Girar"
+     },
+     {
+      "nombre": "girado",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "noventa"
+     },
+     {
+      "nombre": "de vuelta",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "blanco",
+      "discontinuo": true,
+      "en_palabra": "deshacer"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Ahora aplasta el dron contra el suelo: su sombra. Sabes dónde está en el suelo, pero ¿a qué altura volaba?",
+   "texto_pantalla": "Aplastar al suelo",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "altura"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "dron",
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "color": "azul",
+      "en_palabra": "dron"
+     },
+     {
+      "nombre": "sombra",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "gris",
+      "discontinuo": true,
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "dron",
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo: imposible saberlo. Volando a uno o a tres metros, la sombra es la misma. Se ha perdido información, y no hay inversa.",
+   "texto_pantalla": "Sin vuelta atrás",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "inversa"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "inversa",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "NO HAY INVERSA"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "a 1 m",
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "color": "verde",
+      "en_palabra": "uno"
+     },
+     {
+      "nombre": "a 3 m",
+      "x": 1,
+      "y": 1,
+      "z": 3,
+      "color": "rojo",
+      "en_palabra": "tres"
+     },
+     {
+      "nombre": "sombra",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "gris",
+      "discontinuo": true,
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Para calcularla, Gauss-Jordan: pones A y al lado la identidad, y haces filas hasta que la izquierda sea la identidad.",
+   "texto_pantalla": "Gauss-Jordan",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "identidad"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "A",
+     "tipo": "matriz",
+     "duracion": 2.4,
+     "filas": [
+      [
+       "A",
+       "|",
+       "I"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "hasta",
+     "tipo": "matriz",
+     "duracion": 2.6,
+     "filas": [
+      [
+       "I",
+       "|",
+       "A⁻¹"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: si te sale una fila de ceros, aplasta. No hay inversa.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ceros"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "[A | I] → [I | A⁻¹]",
+     "Fila de ceros: no hay",
+     "Comprueba A·A⁻¹ = I"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "titulo": "¿Te están mintiendo con el precio?",
+ "tema": "Rouché-Frobenius",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Un café y un cruasán, tres euros. Dos cafés y dos cruasanes, siete euros. Alguien te está mintiendo. Y las matemáticas lo saben.",
+   "texto_pantalla": "Alguien miente",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "mintiendo"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "tres",
+     "tipo": "texto",
+     "duracion": 2.2,
+     "texto": "1 café + 1 cruasán = 3 €"
+    },
+    {
+     "en_palabra": "siete",
+     "tipo": "texto",
+     "duracion": 2.4,
+     "texto": "2 + 2 = 7 €"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "1 y 1",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "cruasán"
+     },
+     {
+      "nombre": "2 y 2",
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "discontinuo": true,
+      "en_palabra": "Dos"
+     }
+    ],
+    "planos": [],
+    "orbita": 4,
+    "elevacion": 60,
+    "azimut": -35,
+    "objeto": "taza",
+    "ejes": [
+     "café",
+     "cruasán",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Si un café y un cruasán son tres, el doble tendría que ser seis. Siete es imposible. Sistema incompatible: no tiene solución.",
+   "texto_pantalla": "Incompatible",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "incompatible"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "seis",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "2 × 3 = 6 ≠ 7"
+    },
+    {
+     "en_palabra": "incompatible",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "SIN SOLUCIÓN"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Si dijera seis, la pista se repite: infinitas soluciones. Compatible indeterminado. Y si fueran pistas distintas, solución única.",
+   "texto_pantalla": "Tres casos",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "infinitas",
+    "única"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "infinitas",
+     "tipo": "texto",
+     "duracion": 2.2,
+     "texto": "∞ SOLUCIONES"
+    },
+    {
+     "en_palabra": "única",
+     "tipo": "check",
+     "duracion": 2.2,
+     "texto": "SOLUCIÓN ÚNICA"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo, que el truco es comparar rangos. El de la matriz sola, y el de la ampliada, con la columna de precios.",
+   "texto_pantalla": "Compara rangos",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "rangos"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "matriz",
+     "tipo": "matriz",
+     "duracion": 2.4,
+     "filas": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "ampliada",
+     "tipo": "matriz",
+     "duracion": 2.8,
+     "filas": [
+      [
+       "1",
+       "1",
+       "|",
+       "3"
+      ],
+      [
+       "2",
+       "2",
+       "|",
+       "7"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Rangos distintos: incompatible. Iguales y con todas las incógnitas: única. Iguales pero menos: infinitas.",
+   "texto_pantalla": "Rouché-Frobenius",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "distintos",
+    "Iguales"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Rouché-Frobenius",
+    "puntos": [
+     "rg A ≠ rg A* → SI",
+     "= n → SCD",
+     "< n → SCI"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: antes de resolver, compara rangos. Te dice el final antes de empezar.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "rangos"
+   ],
+   "graficos": []
+  }
+ ]
+}

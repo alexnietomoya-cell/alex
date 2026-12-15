@@ -1,0 +1,226 @@
+{
+ "titulo": "Las baldosas en diagonal",
+ "tema": "Cambio de base",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "El mismo punto del suelo puede tener dos direcciones distintas. Y las dos son verdad. Depende de cómo cuentes las baldosas.",
+   "texto_pantalla": "Dos direcciones",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "verdad"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "punto",
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "punto"
+     },
+     {
+      "nombre": "n1",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "dos"
+     },
+     {
+      "nombre": "n2",
+      "x": 1,
+      "y": -1,
+      "z": 0,
+      "color": "azul",
+      "en_palabra": "baldosas"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Con baldosas normales, el punto está en tres, uno. Tres a la derecha, uno arriba.",
+   "texto_pantalla": "(3, 1) normal",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "tres"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "punto",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "(3, 1)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "x",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Tres"
+     },
+     {
+      "nombre": "y",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde",
+      "desde": "x",
+      "en_palabra": "uno"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Ahora con baldosas en diagonal: uno uno, y uno menos uno. Dos de la primera y una de la segunda te dejan en el mismo sitio.",
+   "texto_pantalla": "Baldosas en diagonal",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "mismo"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "sitio",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "2(1,1) + (1,−1) = (3,1)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "2·n1",
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "Dos"
+     },
+     {
+      "nombre": "n2",
+      "x": 1,
+      "y": -1,
+      "z": 0,
+      "color": "azul",
+      "desde": "2·n1",
+      "en_palabra": "una"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo: el punto no se ha movido. Solo cambia la forma de contarlo. Dos, uno en la base nueva. Tres, uno en la normal.",
+   "texto_pantalla": "El punto no se mueve",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "movido"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Dos",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "(2, 1)_N = (3, 1)"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "La matriz de cambio lleva en columnas las baldosas nuevas. Y para volver, usas su inversa.",
+   "texto_pantalla": "Columnas = base nueva",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "columnas"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "columnas",
+     "tipo": "matriz",
+     "duracion": 2.8,
+     "filas": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "−1"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "inversa",
+     "tipo": "formula",
+     "duracion": 2.2,
+     "texto": "volver: P⁻¹"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: base nueva escrita en la vieja, en columnas. Para volver, inversa.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "inversa"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Columnas: base nueva",
+     "escrita en la vieja",
+     "Volver: inversa"
+    ]
+   }
+  }
+ ]
+}

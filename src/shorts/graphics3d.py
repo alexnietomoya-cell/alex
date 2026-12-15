@@ -85,7 +85,10 @@ class Scene3D:
                 q, _ = self._project(P, az, el)
                 d.line([tuple(q[0]), tuple(q[1])], fill=(255, 255, 255, 26), width=max(1, int(1.5 * s)))
         # ejes
-        for axis, col, lab in ((0, (255, 110, 110), "x"), (1, (120, 255, 140), "y"), (2, (120, 190, 255), "z")):
+        ej = (list(sp.ejes) + ["x", "y", "z"])[:3]
+        for axis, col, lab in ((0, (255, 110, 110), ej[0]), (1, (120, 255, 140), ej[1]), (2, (120, 190, 255), ej[2])):
+            if not lab:
+                continue
             P = np.zeros((2, 3)); P[0, axis] = a0 if axis != 2 else 0; P[1, axis] = (a1 if axis != 2 else max(2.0, self.hi[2] + 1)) + 0.3
             q, _ = self._project(P, az, el)
             d.line([tuple(q[0]), tuple(q[1])], fill=col + (150,), width=max(2, int(3 * s)))
@@ -124,7 +127,11 @@ class Scene3D:
                         last = v
             bob = np.array([0, 0, 0.06 * math.sin(lt * 4)]) if sp.objeto == "dron" else 0
             sc = self.R / 1.9
-            for c, h, col in OBJ[sp.objeto]:
+            if sp.objeto == "pelota":
+                q, depth = self._project(np.array([pos + np.array([0, 0, 0.15 * sc]), pos + np.array([0, 0, 0.30 * sc])]), az, el)
+                r = float(abs(q[1][1] - q[0][1])) + 1
+                items.append((float(depth[0]) - 0.01, "ball", (q[0], r)))
+            for c, h, col in ([] if sp.objeto == "pelota" else OBJ[sp.objeto]):
                 c = pos + np.array(c) * sc + bob
                 h = np.array(h) * sc
                 corners = np.array([[c[0] + sx * h[0], c[1] + sy * h[1], c[2] + sz * h[2]]
@@ -137,6 +144,15 @@ class Scene3D:
 
         # de atrás hacia delante
         for _, kind, data in sorted(items, key=lambda it: -it[0]):
+            if kind == "ball":
+                (bx, by), r = data
+                for k in range(6, 0, -1):  # sombreado radial sencillo
+                    f = k / 6
+                    col = (int(255 * (1.05 - 0.35 * f)), int(150 * (1.1 - 0.4 * f)), int(30 * (1.2 - 0.5 * f)))
+                    rr = r * f
+                    ox, oy = -r * 0.25 * (1 - f), -r * 0.25 * (1 - f)
+                    d.ellipse([bx + ox - rr, by + oy - rr, bx + ox + rr, by + oy + rr], fill=col + (255,))
+                continue
             if kind == "face":
                 pts, col = data
                 d.polygon(pts, fill=col + (255,), outline=(0, 0, 0, 90))
@@ -155,7 +171,7 @@ class Scene3D:
                 q, v, pulse, p = data
                 col = COLORS.get(v.color, (255, 255, 255))
                 self._arrow(d, q[0], q[1], col + (255,), int(9 * s * pulse), v.discontinuo)
-                if p > 0.95:
+                if p > 0.95 and not v.nombre.startswith("_"):
                     dx, dy = q[1] - q[0]
                     L = math.hypot(dx, dy) or 1
                     lx, ly = q[0] + (q[1] - q[0]) * 0.55

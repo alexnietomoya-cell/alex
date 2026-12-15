@@ -1,0 +1,213 @@
+{
+ "titulo": "Girar la pantalla del móvil",
+ "tema": "Matriz asociada",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Cuando giras el móvil, la pantalla rota noventa grados. Y toda esa rotación cabe en cuatro números.",
+   "texto_pantalla": "4 números",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cuatro"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "cuatro",
+     "tipo": "matriz",
+     "duracion": 2.4,
+     "filas": [
+      [
+       "0",
+       "−1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "pantalla",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "giras"
+     },
+     {
+      "nombre": "girada",
+      "x": -1,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "rota"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Solo tienes que mirar adónde van los dos vectores básicos. El de la derecha pasa a apuntar arriba.",
+   "texto_pantalla": "e₁ → arriba",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "arriba"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "e1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "derecha"
+     },
+     {
+      "nombre": "f(e1)",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "amarillo",
+      "discontinuo": true,
+      "en_palabra": "arriba"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Y el de arriba pasa a apuntar a la izquierda.",
+   "texto_pantalla": "e₂ → izquierda",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "izquierda"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "e2",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "arriba"
+     },
+     {
+      "nombre": "f(e2)",
+      "x": -2,
+      "y": 0,
+      "z": 0,
+      "color": "verde",
+      "discontinuo": true,
+      "en_palabra": "izquierda"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Ojo, que aquí está el truco: cada imagen va en una columna. Cero uno en la primera, menos uno cero en la segunda. Columnas, no filas.",
+   "texto_pantalla": "Imágenes en columnas",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "columna"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "columna",
+     "tipo": "matriz",
+     "duracion": 3.4,
+     "filas": [
+      [
+       "0",
+       "−1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    },
+    {
+     "en_palabra": "Columnas",
+     "tipo": "check",
+     "duracion": 2.0,
+     "texto": "COLUMNAS"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Y ya está: para girar cualquier vector, multiplicas por esta matriz. Infinitos vectores, cuatro números.",
+   "texto_pantalla": "Multiplica y listo",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "matriz"
+   ],
+   "graficos": []
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: imágenes de la base, en columnas. Y fíjate en qué base trabajas.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "columnas"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Columna j = f(eⱼ)",
+     "Escrita en la base",
+     "de llegada"
+    ]
+   }
+  }
+ ]
+}

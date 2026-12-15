@@ -1,0 +1,198 @@
+{
+ "titulo": "Enderezar las patas de la mesa",
+ "tema": "Gram-Schmidt",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Tienes dos patas de mesa torcidas. Con un solo truco, la segunda queda perfectamente perpendicular. Ese truco vale puntos en el examen.",
+   "texto_pantalla": "Enderezar vectores",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "perpendicular"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "u1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "v2",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "segunda"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 70,
+    "azimut": -10,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "La primera la dejas como está. A la segunda le quitas su sombra sobre la primera.",
+   "texto_pantalla": "Quita la sombra",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "sombra"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "u1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "v2",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "color": "rojo"
+     },
+     {
+      "nombre": "sombra",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "gris",
+      "discontinuo": true,
+      "en_palabra": "sombra"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 70,
+    "azimut": -10,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Uno, dos menos su sombra, uno, cero. Queda cero, dos: perpendicular a la primera.",
+   "texto_pantalla": "(1,2) − (1,0) = (0,2)",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "perpendicular"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Uno",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "(1,2) − (1,0)"
+    },
+    {
+     "en_palabra": "Queda",
+     "tipo": "formula",
+     "duracion": 2.2,
+     "texto": "= (0, 2)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "u1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "u2",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "Queda"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 70,
+    "azimut": -10,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo: la sombra se calcula con el producto escalar que te den en el enunciado, no siempre el de toda la vida.",
+   "texto_pantalla": "Usa su producto",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "enunciado"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "sombra",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "(v·u)/(u·u) · u"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Con tres vectores, igual: al tercero le quitas las sombras sobre los dos primeros. Y al final divides por la longitud.",
+   "texto_pantalla": "Y normaliza",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "longitud"
+   ],
+   "graficos": []
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: quita sombras, comprueba que los productos dan cero, y normaliza.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "cero"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Quita las sombras",
+     "Comprueba: producto 0",
+     "Normaliza"
+    ]
+   }
+  }
+ ]
+}

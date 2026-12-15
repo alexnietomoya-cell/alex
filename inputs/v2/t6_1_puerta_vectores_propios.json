@@ -1,0 +1,188 @@
+{
+ "titulo": "La bisagra que no se mueve",
+ "tema": "Vectores propios",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Cuando giras una puerta, todo se mueve… menos una línea. Esa línea es un vector propio.",
+   "texto_pantalla": "Lo que no se mueve",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "propio"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "bisagra",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "rojo",
+      "en_palabra": "línea"
+     },
+     {
+      "nombre": "puerta",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "gris"
+     },
+     {
+      "nombre": "girada",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "azul",
+      "en_palabra": "giras"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "bisagra",
+       "girada"
+      ],
+      "color": "azul"
+     }
+    ],
+    "orbita": 10,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Un vector propio es uno que la matriz no tuerce. Como mucho lo estira, lo encoge o le da la vuelta.",
+   "texto_pantalla": "No se tuerce",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "tuerce"
+   ],
+   "graficos": []
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Ese factor de estirar es el valor propio, lambda. A por v igual a lambda por v. En la bisagra, lambda vale uno.",
+   "texto_pantalla": "Av = λv",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "lambda"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "A",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "A·v = λ·v"
+    },
+    {
+     "en_palabra": "bisagra",
+     "tipo": "formula",
+     "duracion": 2.2,
+     "texto": "λ = 1"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo con un ejemplo de cabeza: estirar al doble a lo ancho. Lo horizontal se estira por dos y lo vertical se queda igual.",
+   "texto_pantalla": "λ = 2 y λ = 1",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "doble"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "ancho",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "ancho"
+     },
+     {
+      "nombre": "estirado",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "discontinuo": true,
+      "en_palabra": "dos"
+     },
+     {
+      "nombre": "vertical",
+      "x": 0,
+      "y": 0,
+      "z": 1.5,
+      "color": "azul",
+      "en_palabra": "vertical"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Para encontrarlos: determinante de A menos lambda por la identidad, igual a cero. Sus raíces son los valores propios.",
+   "texto_pantalla": "det(A − λI) = 0",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "raíces"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "determinante",
+     "tipo": "formula",
+     "duracion": 3.0,
+     "texto": "det(A − λI) = 0"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: la suma de valores propios es la traza, y su producto el determinante.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "traza"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Σλ = traza",
+     "Πλ = det",
+     "Av = λv"
+    ]
+   }
+  }
+ ]
+}

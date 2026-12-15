@@ -1,0 +1,260 @@
+{
+ "titulo": "Tres números para cualquier punto",
+ "tema": "Generadores y bases",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Con solo tres números puedo decirte dónde está cualquier mosca de tu habitación. Cualquiera.",
+   "texto_pantalla": "Tres números bastan",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "tres"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "mosca",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "color": "rojo",
+      "en_palabra": "mosca"
+     }
+    ],
+    "planos": [],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "pelota",
+    "ejes": [
+     "largo",
+     "ancho",
+     "alto"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Dos pasos de largo, uno de ancho y dos de alto. Esos tres botones generan toda la habitación: son un sistema generador.",
+   "texto_pantalla": "Sistema generador",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "generador"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "generador",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "(2, 1, 2)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "largo",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Dos"
+     },
+     {
+      "nombre": "ancho",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde",
+      "desde": "largo",
+      "en_palabra": "uno"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "azul",
+      "desde": "ancho",
+      "en_palabra": "dos"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "objeto": "pelota",
+    "ejes": [
+     "largo",
+     "ancho",
+     "alto"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Y como ninguno sobra, además son una base. En una base, cada punto tiene una única dirección. Sin dudas.",
+   "texto_pantalla": "Generador sin sobras",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "base"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "base",
+     "tipo": "check",
+     "duracion": 2.4,
+     "texto": "BASE"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "largo",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "ninguno"
+     },
+     {
+      "nombre": "ancho",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul"
+     }
+    ],
+    "planos": [],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "largo",
+     "ancho",
+     "alto"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Pero ojo. Si añades un cuarto botón, por ejemplo largo más ancho, sigues generando la habitación, pero ya no es base: sobra uno.",
+   "texto_pantalla": "4 botones: sobra uno",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "sobra"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "sobra",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "NO ES BASE"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "largo",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "ancho",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde"
+     },
+     {
+      "nombre": "alto",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "color": "azul"
+     },
+     {
+      "nombre": "largo+ancho",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "cuarto"
+     }
+    ],
+    "planos": [],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "largo",
+     "ancho",
+     "alto"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "El número de botones de una base es la dimensión. Tu habitación tiene dimensión tres. Una hoja de papel, dos.",
+   "texto_pantalla": "Dimensión = nº de botones",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "dimensión"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "tres",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "dim ℝ³ = 3"
+    },
+    {
+     "en_palabra": "hoja",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "dim ℝ² = 2"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: base es generar sin que nada sobre. Y la dimensión cuenta sus vectores.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "base",
+    "dimensión"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Generador: llega a todo",
+     "Base: y nada sobra",
+     "Dimensión: cuántos"
+    ]
+   }
+  }
+ ]
+}

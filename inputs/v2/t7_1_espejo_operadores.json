@@ -1,0 +1,174 @@
+{
+ "titulo": "Espejos, giros y masa de pizza",
+ "tema": "Tipos de operadores",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Un espejo y un giro del móvil tienen algo en común: nunca cambian el tamaño de nada. Son operadores ortogonales.",
+   "texto_pantalla": "No cambian tamaños",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ortogonales"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "espejo"
+     },
+     {
+      "nombre": "reflejo",
+      "x": 2,
+      "y": -1,
+      "z": 0,
+      "color": "azul",
+      "discontinuo": true,
+      "en_palabra": "giro"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Ortogonal: conserva longitudes y ángulos. Su inversa es su traspuesta. Y sus valores propios reales solo pueden ser uno o menos uno.",
+   "texto_pantalla": "A⁻¹ = Aᵀ",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "traspuesta"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "traspuesta",
+     "tipo": "formula",
+     "duracion": 2.6,
+     "texto": "A⁻¹ = Aᵀ"
+    },
+    {
+     "en_palabra": "uno",
+     "tipo": "formula",
+     "duracion": 2.2,
+     "texto": "λ = ±1"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Estirar masa de pizza en dos direcciones perpendiculares es otro tipo: simétrico. Su matriz es igual a su traspuesta.",
+   "texto_pantalla": "Simétrico: A = Aᵀ",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "simétrico"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "ancho",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Estirar"
+     },
+     {
+      "nombre": "fondo",
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "perpendiculares"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "ancho",
+       "fondo"
+      ],
+      "color": "rojo",
+      "etiqueta": "pizza"
+     }
+    ],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Ojo, trampa: un operador ortogonal no tiene nada que ver con que dos vectores sean ortogonales. Mismo nombre, otra cosa.",
+   "texto_pantalla": "Mismo nombre, otra cosa",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "trampa"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "trampa",
+     "tipo": "cruz",
+     "duracion": 2.4,
+     "texto": "NO CONFUNDIR"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "serio",
+   "texto_narracion": "Y todo esto solo vale en base ortonormal. En otra base, que la matriz sea simétrica no dice nada.",
+   "texto_pantalla": "Solo en ortonormal",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "ortonormal"
+   ],
+   "graficos": []
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: ortogonal, inversa igual a traspuesta. Simétrico, igual a su traspuesta.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "traspuesta"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Ortogonal: A⁻¹ = Aᵀ",
+     "Simétrico: A = Aᵀ",
+     "Solo en ortonormal"
+    ]
+   }
+  }
+ ]
+}

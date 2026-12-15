@@ -1,0 +1,276 @@
+{
+ "titulo": "La puerta siempre toca el suelo",
+ "tema": "Subespacios e intersección (Grassmann)",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Abre una puerta como quieras. Hay una línea que siempre, siempre, toca el suelo.",
+   "texto_pantalla": "Siempre se tocan",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "siempre"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "_s1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "_s2",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "borde",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "línea"
+     },
+     {
+      "nombre": "_p",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "azul",
+      "en_palabra": "puerta"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "_s1",
+       "_s2"
+      ],
+      "color": "verde",
+      "etiqueta": "suelo"
+     },
+     {
+      "generadores": [
+       "borde",
+       "_p"
+      ],
+      "color": "azul",
+      "en_palabra": "puerta",
+      "etiqueta": "puerta"
+     }
+    ],
+    "orbita": 10,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "El suelo es un plano. La puerta, otro. Los dos pasan por la esquina: son subespacios.",
+   "texto_pantalla": "Dos subespacios",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "subespacios"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "_s1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "_s2",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "_p",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "azul"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "_s1",
+       "_s2"
+      ],
+      "color": "verde",
+      "en_palabra": "suelo",
+      "etiqueta": "suelo"
+     },
+     {
+      "generadores": [
+       "_s2",
+       "_p"
+      ],
+      "color": "azul",
+      "en_palabra": "puerta",
+      "etiqueta": "puerta"
+     }
+    ],
+    "orbita": 6,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Lo que tienen en común es la intersección. Aquí, el borde de abajo de la puerta: una recta, dimensión uno.",
+   "texto_pantalla": "Intersección = el borde",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "intersección"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "_s1",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "gris"
+     },
+     {
+      "nombre": "borde",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "borde"
+     },
+     {
+      "nombre": "_p",
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "color": "gris"
+     }
+    ],
+    "planos": [
+     {
+      "generadores": [
+       "_s1",
+       "borde"
+      ],
+      "color": "verde"
+     },
+     {
+      "generadores": [
+       "borde",
+       "_p"
+      ],
+      "color": "azul"
+     }
+    ],
+    "orbita": 8,
+    "elevacion": 26,
+    "azimut": -35,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Y ahora, Grassmann: dimensión de la suma igual a dos más dos menos la intersección. La suma vive en el espacio, como mucho tres.",
+   "texto_pantalla": "2 + 2 − 1 = 3",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "Grassmann"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "Grassmann",
+     "tipo": "formula",
+     "duracion": 3.2,
+     "texto": "dim(F+G)=2+2−dim∩"
+    },
+    {
+     "en_palabra": "tres",
+     "tipo": "formula",
+     "duracion": 2.0,
+     "texto": "≤ 3"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "sorpresa",
+   "texto_narracion": "Así que la intersección es al menos uno. Dos planos por el origen nunca se esquivan.",
+   "texto_pantalla": "Nunca se esquivan",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "nunca"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "uno",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "dim ∩ ≥ 1"
+    },
+    {
+     "en_palabra": "nunca",
+     "tipo": "check",
+     "duracion": 2.4,
+     "texto": "SIEMPRE UNA RECTA"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: intersección, juntas ecuaciones. Suma, juntas generadores. Y Grassmann para cuadrar.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "Grassmann"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "∩: juntas ecuaciones",
+     "+: juntas generadores",
+     "Grassmann cuadra"
+    ]
+   }
+  }
+ ]
+}

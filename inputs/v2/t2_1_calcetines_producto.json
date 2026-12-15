@@ -1,0 +1,269 @@
+{
+ "titulo": "Calcetines y zapatos",
+ "tema": "Producto de matrices",
+ "escenas": [
+  {
+   "id": 1,
+   "tipo": "hook",
+   "emocion": "sorpresa",
+   "texto_narracion": "Ponerte los calcetines y luego los zapatos no es lo mismo que al revés. Con las matrices pasa exactamente igual.",
+   "texto_pantalla": "El orden importa",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "revés"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "calcetines",
+     "tipo": "texto",
+     "duracion": 2.4,
+     "texto": "CALCETÍN → ZAPATO"
+    },
+    {
+     "en_palabra": "revés",
+     "tipo": "cruz",
+     "duracion": 2.2,
+     "texto": "ZAPATO → CALCETÍN"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo"
+     },
+     {
+      "nombre": "A",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "calcetines"
+     },
+     {
+      "nombre": "B",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "revés"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "desarrollo",
+   "emocion": "curiosidad",
+   "texto_narracion": "Una matriz es un movimiento. Por ejemplo, girar noventa grados. U otro: estirar al doble hacia la derecha.",
+   "texto_pantalla": "Matriz = movimiento",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "movimiento"
+   ],
+   "graficos": [],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "girar"
+     },
+     {
+      "nombre": "girado",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "noventa"
+     },
+     {
+      "nombre": "estirado",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "estirar"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Primero giro y luego estiro: la flecha acaba apuntando arriba, de largo uno. Estirar hacia la derecha no le afecta.",
+   "texto_pantalla": "Girar y luego estirar",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "arriba"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "arriba",
+     "tipo": "formula",
+     "duracion": 2.4,
+     "texto": "(0, 1)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "Primero"
+     },
+     {
+      "nombre": "girar",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "verde",
+      "en_palabra": "giro"
+     },
+     {
+      "nombre": "resultado",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "color": "blanco",
+      "discontinuo": true,
+      "en_palabra": "estiro"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ejemplo",
+   "emocion": "serio",
+   "texto_narracion": "Pero ojo: estiro primero y luego giro. La flecha se hace el doble de larga y después sube. Acaba en cero, dos. Otro sitio.",
+   "texto_pantalla": "Estirar y luego girar",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "Otro"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "cero",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "(0, 2) ≠ (0, 1)"
+    }
+   ],
+   "escena3d": {
+    "vectores": [
+     {
+      "nombre": "v",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "color": "amarillo",
+      "en_palabra": "estiro"
+     },
+     {
+      "nombre": "estirar",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "color": "rojo",
+      "en_palabra": "doble"
+     },
+     {
+      "nombre": "resultado",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "color": "blanco",
+      "discontinuo": true,
+      "en_palabra": "sube"
+     }
+    ],
+    "planos": [],
+    "orbita": 0,
+    "elevacion": 80,
+    "azimut": 0,
+    "ejes": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "desarrollo",
+   "emocion": "entusiasmo",
+   "texto_narracion": "Por eso A por B no es B por A. Multiplicar matrices es encadenar movimientos, y el orden importa.",
+   "texto_pantalla": "AB ≠ BA",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "orden"
+   ],
+   "graficos": [
+    {
+     "en_palabra": "A",
+     "tipo": "formula",
+     "duracion": 2.8,
+     "texto": "AB ≠ BA"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "resumen",
+   "emocion": "calma",
+   "texto_narracion": "Para el examen: fila por columna, revisa las medidas, y nunca cambies el orden.",
+   "texto_pantalla": "Para el examen",
+   "prompt_visual": "abstract",
+   "palabras_clave": [
+    "orden"
+   ],
+   "graficos": [],
+   "tarjeta": {
+    "titulo": "Para el examen",
+    "puntos": [
+     "Fila × columna",
+     "(m×n)(n×p) = m×p",
+     "AB ≠ BA"
+    ]
+   }
+  }
+ ]
+}
