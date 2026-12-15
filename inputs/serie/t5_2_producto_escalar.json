@@ -1,0 +1,259 @@
+{
+  "titulo": "¿Tu profe hace trampa? Cómo saber si es un producto escalar",
+  "tema": "Álgebra Lineal · Tema 5: Espacio euclídeo",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Tu profe se inventa un producto escalar rarísimo. ¿Es legal o te está engañando? Hay una forma de pillarlo.",
+      "texto_pantalla": "¿Es LEGAL?",
+      "prompt_visual": "referee whistle",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "rarísimo",
+        "pillarlo"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "rarísimo",
+          "tipo": "texto",
+          "texto": "⟨x | y⟩ = ¿?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un producto escalar es una forma bilineal simétrica y definida positiva: cualquier vector no nulo multiplicado por sí mismo da positivo. Con eso, el espacio se llama euclídeo.",
+      "texto_pantalla": "Simétrica + definida positiva",
+      "prompt_visual": "shield badge security",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "simétrica",
+        "positiva"
+      ],
+      "tarjeta": {
+        "titulo": "Producto escalar",
+        "puntos": [
+          "simétrica",
+          "⟨x|x⟩ > 0 si x ≠ 0⃗"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "simétrica",
+          "tipo": "check",
+          "texto": "Simétrica",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "positivo",
+          "tipo": "check",
+          "texto": "⟨x|x⟩ > 0 si x ≠ 0⃗",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "euclídeo",
+          "tipo": "texto",
+          "texto": "Espacio euclídeo",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Para comprobarlo, reducción gaussiana: haces un cero con una operación de fila y justo después la misma operación de columna. Así la matriz sigue simétrica. Repites hasta que sea diagonal.",
+      "texto_pantalla": "Fila + columna",
+      "prompt_visual": "mirror symmetric",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "fila",
+        "columna"
+      ],
+      "tarjeta": {
+        "titulo": "Reducción gaussiana",
+        "puntos": [
+          "op. de fila",
+          "+ la misma de columna"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "fila",
+          "tipo": "formula",
+          "texto": "f₂ ← f₂ − 2f₁",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "columna",
+          "tipo": "formula",
+          "texto": "c₂ ← c₂ − 2c₁",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "diagonal",
+          "tipo": "texto",
+          "texto": "→ diagonal",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: uno dos, dos menos dos. Fila dos menos dos veces la uno, y lo mismo con la columna. Queda uno y menos seis en la diagonal. Hay un negativo: no definida. No es producto escalar.",
+      "texto_pantalla": "No es producto escalar",
+      "prompt_visual": "red card referee",
+      "emocion": "serio",
+      "palabras_clave": [
+        "negativo",
+        "definida"
+      ],
+      "tarjeta": {
+        "titulo": "Clasificación",
+        "puntos": [
+          "todos > 0 → def. positiva",
+          "todos < 0 → def. negativa",
+          "+ y − → no definida"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "G =",
+          "filas": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "−2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Queda",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "−6"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "negativo",
+          "tipo": "cruz",
+          "texto": "No es producto escalar",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ahora la del último examen: uno menos uno cero, menos uno dos cero, cero cero uno. Fila dos más fila uno, columna dos más columna uno, y sale la identidad. Todo positivo: es producto escalar.",
+      "texto_pantalla": "Sí es producto escalar",
+      "prompt_visual": "green light go",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "identidad",
+        "positivo"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ahora",
+          "tipo": "matriz",
+          "texto": "G =",
+          "filas": [
+            [
+              "1",
+              "−1",
+              "0"
+            ],
+            [
+              "−1",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "identidad",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "positivo",
+          "tipo": "check",
+          "texto": "Producto escalar",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: di que es simétrica, diagonaliza con fila y columna y concluye por los signos.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "simétrica",
+        "signos"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "1. Simétrica",
+          "2. Fila + columna → diagonal",
+          "3. Todos > 0 → producto escalar"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

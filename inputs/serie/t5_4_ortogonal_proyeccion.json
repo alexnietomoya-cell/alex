@@ -1,0 +1,232 @@
+{
+  "titulo": "Cualquier vector partido en dos: ortogonal y proyección",
+  "tema": "Álgebra Lineal · Tema 5: Espacio euclídeo",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Cualquier vector se puede partir en dos trozos perpendiculares. Siempre. Y solo de una manera.",
+      "texto_pantalla": "Partido en DOS",
+      "prompt_visual": "karate board break",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "perpendiculares",
+        "manera"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "perpendiculares",
+          "tipo": "texto",
+          "texto": "z = z₁ + z₂",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "El ortogonal de W son los vectores perpendiculares a todo W. Basta imponerlo con una base de W. Y la dimensión de W más la de su ortogonal es n.",
+      "texto_pantalla": "W⊥",
+      "prompt_visual": "right angle ruler",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "ortogonal",
+        "base"
+      ],
+      "tarjeta": {
+        "titulo": "Subespacio ortogonal",
+        "puntos": [
+          "⟨x | wᵢ⟩ = 0 para cada wᵢ",
+          "dim W + dim W⊥ = n"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ortogonal",
+          "tipo": "formula",
+          "texto": "W⊥",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "⟨x|wᵢ⟩ = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "dimensión",
+          "tipo": "formula",
+          "texto": "dim W + dim W⊥ = n",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ejemplo",
+      "texto_narracion": "Con el examen de antes salen dos ecuaciones: x uno menos x dos más x tres igual a cero, y x dos más x tres igual a cero.",
+      "texto_pantalla": "Dos ecuaciones",
+      "prompt_visual": "equations chalkboard",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "ecuaciones"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "examen",
+          "tipo": "matriz",
+          "texto": "G·w₁, G·w₂:",
+          "filas": [
+            [
+              "1",
+              "−1",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "ecuaciones",
+          "tipo": "formula",
+          "texto": "x₁−x₂+x₃=0, x₂+x₃=0",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Resuelves: la recta de menos dos, menos uno, uno. Dos más uno, tres. Cuadra.",
+      "texto_pantalla": "W⊥ = ⟨(−2, −1, 1)⟩",
+      "prompt_visual": "puzzle complete",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "recta",
+        "Cuadra"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Resuelves",
+          "tipo": "formula",
+          "texto": "W⊥ = ⟨(−2,−1,1)⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Cuadra",
+          "tipo": "check",
+          "texto": "2 + 1 = 3",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "desarrollo",
+      "texto_narracion": "La proyección sobre W, con base ortogonal: cada vector por su coeficiente de Fourier, el producto con z entre el del vector consigo mismo. Lo que sobra está en W ortogonal.",
+      "texto_pantalla": "Proyección ortogonal",
+      "prompt_visual": "flashlight shadow projection",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "ortogonal",
+        "Fourier"
+      ],
+      "tarjeta": {
+        "titulo": "Proyección",
+        "puntos": [
+          "Pr_W(z) = Σ cᵢ·uᵢ",
+          "cᵢ = ⟨z|uᵢ⟩ / ⟨uᵢ|uᵢ⟩",
+          "solo con base ortogonal"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "proyección",
+          "tipo": "formula",
+          "texto": "Pr_W(z) = Σ cᵢ·uᵢ",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Fourier",
+          "tipo": "formula",
+          "texto": "cᵢ = ⟨z|uᵢ⟩/⟨uᵢ|uᵢ⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sobra",
+          "tipo": "check",
+          "texto": "z − Pr_W(z) ∈ W⊥",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "ejemplo",
+      "texto_narracion": "Con z igual a uno cero cero, la proyección es un tercio, menos un tercio, un tercio. Lo que sobra es menos un tercio por el vector de W ortogonal. Cuadra.",
+      "texto_pantalla": "Todo cuadra",
+      "prompt_visual": "gears fitting perfectly",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "sobra",
+        "cuadra"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "tercio",
+          "tipo": "formula",
+          "texto": "Pr_W(z) = (⅓, −⅓, ⅓)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sobra",
+          "tipo": "formula",
+          "texto": "z₂ = −⅓·(−2,−1,1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cuadra",
+          "tipo": "check",
+          "texto": "z₂ ∈ W⊥",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: lo que sobra al proyectar tiene que caer en W ortogonal. Si no, revisa.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "sobra",
+        "ortogonal"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "W⊥: ⟨x|wᵢ⟩ = 0",
+          "Pr_W: base ortogonal",
+          "z − Pr_W(z) ∈ W⊥"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

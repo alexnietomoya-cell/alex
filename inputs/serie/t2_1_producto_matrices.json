@@ -1,0 +1,253 @@
+{
+  "titulo": "A por B no es B por A",
+  "tema": "Álgebra Lineal · Tema 2: Matrices y sistemas de ecuaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "A por B no es B por A. Esa frase ha suspendido a más gente que los lunes. Te enseño por qué en diez segundos.",
+      "texto_pantalla": "A·B ≠ B·A",
+      "prompt_visual": "exam paper red F grade",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "suspendido",
+        "diez"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "suspendido",
+          "tipo": "texto",
+          "texto": "A·B ≠ B·A",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Para multiplicar matrices, cada elemento del resultado es una fila de la primera por una columna de la segunda: multiplicas pareja a pareja y sumas.",
+      "texto_pantalla": "Fila × columna",
+      "prompt_visual": "zipper closing",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "fila",
+        "columna"
+      ],
+      "tarjeta": {
+        "titulo": "Producto",
+        "puntos": [
+          "cᵢⱼ = fila i de A · columna j de B"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "fila",
+          "tipo": "formula",
+          "texto": "fila i de A",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "columna",
+          "tipo": "formula",
+          "texto": "× columna j de B",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sumas",
+          "tipo": "formula",
+          "texto": "cᵢⱼ = Σ aᵢₖ·bₖⱼ",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Y ojo con las medidas: solo puedes multiplicar si las columnas de A coinciden con las filas de B. Una de m por n por una de n por p da una de m por p.",
+      "texto_pantalla": "(m×n)·(n×p) = m×p",
+      "prompt_visual": "puzzle pieces matching",
+      "emocion": "serio",
+      "palabras_clave": [
+        "columnas",
+        "filas"
+      ],
+      "tarjeta": {
+        "titulo": "Medidas",
+        "puntos": [
+          "(m×n)·(n×p) → m×p",
+          "las de dentro, iguales"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "medidas",
+          "tipo": "formula",
+          "texto": "(m×n)·(n×p)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "coinciden",
+          "tipo": "check",
+          "texto": "n = n",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "da",
+          "tipo": "formula",
+          "texto": "→ m×p",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: A es uno uno, cero uno. B es uno cero, uno uno. A por B da dos uno, uno uno. Pero B por A da uno uno, uno dos. Mismas matrices, resultado distinto.",
+      "texto_pantalla": "Mismas matrices, otro resultado",
+      "prompt_visual": "mirror reflection different",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "distinto"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "A",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "B",
+          "tipo": "matriz",
+          "texto": "B =",
+          "filas": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "da",
+          "tipo": "matriz",
+          "texto": "AB =",
+          "filas": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Pero",
+          "tipo": "matriz",
+          "texto": "BA =",
+          "filas": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "distinto",
+          "tipo": "cruz",
+          "texto": "AB ≠ BA",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Consecuencia trampa: a más b al cuadrado ya no es a cuadrado más dos a b más b cuadrado. Es A cuadrado más A B más B A más B cuadrado.",
+      "texto_pantalla": "(A+B)² ≠ A²+2AB+B²",
+      "prompt_visual": "trap warning sign",
+      "emocion": "serio",
+      "palabras_clave": [
+        "trampa"
+      ],
+      "tarjeta": {
+        "titulo": "¡Trampa!",
+        "puntos": [
+          "(A+B)² = A² + AB + BA + B²",
+          "≠ A² + 2AB + B²"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cuadrado",
+          "tipo": "formula",
+          "texto": "(A + B)²",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ya",
+          "tipo": "cruz",
+          "texto": "≠ A² + 2AB + B²",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "Es",
+          "tipo": "check",
+          "texto": "= A²+AB+BA+B²",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: fila por columna, mira las medidas y nunca cambies el orden.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "orden"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Fila × columna",
+          "(m×n)·(n×p)",
+          "AB ≠ BA"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "titulo": "Caza a r y s: rango de un conjunto de vectores",
+  "tema": "Álgebra Lineal · Tema 1: Espacios vectoriales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Te dan dos letras misteriosas, r y s. Solo hay una pareja de valores que convierte un vector en un impostor. Vamos a cazarla.",
+      "texto_pantalla": "Caza a r y s",
+      "prompt_visual": "hunter tracking footprints",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "misteriosas",
+        "cazarla"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "misteriosas",
+          "tipo": "texto",
+          "texto": "r = ?   s = ?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "El rango de un conjunto es el máximo de vectores linealmente independientes que contiene. Si es menor que el número de vectores, el conjunto es dependiente.",
+      "texto_pantalla": "Rango",
+      "prompt_visual": "podium ranking",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "rango",
+        "dependiente"
+      ],
+      "tarjeta": {
+        "titulo": "Rango",
+        "puntos": [
+          "máx. nº de vectores l.i.",
+          "rango < nº → dependiente"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "rango",
+          "tipo": "formula",
+          "texto": "rang S = máx. l.i.",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menor",
+          "tipo": "formula",
+          "texto": "rang S < nº vectores",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "dependiente",
+          "tipo": "cruz",
+          "texto": "Dependiente",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ejemplo",
+      "texto_narracion": "El ejercicio de los apuntes: tres vectores en erre cuatro, y el último es uno, cero, r, s. Los dos primeros no son proporcionales: son independientes. Solo puede sobrar el tercero.",
+      "texto_pantalla": "¿Cuándo sobra el tercero?",
+      "prompt_visual": "three suspects interrogation",
+      "emocion": "serio",
+      "palabras_clave": [
+        "proporcionales",
+        "tercero"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ejercicio",
+          "tipo": "matriz",
+          "texto": "S =",
+          "filas": [
+            [
+              "−1",
+              "−4",
+              "5",
+              "−2"
+            ],
+            [
+              "2",
+              "4",
+              "6",
+              "−2"
+            ],
+            [
+              "1",
+              "0",
+              "r",
+              "s"
+            ]
+          ],
+          "duracion": 3.0
+        },
+        {
+          "en_palabra": "independientes",
+          "tipo": "check",
+          "texto": "u, w l.i.",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "tercero",
+          "tipo": "texto",
+          "texto": "¿Sobra el 3º?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Imponemos que el tercero sea alfa por el primero más beta por el segundo. Sin letras: menos alfa más dos beta da uno, y menos cuatro alfa más cuatro beta da cero. Alfa y beta valen uno.",
+      "texto_pantalla": "α = β = 1",
+      "prompt_visual": "detective solving puzzle",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "alfa",
+        "beta"
+      ],
+      "tarjeta": {
+        "titulo": "Coordenadas 1 y 2",
+        "puntos": [
+          "−α + 2β = 1",
+          "−4α + 4β = 0",
+          "→ α = β = 1"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Imponemos",
+          "tipo": "formula",
+          "texto": "v = αu + βw",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "formula",
+          "texto": "−α + 2β = 1",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cuatro",
+          "tipo": "formula",
+          "texto": "−4α + 4β = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "valen",
+          "tipo": "check",
+          "texto": "α = β = 1",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ahora sustituyes en las otras dos. Cinco más seis: r igual a once. Menos dos menos dos: s igual a menos cuatro. Solo con esa pareja el conjunto es dependiente.",
+      "texto_pantalla": "r = 11 · s = −4",
+      "prompt_visual": "target bullseye",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "once",
+        "menos cuatro"
+      ],
+      "tarjeta": {
+        "titulo": "Resultado",
+        "puntos": [
+          "r = 5 + 6 = 11",
+          "s = −2 − 2 = −4"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Cinco",
+          "tipo": "formula",
+          "texto": "r = 5 + 6 = 11",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Menos",
+          "tipo": "formula",
+          "texto": "s = −2 − 2 = −4",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "pareja",
+          "tipo": "check",
+          "texto": "r = 11, s = −4",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: coordenadas sin letras para alfa y beta, con letras para r y s. Y comprueba sustituyendo.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "comprueba"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Rango = máx. l.i.",
+          "Coords. sin letras → α, β",
+          "Coords. con letras → r, s"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

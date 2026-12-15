@@ -1,0 +1,237 @@
+{
+  "titulo": "Los vectores que una matriz no puede girar",
+  "tema": "Álgebra Lineal · Tema 6: Reducción de endomorfismos y matrices",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Hay vectores que una matriz no puede girar. Por mucho que lo intente, solo consigue estirarlos.",
+      "texto_pantalla": "Imposible de GIRAR",
+      "prompt_visual": "stubborn arrow wind",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "girar",
+        "estirarlos"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "girar",
+          "tipo": "texto",
+          "texto": "A·v = λ·v",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Son los vectores propios: A por v es lambda por v. La matriz solo los estira, los encoge o les da la vuelta. Y lambda, el factor, es el valor propio.",
+      "texto_pantalla": "Vectores propios",
+      "prompt_visual": "rubber band stretching",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "propios",
+        "valor"
+      ],
+      "tarjeta": {
+        "titulo": "Definición",
+        "puntos": [
+          "A·v = λ·v, v ≠ 0⃗",
+          "λ: valor propio"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "propios",
+          "tipo": "formula",
+          "texto": "A·v = λ·v",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "estira",
+          "tipo": "vectores",
+          "texto": "λ = 2",
+          "vectores": [
+            {
+              "nombre": "v",
+              "x": 1,
+              "y": 1,
+              "color": "gris",
+              "discontinuo": false
+            },
+            {
+              "nombre": "Av = 2v",
+              "x": 2,
+              "y": 2,
+              "color": "amarillo",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "valor",
+          "tipo": "texto",
+          "texto": "λ = valor propio",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Se calculan así: primero el polinomio característico, el determinante de A menos x por la identidad. Sus raíces son los valores propios. Después, para cada lambda, resuelves A menos lambda I por x igual a cero.",
+      "texto_pantalla": "det(A − xI) = 0",
+      "prompt_visual": "recipe steps cooking",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "característico",
+        "raíces"
+      ],
+      "tarjeta": {
+        "titulo": "Receta",
+        "puntos": [
+          "1. P(x) = det(A − xI)",
+          "2. Raíces → λ",
+          "3. (A − λI)·x = 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "polinomio",
+          "tipo": "formula",
+          "texto": "P(x) = det(A − x·I)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "raíces",
+          "tipo": "formula",
+          "texto": "P(λ) = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "resuelves",
+          "tipo": "formula",
+          "texto": "(A − λI)·x = 0",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo del examen de enero de dos mil veinticinco: menos uno dos, dos dos. El polinomio sale x cuadrado menos x menos seis. Raíces: tres y menos dos.",
+      "texto_pantalla": "λ = 3 y λ = −2",
+      "prompt_visual": "exam paper desk",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "tres",
+        "menos dos"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "−1",
+              "2"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "polinomio",
+          "tipo": "formula",
+          "texto": "x² − x − 6",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Raíces",
+          "tipo": "check",
+          "texto": "λ = 3, λ = −2",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Para tres sale y igual a dos x: el vector uno dos. Para menos dos, x igual a menos dos y: el vector dos, menos uno. Comprueba: A por uno dos da tres, seis.",
+      "texto_pantalla": "v₁ = (1,2), v₂ = (2,−1)",
+      "prompt_visual": "check mark green",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "Comprueba"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Para",
+          "tipo": "formula",
+          "texto": "λ=3 → v₁ = (1, 2)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "formula",
+          "texto": "λ=−2 → v₂ = (2, −1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Comprueba",
+          "tipo": "check",
+          "texto": "A·(1,2) = (3,6) ✓",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: la suma de los valores propios es la traza, y su producto, el determinante.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "traza",
+        "determinante"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "P(x) = det(A − xI)",
+          "Σλ = traza",
+          "Πλ = det A"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "traza",
+          "tipo": "formula",
+          "texto": "Σλ = traza: 1 = 1",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "producto",
+          "tipo": "formula",
+          "texto": "Πλ = det: −6 = −6",
+          "duracion": 2.0
+        }
+      ]
+    }
+  ]
+}

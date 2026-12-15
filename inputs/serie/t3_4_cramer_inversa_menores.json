@@ -1,0 +1,231 @@
+{
+  "titulo": "Resolver sistemas con determinantes: Cramer, inversa y rango",
+  "tema": "Álgebra Lineal · Tema 3: Determinantes",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Un sistema de ecuaciones resuelto con divisiones de determinantes. Sin Gauss. Parece trampa, pero es un teorema.",
+      "texto_pantalla": "Sistemas sin Gauss",
+      "prompt_visual": "magic wand sparkles",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "divisiones",
+        "trampa"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "divisiones",
+          "tipo": "texto",
+          "texto": "x = det / det",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "La regla de Cramer funciona si el sistema es cuadrado y el determinante de A no es cero. Cada incógnita es un cociente: arriba, A con su columna cambiada por los términos independientes; abajo, A sola.",
+      "texto_pantalla": "Regla de Cramer",
+      "prompt_visual": "swap exchange",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "Cramer",
+        "cociente"
+      ],
+      "tarjeta": {
+        "titulo": "Cramer",
+        "puntos": [
+          "xᵢ = det Aᵢ / det A",
+          "Aᵢ: columna i ← b",
+          "solo si det A ≠ 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cero",
+          "tipo": "check",
+          "texto": "det A ≠ 0",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "cociente",
+          "tipo": "formula",
+          "texto": "xᵢ = det Aᵢ / det A",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "columna",
+          "tipo": "texto",
+          "texto": "columna i ← b",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: dos x más y igual a cinco, x más y igual a tres. Determinante de A: uno. Para x cambias la primera columna por cinco y tres: sale dos. Para y cambias la segunda: sale uno.",
+      "texto_pantalla": "x = 2, y = 1",
+      "prompt_visual": "target arrows",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "dos",
+        "uno"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "(A|b) =",
+          "filas": [
+            [
+              "2",
+              "1",
+              "| 5"
+            ],
+            [
+              "1",
+              "1",
+              "| 3"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "cambias",
+          "tipo": "matriz",
+          "texto": "det",
+          "filas": [
+            [
+              "5",
+              "1"
+            ],
+            [
+              "3",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "sale",
+          "tipo": "formula",
+          "texto": "x = 2/1 = 2",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "segunda",
+          "tipo": "formula",
+          "texto": "y = 1",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "desarrollo",
+      "texto_narracion": "La inversa también sale con determinantes: adjuntos, traspuesta, entre el determinante. En dos por dos: intercambias la diagonal, cambias el signo de la otra y divides.",
+      "texto_pantalla": "A⁻¹ = adj(A)ᵀ / det A",
+      "prompt_visual": "puzzle reverse",
+      "emocion": "serio",
+      "palabras_clave": [
+        "adjuntos",
+        "traspuesta"
+      ],
+      "tarjeta": {
+        "titulo": "Inversa",
+        "puntos": [
+          "A⁻¹ = (1/det A) · adj(A)ᵀ",
+          "2×2: [d −b; −c a] / det"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "adjuntos",
+          "tipo": "formula",
+          "texto": "A⁻¹ = adj(A)ᵀ / det A",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "intercambias",
+          "tipo": "matriz",
+          "texto": "A⁻¹ = 1/det ·",
+          "filas": [
+            [
+              "d",
+              "−b"
+            ],
+            [
+              "−c",
+              "a"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Y el rango por menores: es el orden del menor más grande con determinante no nulo. Si un menor tres por tres no es cero, el rango es al menos tres.",
+      "texto_pantalla": "Rango = mayor menor ≠ 0",
+      "prompt_visual": "zoom magnifier",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "menores",
+        "rango"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "orden",
+          "tipo": "formula",
+          "texto": "rango = orden menor ≠0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Si",
+          "tipo": "check",
+          "texto": "menor 3×3 ≠ 0",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "formula",
+          "texto": "rango ≥ 3",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: Cramer solo si el determinante no es cero, y rango por el menor más grande.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "Cramer",
+        "menor"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Cramer: det A ≠ 0",
+          "A⁻¹ = adj(A)ᵀ/det A",
+          "Rango: mayor menor ≠ 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "titulo": "El botón de deshacer de una matriz: inversa por Gauss-Jordan",
+  "tema": "Álgebra Lineal · Tema 2: Matrices y sistemas de ecuaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Algunas matrices tienen botón de deshacer. Otras no, y si lo buscas, pierdes el examen. Te enseño a encontrarlo.",
+      "texto_pantalla": "El Ctrl+Z de A",
+      "prompt_visual": "keyboard undo key",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "deshacer",
+        "pierdes"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "deshacer",
+          "tipo": "texto",
+          "texto": "Ctrl + Z",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "La inversa de A es la matriz que, multiplicada por A, da la identidad. Solo existe si A es cuadrada y su rango es n, completo.",
+      "texto_pantalla": "A · A⁻¹ = I",
+      "prompt_visual": "key lock opening",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "identidad",
+        "rango"
+      ],
+      "tarjeta": {
+        "titulo": "Inversa",
+        "puntos": [
+          "A·A⁻¹ = A⁻¹·A = I",
+          "existe ⇔ rango A = n"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "inversa",
+          "tipo": "formula",
+          "texto": "A⁻¹",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "identidad",
+          "tipo": "formula",
+          "texto": "A·A⁻¹ = I",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "completo",
+          "tipo": "check",
+          "texto": "rango A = n",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "El método de Gauss-Jordan: escribes A y, al lado, la identidad. Haces operaciones de fila hasta que a la izquierda quede la identidad. Lo que hay a la derecha es la inversa.",
+      "texto_pantalla": "(A | I) → (I | A⁻¹)",
+      "prompt_visual": "magic trick cards",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "izquierda",
+        "derecha"
+      ],
+      "tarjeta": {
+        "titulo": "Gauss-Jordan",
+        "puntos": [
+          "(A | I) ~ (I | A⁻¹)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "escribes",
+          "tipo": "formula",
+          "texto": "(A | I)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "izquierda",
+          "tipo": "formula",
+          "texto": "(I | A⁻¹)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "derecha",
+          "tipo": "check",
+          "texto": "Ahí está A⁻¹",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: A es dos uno, uno uno. Cambias las filas, a la segunda le restas dos veces la primera, la multiplicas por menos uno y limpias arriba. A la derecha aparece uno menos uno, menos uno dos.",
+      "texto_pantalla": "A⁻¹ = [1 −1; −1 2]",
+      "prompt_visual": "chef cooking steps",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "derecha",
+        "aparece"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "(A|I) =",
+          "filas": [
+            [
+              "2",
+              "1",
+              "| 1",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "| 0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "restas",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "1",
+              "| 0",
+              "1"
+            ],
+            [
+              "0",
+              "−1",
+              "| 1",
+              "−2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "aparece",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "0",
+              "| 1",
+              "−1"
+            ],
+            [
+              "0",
+              "1",
+              "| −1",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Si te sale una fila de ceros a la izquierda, se acabó: el rango no es completo y no hay inversa. Y solo operaciones de fila: una de columna te la destroza.",
+      "texto_pantalla": "Fila de ceros → sin inversa",
+      "prompt_visual": "broken key",
+      "emocion": "serio",
+      "palabras_clave": [
+        "ceros",
+        "fila"
+      ],
+      "tarjeta": {
+        "titulo": "Cuidado",
+        "puntos": [
+          "Fila de ceros → no inversible",
+          "Solo operaciones de FILA"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ceros",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "2",
+              "| *",
+              "*"
+            ],
+            [
+              "0",
+              "0",
+              "| *",
+              "*"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "inversa",
+          "tipo": "cruz",
+          "texto": "Sin inversa",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "columna",
+          "tipo": "cruz",
+          "texto": "Op. de columna",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: comprueba que A por tu inversa da la identidad. Si no, hay un error.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "comprueba",
+        "identidad"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "(A|I) ~ (I|A⁻¹)",
+          "Comprueba A·A⁻¹ = I",
+          "(AB)⁻¹ = B⁻¹A⁻¹"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

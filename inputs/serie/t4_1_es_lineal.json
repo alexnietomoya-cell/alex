@@ -1,0 +1,202 @@
+{
+  "titulo": "Una recta que no es lineal",
+  "tema": "Álgebra Lineal · Tema 4: Aplicaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Una recta que no es lineal. Sí, has leído bien. Y esta trampa sale en el examen.",
+      "texto_pantalla": "Una recta NO lineal",
+      "prompt_visual": "plot twist shocked face",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "recta",
+        "trampa"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "recta",
+          "tipo": "texto",
+          "texto": "y = x + 1",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Una aplicación lineal respeta las dos operaciones: la imagen de lambda u más v es lambda por la imagen de u más la imagen de v.",
+      "texto_pantalla": "Respeta + y ·",
+      "prompt_visual": "conveyor belt factory",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "respeta",
+        "lambda"
+      ],
+      "tarjeta": {
+        "titulo": "f lineal",
+        "puntos": [
+          "f(λu + v) = λf(u) + f(v)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "respeta",
+          "tipo": "texto",
+          "texto": "Respeta + y ·",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "lambda",
+          "tipo": "formula",
+          "texto": "f(λu + v)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "por",
+          "tipo": "formula",
+          "texto": "= λ·f(u) + f(v)",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Consecuencia directa: el cero siempre va al cero. Si la imagen del cero no es el cero, ya puedes parar: no es lineal. Es el filtro más rápido del examen.",
+      "texto_pantalla": "f(0) = 0 o fuera",
+      "prompt_visual": "security checkpoint",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "cero",
+        "filtro"
+      ],
+      "tarjeta": {
+        "titulo": "Filtro rápido",
+        "puntos": [
+          "f(0⃗) ≠ 0⃗ → no lineal"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cero",
+          "tipo": "formula",
+          "texto": "f(0⃗) = 0⃗",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "parar",
+          "tipo": "cruz",
+          "texto": "f(0⃗) ≠ 0⃗: no lineal",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "filtro",
+          "tipo": "texto",
+          "texto": "Filtro nº 1",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Por eso f de x igual a x más uno no es lineal, aunque su gráfica sea una recta: f de cero vale uno. En álgebra lineal, lineal significa que la recta pasa por el origen.",
+      "texto_pantalla": "f(x) = x + 1 ✗",
+      "prompt_visual": "road not through center",
+      "emocion": "divertido",
+      "palabras_clave": [
+        "uno",
+        "origen"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "igual",
+          "tipo": "formula",
+          "texto": "f(x) = x + 1",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "vale",
+          "tipo": "cruz",
+          "texto": "f(0) = 1 ≠ 0",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "origen",
+          "tipo": "check",
+          "texto": "Pasa por (0,0)",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Otra trampa: f de x, y igual a x más y, x por y. El cero va al cero, pero el producto la rompe: si duplicas el vector, la segunda componente se multiplica por cuatro, no por dos.",
+      "texto_pantalla": "x·y rompe la linealidad",
+      "prompt_visual": "broken chain",
+      "emocion": "serio",
+      "palabras_clave": [
+        "producto",
+        "cuatro"
+      ],
+      "tarjeta": {
+        "titulo": "Trampa",
+        "puntos": [
+          "f(2v): (2x)(2y) = 4xy",
+          "≠ 2·xy → no lineal"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "igual",
+          "tipo": "formula",
+          "texto": "f(x,y) = (x+y, xy)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cero",
+          "tipo": "check",
+          "texto": "f(0,0) = (0,0)",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "cuatro",
+          "tipo": "cruz",
+          "texto": "(2x)(2y) = 4xy",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: primero, ¿el cero va al cero? Si pasa el filtro, comprueba la condición entera.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "filtro",
+        "condición"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "1. f(0⃗) = 0⃗",
+          "2. f(λu+v) = λf(u)+f(v)",
+          "x², xy, +1 → sospecha"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

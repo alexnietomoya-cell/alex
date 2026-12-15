@@ -1,0 +1,226 @@
+{
+  "titulo": "0, 1 o infinitas soluciones sin resolver: Rouché-Frobenius",
+  "tema": "Álgebra Lineal · Tema 2: Matrices y sistemas de ecuaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Antes de resolver un sistema puedes saber si tiene cero, una o infinitas soluciones. Como leer el final del libro primero.",
+      "texto_pantalla": "¿0, 1 o ∞ soluciones?",
+      "prompt_visual": "book last page spoiler",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "cero",
+        "infinitas"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "infinitas",
+          "tipo": "texto",
+          "texto": "¿0, 1 o ∞?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Escribes el sistema como A por X igual a b. A son los coeficientes; si le pegas la columna b tienes la matriz ampliada. Y comparas sus rangos.",
+      "texto_pantalla": "A·X = b",
+      "prompt_visual": "spreadsheet table numbers",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "ampliada",
+        "rangos"
+      ],
+      "tarjeta": {
+        "titulo": "Matrices",
+        "puntos": [
+          "A: coeficientes",
+          "(A|b): ampliada"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Escribes",
+          "tipo": "formula",
+          "texto": "A·X = b",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ampliada",
+          "tipo": "formula",
+          "texto": "(A | b)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "comparas",
+          "tipo": "formula",
+          "texto": "rg A  vs  rg(A|b)",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Rouché-Frobenius. Si el rango de A no es el de la ampliada: incompatible, sin solución. Si son iguales y valen n, las incógnitas: una solución. Si son iguales pero menores que n: infinitas.",
+      "texto_pantalla": "Rouché-Frobenius",
+      "prompt_visual": "traffic light red yellow green",
+      "emocion": "serio",
+      "palabras_clave": [
+        "incompatible",
+        "una",
+        "infinitas"
+      ],
+      "tarjeta": {
+        "titulo": "Rouché-Frobenius",
+        "puntos": [
+          "rg A ≠ rg(A|b) → SI",
+          "rg A = rg(A|b) = n → SCD",
+          "rg A = rg(A|b) < n → SCI"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "incompatible",
+          "tipo": "cruz",
+          "texto": "SI: sin solución",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "una",
+          "tipo": "check",
+          "texto": "SCD: 1 solución",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "infinitas",
+          "tipo": "texto",
+          "texto": "SCI: ∞ soluciones",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo de la práctica: x menos tres y más cinco z igual a dos, y dos ecuaciones más con k. Escalonas y la última fila queda cero, cero, cero, igual a k menos cuatro.",
+      "texto_pantalla": "0 0 0 | k − 4",
+      "prompt_visual": "magnifying glass detective",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "escalonas",
+        "cuatro"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "formula",
+          "texto": "x − 3y + 5z = 2",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Escalonas",
+          "tipo": "matriz",
+          "texto": "",
+          "filas": [
+            [
+              "1",
+              "−3",
+              "5",
+              "| 2"
+            ],
+            [
+              "0",
+              "2",
+              "−8",
+              "| −3"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "| k−4"
+            ]
+          ],
+          "duracion": 3.0
+        },
+        {
+          "en_palabra": "cuatro",
+          "tipo": "texto",
+          "texto": "0 = k − 4",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Si k no es cuatro, esa fila dice cero igual a algo no nulo: incompatible. Si k es cuatro, los rangos valen dos con tres incógnitas: compatible indeterminado, con un parámetro.",
+      "texto_pantalla": "k = 4 → infinitas",
+      "prompt_visual": "fork in the road",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "incompatible",
+        "indeterminado"
+      ],
+      "tarjeta": {
+        "titulo": "Discusión",
+        "puntos": [
+          "k ≠ 4: rg 2 ≠ 3 → SI",
+          "k = 4: rg 2 = 2 < 3 → SCI"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "incompatible",
+          "tipo": "cruz",
+          "texto": "k ≠ 4: SI",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "rangos",
+          "tipo": "formula",
+          "texto": "rg A = rg(A|b) = 2",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "indeterminado",
+          "tipo": "check",
+          "texto": "k = 4: SCI",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: primero clasifica con los rangos, después resuelve, y cubre todos los valores de k.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "clasifica",
+        "todos"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "1º clasificar, 2º resolver",
+          "n − rango = nº parámetros",
+          "Cubre todos los k"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

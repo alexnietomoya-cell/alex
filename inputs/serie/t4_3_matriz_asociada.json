@@ -1,0 +1,218 @@
+{
+  "titulo": "Toda la aplicación en una tabla: matriz asociada",
+  "tema": "Álgebra Lineal · Tema 4: Aplicaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Una aplicación lineal entera, con infinitos vectores, cabe en una tabla de seis números. Solo tienes que saber qué poner en las columnas.",
+      "texto_pantalla": "∞ vectores en 6 números",
+      "prompt_visual": "compressed zip file",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "infinitos",
+        "columnas"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "tabla",
+          "tipo": "texto",
+          "texto": "∞ → 6 números",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "La clave es la linealidad: si sabes adónde van los vectores de una base, sabes adónde va cualquier vector, porque todo vector es combinación de la base.",
+      "texto_pantalla": "Basta con la base",
+      "prompt_visual": "domino chain reaction",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "base",
+        "combinación"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "v = x·e₁ + y·e₂",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "combinación",
+          "tipo": "formula",
+          "texto": "f(v)=x·f(e₁)+y·f(e₂)",
+          "duracion": 2.4
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Por eso, la matriz de f se construye así: en cada columna pones la imagen de un vector de la base de salida, escrita en la base de llegada. Columnas, no filas.",
+      "texto_pantalla": "Columnas = imágenes",
+      "prompt_visual": "filing cabinet columns",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "columna",
+        "Columnas"
+      ],
+      "tarjeta": {
+        "titulo": "Matriz asociada",
+        "puntos": [
+          "columna j = [f(eⱼ)] en la base de llegada"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "columna",
+          "tipo": "formula",
+          "texto": "columna j = f(eⱼ)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Columnas",
+          "tipo": "check",
+          "texto": "Columnas",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "filas",
+          "tipo": "cruz",
+          "texto": "Filas",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: f de x, y igual a x más dos y, tres x, y. La imagen de uno cero es uno, tres, cero: primera columna. La de cero uno es dos, cero, uno: segunda columna.",
+      "texto_pantalla": "A = [1 2; 3 0; 0 1]",
+      "prompt_visual": "builder placing bricks",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "primera",
+        "segunda"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "formula",
+          "texto": "f = (x+2y, 3x, y)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "primera",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "·"
+            ],
+            [
+              "3",
+              "·"
+            ],
+            [
+              "0",
+              "·"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "segunda",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Comprobación: f de uno uno debería ser tres, tres, uno. Con la matriz, sumas las dos columnas: tres, tres, uno. Funciona. A partir de aquí, calcular f es multiplicar por la matriz.",
+      "texto_pantalla": "f(v) = A · v",
+      "prompt_visual": "check mark green",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "Comprobación",
+        "multiplicar"
+      ],
+      "tarjeta": {
+        "titulo": "Usar la matriz",
+        "puntos": [
+          "[f(v)] = A · [v]"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Comprobación",
+          "tipo": "formula",
+          "texto": "f(1,1) = (3,3,1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Funciona",
+          "tipo": "check",
+          "texto": "A·(1,1) = (3,3,1)",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "multiplicar",
+          "tipo": "formula",
+          "texto": "[f(v)] = A·[v]",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: imágenes de la base en columnas, y fíjate en qué bases trabajas.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "columnas",
+        "bases"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Columnas = f(base)",
+          "En la base de llegada",
+          "Otra base → otra matriz"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

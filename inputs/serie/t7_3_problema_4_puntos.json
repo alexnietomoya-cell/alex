@@ -1,0 +1,240 @@
+{
+  "titulo": "El problema de 4 puntos en un minuto",
+  "tema": "Álgebra Lineal · Tema 7: Operadores y teoremas espectrales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Este ejercicio ha caído en los dos últimos exámenes y vale cuatro puntos. Te lo resumo en un minuto.",
+      "texto_pantalla": "4 PUNTOS",
+      "prompt_visual": "stopwatch timer",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "cuatro",
+        "minuto"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cuatro",
+          "tipo": "texto",
+          "texto": "4 PUNTOS",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Paso uno: justifica. La base es ortonormal y la matriz simétrica, así que diagonaliza en base ortonormal. Paso dos: valores propios. En el examen de enero salen uno, simple, y menos uno, doble.",
+      "texto_pantalla": "1. Justifica · 2. λ",
+      "prompt_visual": "step ladder",
+      "emocion": "serio",
+      "palabras_clave": [
+        "justifica",
+        "doble"
+      ],
+      "tarjeta": {
+        "titulo": "Pasos 1 y 2",
+        "puntos": [
+          "Aᵀ = A en b.o.n. → espectral",
+          "λ = 1 (simple), −1 (doble)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "justifica",
+          "tipo": "check",
+          "texto": "Aᵀ = A, V ortonormal",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "examen",
+          "tipo": "matriz",
+          "texto": "A = ⅓ ·",
+          "filas": [
+            [
+              "−2",
+              "1",
+              "−2"
+            ],
+            [
+              "1",
+              "−2",
+              "−2"
+            ],
+            [
+              "−2",
+              "−2",
+              "1"
+            ]
+          ],
+          "duracion": 3.0
+        },
+        {
+          "en_palabra": "salen",
+          "tipo": "formula",
+          "texto": "λ = 1, −1 (doble)",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Paso tres: vectores propios. Para uno, la recta de menos uno, menos uno, dos. Para menos uno, el plano x más y menos dos z igual a cero, con base menos uno, uno, cero y dos, cero, uno.",
+      "texto_pantalla": "3. Vectores propios",
+      "prompt_visual": "line and plane geometry",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "recta",
+        "plano"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "recta",
+          "tipo": "formula",
+          "texto": "λ=1: (−1, −1, 2)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "plano",
+          "tipo": "formula",
+          "texto": "x + y − 2z = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "(−1,1,0), (2,0,1)",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Paso cuatro: Gram-Schmidt solo dentro del plano. Te sale uno, uno, uno. Entre subespacios de valores propios distintos no hace falta: ya son ortogonales.",
+      "texto_pantalla": "4. Gram-Schmidt dentro",
+      "prompt_visual": "tidy room organizing",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "dentro",
+        "ortogonales"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "dentro",
+          "tipo": "formula",
+          "texto": "u₂=(2,0,1) + (−1,1,0)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sale",
+          "tipo": "check",
+          "texto": "u₂ = (1, 1, 1)",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "ortogonales",
+          "tipo": "check",
+          "texto": "λ distintos → ⊥",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Paso cinco: normaliza, dividiendo por raíz de dos, de tres y de seis. Esa es la base N, y la matriz en N es la diagonal menos uno, menos uno, uno, en el mismo orden.",
+      "texto_pantalla": "5. Normaliza",
+      "prompt_visual": "finish line",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "normaliza",
+        "orden"
+      ],
+      "tarjeta": {
+        "titulo": "Base N",
+        "puntos": [
+          "(−1,1,0)/√2",
+          "(1,1,1)/√3",
+          "(−1,−1,2)/√6"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "normaliza",
+          "tipo": "formula",
+          "texto": "u / ‖u‖",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "raíz",
+          "tipo": "formula",
+          "texto": "√2, √3, √6",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "diagonal",
+          "tipo": "matriz",
+          "texto": "[T]_N =",
+          "filas": [
+            [
+              "−1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "−1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: justifica, valores, vectores, Gram-Schmidt dentro y normaliza. Y nunca mezcles valores propios distintos.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "justifica",
+        "mezcles"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Justifica → λ → v. p.",
+          "G-S dentro de cada subespacio",
+          "Normaliza, mismo orden"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "mezcles",
+          "tipo": "cruz",
+          "texto": "No mezcles λ distintos",
+          "duracion": 1.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "titulo": "La operación que no cambia nada: determinantes por Gauss y Laplace",
+  "tema": "Álgebra Lineal · Tema 3: Determinantes",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Hay una operación que le puedes hacer a un determinante todas las veces que quieras… y no cambia absolutamente nada. Es tu mejor amiga.",
+      "texto_pantalla": "No cambia NADA",
+      "prompt_visual": "best friends high five",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "nada",
+        "amiga"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "nada",
+          "tipo": "texto",
+          "texto": "Nada cambia",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Con Gauss: intercambiar dos filas cambia el signo. Multiplicar una fila por k multiplica el determinante por k. Y sumarle a una fila un múltiplo de otra no lo cambia. Esa es tu amiga.",
+      "texto_pantalla": "Gauss en determinantes",
+      "prompt_visual": "three doors choice",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "signo",
+        "multiplica",
+        "amiga"
+      ],
+      "tarjeta": {
+        "titulo": "Efecto en det",
+        "puntos": [
+          "fᵢ ↔ fⱼ → −det",
+          "fᵢ ← k·fᵢ → k·det",
+          "fᵢ ← fᵢ + λfⱼ → igual"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "intercambiar",
+          "tipo": "formula",
+          "texto": "fᵢ↔fⱼ → −det",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Multiplicar",
+          "tipo": "formula",
+          "texto": "k·fᵢ → k·det",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sumarle",
+          "tipo": "check",
+          "texto": "fᵢ+λfⱼ → igual",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Objetivo: dejar la matriz triangular. Porque el determinante de una triangular es simplemente el producto de la diagonal.",
+      "texto_pantalla": "Triangular = diagonal",
+      "prompt_visual": "triangle shape neon",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "triangular",
+        "diagonal"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "triangular",
+          "tipo": "matriz",
+          "texto": "",
+          "filas": [
+            [
+              "a",
+              "*",
+              "*"
+            ],
+            [
+              "0",
+              "b",
+              "*"
+            ],
+            [
+              "0",
+              "0",
+              "c"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "producto",
+          "tipo": "formula",
+          "texto": "det = a·b·c",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: uno dos tres, dos cinco siete, uno tres cinco. Restas dos veces la fila uno a la dos, y la uno a la tres. Luego la dos a la tres. Diagonal uno, uno, uno: determinante uno. Sin cambiar nada.",
+      "texto_pantalla": "det = 1·1·1 = 1",
+      "prompt_visual": "domino falling",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "diagonal",
+        "uno"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "5",
+              "7"
+            ],
+            [
+              "1",
+              "3",
+              "5"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Restas",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Luego",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Diagonal",
+          "tipo": "check",
+          "texto": "det = 1",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "desarrollo",
+      "texto_narracion": "La otra herramienta es Laplace: desarrollas por una fila o columna, cada elemento por su adjunto, con signos alternos como un tablero de ajedrez. Elige siempre la fila con más ceros.",
+      "texto_pantalla": "Laplace: la fila con más ceros",
+      "prompt_visual": "chessboard top view",
+      "emocion": "serio",
+      "palabras_clave": [
+        "Laplace",
+        "ceros"
+      ],
+      "tarjeta": {
+        "titulo": "Laplace",
+        "puntos": [
+          "det = Σ aᵢⱼ · Aᵢⱼ",
+          "Aᵢⱼ = (−1)ⁱ⁺ʲ · menor"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "desarrollas",
+          "tipo": "formula",
+          "texto": "det = Σ aᵢⱼ·Aᵢⱼ",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "signos",
+          "tipo": "matriz",
+          "texto": "",
+          "filas": [
+            [
+              "+",
+              "−",
+              "+"
+            ],
+            [
+              "−",
+              "+",
+              "−"
+            ],
+            [
+              "+",
+              "−",
+              "+"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "ceros",
+          "tipo": "texto",
+          "texto": "¡Fila con ceros!",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: haz ceros sumando filas, Laplace por la fila con más ceros, y vigila el signo.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "ceros",
+        "signo"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Suma de múltiplos: gratis",
+          "Triangular: producto diagonal",
+          "Laplace por la fila con ceros"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

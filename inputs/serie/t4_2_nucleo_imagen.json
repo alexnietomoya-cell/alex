@@ -1,0 +1,228 @@
+{
+  "titulo": "Los vectores que desaparecen: núcleo, imagen y teorema de la dimensión",
+  "tema": "Álgebra Lineal · Tema 4: Aplicaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Hay vectores que una aplicación lineal hace desaparecer. Los convierte en cero. Y contarlos te da puntos gratis.",
+      "texto_pantalla": "Vectores que DESAPARECEN",
+      "prompt_visual": "magician vanishing smoke",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "desaparecer",
+        "gratis"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "desaparecer",
+          "tipo": "texto",
+          "texto": "f(u) = 0⃗",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Esos vectores forman el núcleo: lo que f manda al cero. La imagen es todo lo que f alcanza en el espacio de llegada.",
+      "texto_pantalla": "Núcleo e imagen",
+      "prompt_visual": "black hole vs spotlight",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "núcleo",
+        "imagen"
+      ],
+      "tarjeta": {
+        "titulo": "Definiciones",
+        "puntos": [
+          "Ker f = {u : f(u) = 0⃗}",
+          "Im f = {f(u) : u ∈ E}"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "núcleo",
+          "tipo": "formula",
+          "texto": "Ker f = {u : f(u)=0⃗}",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "imagen",
+          "tipo": "formula",
+          "texto": "Im f = {f(u)}",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Y el teorema de la dimensión: dimensión del núcleo más dimensión de la imagen es la dimensión del espacio de salida. Lo que se pierde más lo que llega es todo.",
+      "texto_pantalla": "dim Ker + dim Im = dim E",
+      "prompt_visual": "balance scale",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "núcleo",
+        "salida"
+      ],
+      "tarjeta": {
+        "titulo": "Teorema de la dimensión",
+        "puntos": [
+          "dim Ker f + dim Im f = dim E"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "teorema",
+          "tipo": "formula",
+          "texto": "dim Ker + dim Im",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "salida",
+          "tipo": "formula",
+          "texto": "= dim E",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "pierde",
+          "tipo": "texto",
+          "texto": "Se pierde + llega",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: f de x, y, z igual a x más y, y más z. El núcleo es la recta de uno, menos uno, uno: dimensión uno. La matriz tiene rango dos: la imagen es erre dos. Uno más dos, tres. Cuadra.",
+      "texto_pantalla": "1 + 2 = 3 ✓",
+      "prompt_visual": "check mark green",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "núcleo",
+        "rango",
+        "Cuadra"
+      ],
+      "tarjeta": {
+        "titulo": "f: ℝ³ → ℝ²",
+        "puntos": [
+          "Ker f = ⟨(1, −1, 1)⟩",
+          "Im f = ℝ² (rango 2)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "formula",
+          "texto": "f = (x+y, y+z)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "núcleo",
+          "tipo": "formula",
+          "texto": "Ker = ⟨(1,−1,1)⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "matriz",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Cuadra",
+          "tipo": "check",
+          "texto": "1 + 2 = 3",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Y esto te dice cómo es f. Inyectiva si el núcleo es solo el cero. Exhaustiva si la imagen es todo el espacio de llegada. Esta es exhaustiva, pero no inyectiva.",
+      "texto_pantalla": "Inyectiva ⇔ Ker = {0}",
+      "prompt_visual": "one to one arrows",
+      "emocion": "serio",
+      "palabras_clave": [
+        "Inyectiva",
+        "Exhaustiva"
+      ],
+      "tarjeta": {
+        "titulo": "Tipos",
+        "puntos": [
+          "Inyectiva ⇔ Ker f = {0⃗}",
+          "Exhaustiva ⇔ Im f = F"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Inyectiva",
+          "tipo": "formula",
+          "texto": "Ker f = {0⃗}",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Exhaustiva",
+          "tipo": "formula",
+          "texto": "Im f = F",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Esta",
+          "tipo": "check",
+          "texto": "Exhaustiva",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "pero",
+          "tipo": "cruz",
+          "texto": "Inyectiva",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: núcleo resolviendo f igual a cero, imagen con el rango, y el teorema para cuadrar.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "núcleo",
+        "rango"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Ker: resolver f(u) = 0⃗",
+          "Im: rango de la matriz",
+          "dim Ker + dim Im = dim E"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "titulo": "Endereza vectores torcidos: Gram-Schmidt",
+  "tema": "Álgebra Lineal · Tema 5: Espacio euclídeo",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Así se enderezan vectores torcidos. Y en los dos últimos exámenes, el ejercicio donde sale esto valía tres puntos.",
+      "texto_pantalla": "Endereza vectores",
+      "prompt_visual": "straightening bent metal",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "enderezan",
+        "puntos"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "puntos",
+          "tipo": "texto",
+          "texto": "3 PUNTOS",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Dos vectores son ortogonales si su producto escalar da cero. Ojo: con el producto que te den, usando su matriz G, no con el de siempre.",
+      "texto_pantalla": "Con la G del enunciado",
+      "prompt_visual": "warning sign yellow",
+      "emocion": "serio",
+      "palabras_clave": [
+        "ortogonales",
+        "siempre"
+      ],
+      "tarjeta": {
+        "titulo": "Ortogonales",
+        "puntos": [
+          "⟨x|y⟩ = xᵀ·G·y = 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ortogonales",
+          "tipo": "formula",
+          "texto": "⟨x|y⟩ = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "matriz",
+          "tipo": "formula",
+          "texto": "⟨x|y⟩ = xᵀ·G·y",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "siempre",
+          "tipo": "cruz",
+          "texto": "x·y de siempre",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Gram-Schmidt: el primero se queda igual. Al segundo le quitas su sombra sobre el primero: el producto del segundo con el primero, dividido por el del primero consigo mismo, por el primero.",
+      "texto_pantalla": "Quítale la sombra",
+      "prompt_visual": "shadow on wall",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "igual",
+        "sombra"
+      ],
+      "tarjeta": {
+        "titulo": "Gram-Schmidt",
+        "puntos": [
+          "u₁ = v₁",
+          "u₂ = v₂ − (⟨v₂|u₁⟩/⟨u₁|u₁⟩)·u₁"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "igual",
+          "tipo": "formula",
+          "texto": "u₁ = v₁",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sombra",
+          "tipo": "formula",
+          "texto": "u₂ = v₂ − c·u₁",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "dividido",
+          "tipo": "formula",
+          "texto": "c = ⟨v₂|u₁⟩/⟨u₁|u₁⟩",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejercicio del último examen: W generado por uno cero uno y uno uno uno. G por u uno da uno, menos uno, uno. Así, u uno consigo mismo da dos, y el segundo con u uno, uno.",
+      "texto_pantalla": "Último examen",
+      "prompt_visual": "exam paper desk",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "dos",
+        "uno"
+      ],
+      "tarjeta": {
+        "titulo": "Datos",
+        "puntos": [
+          "W = ⟨(1,0,1), (1,1,1)⟩",
+          "G·u₁ = (1, −1, 1)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejercicio",
+          "tipo": "formula",
+          "texto": "W = ⟨(1,0,1),(1,1,1)⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "formula",
+          "texto": "G·u₁ = (1,−1,1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "consigo",
+          "tipo": "formula",
+          "texto": "⟨u₁|u₁⟩ = 2",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "segundo",
+          "tipo": "formula",
+          "texto": "⟨v₂|u₁⟩ = 1",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Entonces u dos es uno uno uno menos un medio de uno cero uno. Por dos, sin fracciones: uno, dos, uno. Compruebas con G: uno menos dos más uno, cero. Ortogonales.",
+      "texto_pantalla": "u₂ = (1, 2, 1)",
+      "prompt_visual": "check mark green",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "fracciones",
+        "Ortogonales"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Entonces",
+          "tipo": "formula",
+          "texto": "u₂=(1,1,1) − ½(1,0,1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "fracciones",
+          "tipo": "formula",
+          "texto": "u₂ = (1, 2, 1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Ortogonales",
+          "tipo": "check",
+          "texto": "(1,2,1)·(1,−1,1) = 0",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: siempre con la G del enunciado, y comprueba que los productos dan cero.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "enunciado",
+        "cero"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Siempre con G",
+          "Fuera fracciones",
+          "Ortonormal: u/‖u‖, ‖u‖ = √⟨u|u⟩"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

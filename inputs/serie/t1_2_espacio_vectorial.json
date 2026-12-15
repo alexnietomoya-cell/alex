@@ -1,0 +1,218 @@
+{
+  "titulo": "Los polinomios son flechas: qué es un espacio vectorial",
+  "tema": "Álgebra Lineal · Tema 1: Espacios vectoriales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Un polinomio es una flecha. Una matriz, también. No me he vuelto loco: para el álgebra lineal, los dos son vectores.",
+      "texto_pantalla": "Un polinomio es una FLECHA",
+      "prompt_visual": "mind blown explosion",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "flecha",
+        "vectores"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "polinomio",
+          "tipo": "texto",
+          "texto": "1 + 2x ↔ (1, 2)",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un espacio vectorial es un conjunto donde puedes hacer dos cosas: sumar sus elementos entre ellos y multiplicarlos por un número real. Y el resultado siempre se queda dentro del conjunto.",
+      "texto_pantalla": "Sumar y escalar",
+      "prompt_visual": "building blocks lego",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "sumar",
+        "multiplicarlos",
+        "dentro"
+      ],
+      "tarjeta": {
+        "titulo": "Espacio vectorial",
+        "puntos": [
+          "(E, +, ·)",
+          "u + v ∈ E",
+          "λ·v ∈ E"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "sumar",
+          "tipo": "formula",
+          "texto": "u + v ∈ E",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "multiplicarlos",
+          "tipo": "formula",
+          "texto": "λ·v ∈ E",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "dentro",
+          "tipo": "check",
+          "texto": "No sales de E",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Además, cumplen ocho reglas. Las de siempre: conmutativa, asociativa, existe el vector cero y cada vector tiene su opuesto. Y cuatro para multiplicar por números, como que uno por v da v.",
+      "texto_pantalla": "8 reglas",
+      "prompt_visual": "checklist clipboard",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "ocho",
+        "cero",
+        "opuesto"
+      ],
+      "tarjeta": {
+        "titulo": "8 propiedades",
+        "puntos": [
+          "neutro 0⃗ y opuesto −v",
+          "1·v = v"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "conmutativa",
+          "tipo": "formula",
+          "texto": "u + v = v + u",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "opuesto",
+          "tipo": "formula",
+          "texto": "v + (−v) = 0⃗",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "uno",
+          "tipo": "formula",
+          "texto": "1·v = v",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplos que caen: erre ene, las flechas de siempre. Los polinomios de grado como mucho n: sumas dos y sigue siendo uno. Y las matrices de m por n.",
+      "texto_pantalla": "ℝⁿ · ℝₙ[x] · matrices",
+      "prompt_visual": "toolbox tools variety",
+      "emocion": "divertido",
+      "palabras_clave": [
+        "polinomios",
+        "matrices"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "erre",
+          "tipo": "formula",
+          "texto": "ℝⁿ: (x₁, …, xₙ)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "polinomios",
+          "tipo": "formula",
+          "texto": "ℝₙ[x]: grado ≤ n",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "matrices",
+          "tipo": "matriz",
+          "texto": "M(2×2):",
+          "filas": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Trampa: los polinomios de grado exactamente dos no son espacio vectorial. Suma x cuadrado y menos x cuadrado: da cero, que no tiene grado dos. Te has salido.",
+      "texto_pantalla": "¡Grado EXACTO 2 no vale!",
+      "prompt_visual": "trap mouse cheese",
+      "emocion": "serio",
+      "palabras_clave": [
+        "exactamente",
+        "cero",
+        "salido"
+      ],
+      "tarjeta": {
+        "titulo": "Trampa",
+        "puntos": [
+          "x² + (−x²) = 0",
+          "grado ≠ 2 → fuera"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "exactamente",
+          "tipo": "cruz",
+          "texto": "grado = 2",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "Suma",
+          "tipo": "formula",
+          "texto": "x² + (−x²) = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "salido",
+          "tipo": "cruz",
+          "texto": "¡Fuera del conjunto!",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: sumar y escalar sin salirte, con ocho reglas. Y el neutro de los polinomios es el polinomio cero.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "neutro"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Suma y escalar sin salir",
+          "8 propiedades",
+          "Neutro: polinomio 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

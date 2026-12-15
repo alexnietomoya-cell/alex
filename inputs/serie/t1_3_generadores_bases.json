@@ -1,0 +1,267 @@
+{
+  "titulo": "Tres flechas para llegar a todo: generadores, bases y dimensión",
+  "tema": "Álgebra Lineal · Tema 1: Espacios vectoriales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Con solo tres flechas puedes llegar a cualquiera de los infinitos puntos del espacio. Ni uno se te escapa.",
+      "texto_pantalla": "3 flechas = TODO",
+      "prompt_visual": "galaxy stars infinite space",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "tres",
+        "infinitos"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "tres",
+          "tipo": "texto",
+          "texto": "3 flechas = TODO",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un sistema generador es un conjunto de vectores que, combinándolos, fabrica todo el espacio. Entre ángulos, S genera todas sus combinaciones lineales.",
+      "texto_pantalla": "Sistema generador",
+      "prompt_visual": "factory production line",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "generador",
+        "fabrica"
+      ],
+      "tarjeta": {
+        "titulo": "Generador",
+        "puntos": [
+          "⟨S⟩ = todas las C. L.",
+          "⟨S⟩ = E → S genera E"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "generador",
+          "tipo": "texto",
+          "texto": "Sistema generador",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "ángulos",
+          "tipo": "formula",
+          "texto": "⟨S⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "combinaciones",
+          "tipo": "formula",
+          "texto": "⟨S⟩ = {C.L. de S}",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Pero un generador puede llevar vectores de sobra. Si quitas los que sobran, te queda una base: un generador que además es linealmente independiente. Ni falta nadie, ni sobra nadie.",
+      "texto_pantalla": "Base = generador + l.i.",
+      "prompt_visual": "perfect team five players",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "sobra",
+        "base"
+      ],
+      "tarjeta": {
+        "titulo": "Base",
+        "puntos": [
+          "Genera todo",
+          "Linealmente indep."
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "sobra",
+          "tipo": "cruz",
+          "texto": "Vectores de sobra",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "Base = gen. + l.i.",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "falta",
+          "tipo": "check",
+          "texto": "Ni falta ni sobra",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "En erre dos, la base canónica es uno cero y cero uno. El vector tres dos es tres veces el primero más dos veces el segundo. Esos números son sus componentes, y en una base son únicos.",
+      "texto_pantalla": "v = 3e₁ + 2e₂",
+      "prompt_visual": "city map grid streets",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "componentes",
+        "únicos"
+      ],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "e1",
+            "x": 1,
+            "y": 0,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "e2",
+            "x": 0,
+            "y": 1,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "3e1",
+            "x": 3,
+            "y": 0,
+            "color": "amarillo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "2e2",
+            "x": 0,
+            "y": 2,
+            "color": "verde",
+            "discontinuo": false,
+            "desde": "3e1"
+          },
+          {
+            "nombre": "v",
+            "x": 3,
+            "y": 2,
+            "color": "blanco",
+            "discontinuo": true
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "en_palabra": "canónica",
+          "tipo": "vectores",
+          "texto": "Base canónica",
+          "vectores": [
+            {
+              "nombre": "e1",
+              "x": 1,
+              "y": 0,
+              "color": "amarillo",
+              "discontinuo": false
+            },
+            {
+              "nombre": "e2",
+              "x": 0,
+              "y": 1,
+              "color": "verde",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "veces",
+          "tipo": "formula",
+          "texto": "v = 3e₁ + 2e₂",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "únicos",
+          "tipo": "check",
+          "texto": "Componentes únicas",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Todas las bases tienen el mismo número de vectores: la dimensión. Pero ojo: los polinomios de grado como mucho n tienen dimensión n más uno. La base es uno, x, hasta x a la n.",
+      "texto_pantalla": "dim ℝₙ[x] = n + 1",
+      "prompt_visual": "counting fingers",
+      "emocion": "serio",
+      "palabras_clave": [
+        "dimensión",
+        "más uno"
+      ],
+      "tarjeta": {
+        "titulo": "Dimensión",
+        "puntos": [
+          "dim ℝⁿ = n",
+          "dim ℝₙ[x] = n + 1",
+          "Base: {1, x, …, xⁿ}"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "dimensión",
+          "tipo": "formula",
+          "texto": "dim ℝⁿ = n",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ojo",
+          "tipo": "formula",
+          "texto": "dim ℝₙ[x] = n + 1",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "{1, x, …, xⁿ}",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: la base no tiene sobrantes y la dimensión los cuenta. ¿Componentes de un polinomio de grado dos? Tres.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "examen",
+        "Tres"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Generador: fabrica todo",
+          "Base: sin sobrantes",
+          "dim = nº vectores base"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Tres",
+          "tipo": "texto",
+          "texto": "ℝ₂[x] → 3 componentes",
+          "duracion": 1.8
+        }
+      ]
+    }
+  ]
+}
