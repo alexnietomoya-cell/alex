@@ -73,5 +73,33 @@ def get(name: str) -> np.ndarray:
         if custom.exists():
             _CACHE[name] = load_audio(custom)
         else:
-            _CACHE[name] = {"whoosh": whoosh, "pop": pop, "ding": ding, "impact": impact}[name]()
+            _CACHE[name] = {"whoosh": whoosh, "pop": pop, "ding": ding, "impact": impact, "riser": riser, "tapestop": tapestop}[name]()
     return _CACHE[name]
+
+
+def riser(dur: float = 0.8) -> np.ndarray:
+    """Subida de tensión: ruido y tono que suben antes de un golpe."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(5)
+    noise = rng.standard_normal(n)
+    out = np.zeros(n)
+    cutoff = np.linspace(0.01, 0.4, n) ** 2
+    lp = 0.0
+    for i in range(n):
+        lp += cutoff[i] * (noise[i] - lp)
+        out[i] = lp
+    freq = 200 * 2 ** (np.linspace(0, 2, n))
+    out = out / (np.abs(out).max() + 1e-9) + 0.4 * np.sin(2 * np.pi * np.cumsum(freq) / SR)
+    out *= np.linspace(0, 1, n) ** 2
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
+
+
+def tapestop(dur: float = 0.45) -> np.ndarray:
+    """Disco que se frena: tono grave que cae en picado."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    freq = 220 * (1 - t / dur) ** 2 + 25
+    ph = 2 * np.pi * np.cumsum(freq) / SR
+    out = sum(np.sin(h * ph) / h for h in range(1, 6)) * (1 - t / dur) ** 0.5
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)

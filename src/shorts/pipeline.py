@@ -53,6 +53,51 @@ def synthesize(guion: Guion, work: Path, tts_name: str, voice: str | None, gap: 
     return timings
 
 
+TENSION_WORDS = {"trampa", "ojo", "impostor", "cuidado", "error", "acabo"}
+
+
+@dataclass
+class Tension:
+    t: float  # momento global del golpe
+    kind: str  # "trampa" (se frena la música) | "drop" (subida + golpe + silencio)
+
+
+def tension_points(timings: list[SceneTiming], max_n: int = 2, min_gap: float = 8.0) -> list[Tension]:
+    """Momentos para parar la música y meter efectos: palabras de trampa o escenas de sorpresa.
+    Nunca en el gancho (ya lleva su golpe) ni en el resumen final."""
+    cands = []
+    for i, st in enumerate(timings):
+        if i == 0 or st.scene.tipo in ("resumen", "cierre"):
+            continue
+        w = next((w for w in st.words if norm(w.text) in TENSION_WORDS), None)
+        if w is not None:
+            cands.append((0, Tension(st.start + w.start, "trampa")))
+        elif st.scene.emocion == "sorpresa":
+            cands.append((1, Tension(st.start, "drop")))
+    out: list[Tension] = []
+    for _, c in sorted(cands, key=lambda x: (x[0], x[1].t)):
+        if len(out) < max_n and all(abs(c.t - o.t) >= min_gap for o in out) and c.t > 4:
+            out.append(c)
+    return sorted(out, key=lambda x: x.t)
+
+
+def tension_gain(n: int, points: list[Tension]) -> np.ndarray:
+    """Multiplicador de la música: silencio en cada momento de tensión y vuelta suave."""
+    g = np.ones(n, dtype=np.float32)
+    for p in points:
+        a = p.t - (0.12 if p.kind == "trampa" else 0.0)
+        b = p.t + (1.3 if p.kind == "trampa" else 1.1)
+        ia, ib, ic = int(a * SR), int(b * SR), int((b + 0.4) * SR)
+        pre = int(0.35 * SR) if p.kind == "trampa" else int(0.05 * SR)
+        if ia - pre > 0:
+            g[ia - pre : ia] = np.minimum(g[ia - pre : ia], np.linspace(1, 0, pre))
+        g[max(0, ia) : min(n, ib)] = 0
+        if ib < n:
+            m = min(n, ic) - ib
+            g[ib : ib + m] = np.minimum(g[ib : ib + m], np.linspace(0, 1, m))
+    return g
+
+
 def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.ndarray:
     total = timings[-1].end
     track = np.zeros(int(total * SR) + SR, dtype=np.float32)
@@ -68,9 +113,19 @@ def mix_audio(timings: list[SceneTiming], cfg: RenderConfig, out: Path) -> np.nd
                 mix_at(track, sfx.get("ding"), st.start, cfg.sfx_volume * 0.8)
             for when in element_times(st):
                 mix_at(track, sfx.get("pop"), when, cfg.sfx_volume * 0.7)
+    points = tension_points(timings) if cfg.tension else []
+    if cfg.sfx:
+        for p in points:
+            if p.kind == "trampa":
+                mix_at(track, sfx.get("tapestop"), max(0, p.t - 0.45), cfg.sfx_volume * 1.3)
+                mix_at(track, sfx.get("impact"), p.t, cfg.sfx_volume * 1.2)
+            else:
+                mix_at(track, sfx.get("riser"), max(0, p.t - 0.8), cfg.sfx_volume * 1.0)
+                mix_at(track, sfx.get("impact"), p.t, cfg.sfx_volume * 1.5)
     if cfg.music:
         bg = music.background(len(track) / SR, cfg.music_style)
-        track += bg[: len(track)] * music.duck_gain(voice, cfg.music_volume, cfg.music_ducked)
+        gain = music.duck_gain(voice, cfg.music_volume, cfg.music_ducked)
+        track += bg[: len(track)] * gain[: len(track)] * tension_gain(len(track), points)
     track += voice
     peak = np.abs(track).max()
     if peak > 0.98:
@@ -144,8 +199,23 @@ class Renderer:
             for st in timings
         ]
         self.mascot = load_mascot(cfg, mascot_mode)
+        self.tension = tension_points(timings) if cfg.tension else []
         self._sub_cache: dict = {}
         self._card_cache: dict = {}
+
+    def _vignette(self, alpha: int) -> Image.Image:
+        a = max(0, min(255, alpha)) // 8 * 8
+        key = ("vig", a)
+        if key not in self._card_cache:
+            W, H = self.cfg.width, self.cfg.height
+            yy, xx = np.mgrid[0:H:4, 0:W:4]
+            r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+            m = (np.clip((r - 0.55) / 0.6, 0, 1) ** 1.5 * a).astype(np.uint8)
+            mask = Image.fromarray(m).resize((W, H), Image.BILINEAR)
+            v = Image.new("RGBA", (W, H), (220, 0, 30, 0))
+            v.putalpha(mask)
+            self._card_cache[key] = v
+        return self._card_cache[key]
 
     def scene_at(self, t: float) -> int:
         for i, st in enumerate(self.T):
@@ -259,10 +329,36 @@ class Renderer:
                 flash = Image.new("RGBA", (W, H), (255, 255, 255, int(200 * (1 - t / 0.12))))
                 frame.alpha_composite(flash)
 
+        # momentos de tensión: golpe de zoom + sacudida; viñeta roja en las trampas
+        for tp in self.tension:
+            dt = t - tp.t
+            if 0 <= dt < 1.2:
+                if dt < 0.45:
+                    frame = _punch(frame, dt, W, H, 0.10, 14)
+                if tp.kind == "trampa":
+                    frame.alpha_composite(self._vignette(int(170 * (1 - dt / 1.2))))
+                elif dt < 0.1:
+                    frame.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(170 * (1 - dt / 0.1)))))
+            elif tp.kind == "drop" and -0.8 <= dt < 0:  # subida: la imagen se acerca poco a poco
+                frame = frame.resize((W, H), Image.BILINEAR, box=_zoom_box(W, H, 1 + 0.05 * (1 + dt / 0.8)))
+
         # barra de progreso
         bar = int(W * min(1.0, t / self.total))
         frame.paste((255, 230, 0, 255), (0, 0, max(1, bar), max(4, H // 240)))
         return np.asarray(frame.convert("RGB"))
+
+
+def _zoom_box(W: int, H: int, z: float, dx: float = 0, dy: float = 0):
+    cw, ch = W / z, H / z
+    x0 = min(max(0.0, (W - cw) / 2 + dx), W - cw)
+    y0 = min(max(0.0, (H - ch) / 2 + dy), H - ch)
+    return (x0, y0, x0 + cw, y0 + ch)
+
+
+def _punch(frame: Image.Image, dt: float, W: int, H: int, strength: float, shake_px: float) -> Image.Image:
+    z = 1.0 + strength * (1 - ease_out(dt / 0.4))
+    a = shake_px * (W / 1080) * max(0.0, 1 - dt / 0.3)
+    return frame.resize((W, H), Image.BILINEAR, box=_zoom_box(W, H, z, math.sin(dt * 90) * a, math.cos(dt * 77) * a))
 
 
 def sc_is_hook(st: SceneTiming) -> bool:
@@ -283,6 +379,9 @@ def run(guion: Guion, out_mp4: Path, cfg: RenderConfig, tts: str = "edge", voice
     work = out_mp4.parent / (out_mp4.stem + "_work")
     work.mkdir(parents=True, exist_ok=True)
     timings = synthesize(guion, work, tts, voice, cfg.scene_gap)
+    if cfg.music_style == "auto":
+        from dataclasses import replace
+        cfg = replace(cfg, music_style=music.pick_preset(guion.titulo))
     wav = work / "audio_final.wav"
     voice_track = mix_audio(timings, cfg, wav)
     (work / "timeline.json").write_text(json.dumps([

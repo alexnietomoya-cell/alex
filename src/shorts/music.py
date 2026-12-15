@@ -96,6 +96,132 @@ def synth_upbeat(seconds: float, bpm: int = 124) -> np.ndarray:
     return out / (np.abs(out).max() + 1e-9) * 0.7
 
 
+
+# ----- Varias músicas sintetizadas, para que cada short suene distinto -----
+def _note(semi: float) -> float:
+    return 440.0 * 2 ** (semi / 12)  # semitonos respecto a La4
+
+
+# acordes como (raíz en semitonos respecto a La, tipo)
+_PROGS = {
+    "i-VI-III-VII": [(0, "m"), (-4, "M"), (3, "M"), (-2, "M")],
+    "I-V-vi-IV": [(0, "M"), (7, "M"), (9, "m"), (5, "M")],
+    "i-iv-VII-III": [(0, "m"), (5, "m"), (-2, "M"), (3, "M")],
+    "vi-IV-I-V": [(9, "m"), (5, "M"), (0, "M"), (7, "M")],
+    "i-VII-VI-VII": [(0, "m"), (-2, "M"), (-4, "M"), (-2, "M")],
+}
+_TRIAD = {"m": (0, 3, 7), "M": (0, 4, 7)}
+
+PRESETS = {
+    # nombre: bpm, progresión, patrón de batería, arpegio, armónicos del lead, transporte
+    "house": dict(bpm=124, prog="i-VI-III-VII", drums="four", arp=[0, 1, 2, 3, 2, 1, 2, 3], harm=4, key=0),
+    "pop": dict(bpm=118, prog="I-V-vi-IV", drums="four_clap", arp=[0, 2, 1, 2, 3, 2, 1, 2], harm=3, key=3),
+    "trap": dict(bpm=140, prog="i-iv-VII-III", drums="trap", arp=[0, -1, 2, -1, 1, -1, 3, -1], harm=6, key=-5),
+    "funk": dict(bpm=108, prog="i-VII-VI-VII", drums="funk", arp=[0, -1, 1, 0, -1, 2, -1, 1], harm=5, key=2),
+    "synthwave": dict(bpm=100, prog="vi-IV-I-V", drums="four", arp=[0, 1, 2, 1, 3, 1, 2, 1], harm=8, key=-3),
+    "dnb": dict(bpm=172, prog="i-VI-III-VII", drums="dnb", arp=[0, -1, -1, 2, -1, -1, 1, -1], harm=4, key=5),
+}
+
+
+def synth_preset(seconds: float, name: str = "house") -> np.ndarray:
+    P = PRESETS[name]
+    n = int(seconds * SR)
+    beat = 60 / P["bpm"]
+    six, bar = beat / 4, beat * 4
+    prog = _PROGS[P["prog"]]
+    out = np.zeros(n + 2 * SR, dtype=np.float32)
+    pump = np.ones(n + 2 * SR, dtype=np.float32)
+    rng = np.random.default_rng(abs(hash(name)) % 1000)
+
+    def add(sig, start):
+        s = int(start * SR)
+        if 0 <= s < n:
+            out[s : s + len(sig)] += sig[: len(out) - s]
+
+    def kick(t0, g=0.9):
+        m = int(0.3 * SR); tk = np.arange(m) / SR
+        add(g * np.sin(2 * np.pi * (45 + 90 * np.exp(-tk * 30)) * tk) * np.exp(-tk * 9), t0)
+        s = int(t0 * SR); m2 = int(min(0.22, beat * 0.45) * SR)
+        if 0 <= s < n:
+            pump[s : s + m2] = np.minimum(pump[s : s + m2], 0.4 + 0.6 * (np.arange(m2) / m2) ** 0.8)
+
+    def snare(t0, g=0.32, tone=True):
+        m = int(0.2 * SR); tk = np.arange(m) / SR
+        sig = g * rng.standard_normal(m) * np.exp(-tk * 20)
+        if tone:
+            sig += 0.15 * np.sin(2 * np.pi * 190 * tk) * np.exp(-tk * 30)
+        add(sig, t0)
+
+    def hat(t0, g=0.08):
+        m = int(0.045 * SR); tk = np.arange(m) / SR
+        add(g * rng.standard_normal(m) * np.exp(-tk * 100), t0)
+
+    nbar = int(seconds / bar) + 1
+    d = P["drums"]
+    for b in range(nbar):
+        t0 = b * bar
+        root, kind = prog[b % len(prog)]
+        root += P["key"]
+        # batería
+        if d in ("four", "four_clap"):
+            for q in range(4):
+                kick(t0 + q * beat)
+                if q in (1, 3):
+                    snare(t0 + q * beat, 0.30, tone=(d == "four"))
+            for e in range(8):
+                hat(t0 + e * beat / 2 + beat / 4 if d == "four" else t0 + e * beat / 2, 0.09)
+        elif d == "trap":
+            kick(t0); kick(t0 + 2.5 * beat, 0.8)
+            snare(t0 + 2 * beat, 0.4)
+            for e in range(16):
+                hat(t0 + e * six, 0.06 if e % 2 else 0.09)
+            if b % 2:  # redoble de hi-hat
+                for e in range(6):
+                    hat(t0 + 3 * beat + e * six * 2 / 3, 0.07)
+        elif d == "funk":
+            for x in (0, 1.5, 2.75):
+                kick(t0 + x * beat, 0.8)
+            snare(t0 + beat, 0.32); snare(t0 + 3 * beat, 0.32)
+            for e in range(16):
+                hat(t0 + e * six, 0.05 if e % 4 else 0.08)
+        elif d == "dnb":
+            kick(t0); kick(t0 + 2.5 * beat, 0.75)
+            snare(t0 + beat, 0.36); snare(t0 + 3 * beat, 0.36)
+            for e in range(8):
+                hat(t0 + e * beat / 2, 0.07)
+        # bajo
+        f_b = _note(root - 36)
+        if d == "trap":  # 808 largo
+            m = int(bar * 0.95 * SR); tk = np.arange(m) / SR
+            add(0.35 * np.sin(2 * np.pi * f_b * tk) * np.exp(-tk * 0.9), t0)
+        else:
+            for q in range(4):
+                m = int(beat / 2 * SR); tk = np.arange(m) / SR
+                add(0.22 * _saw(f_b, tk, 5) * np.exp(-tk * 6), t0 + q * beat + (beat / 2 if d != "funk" else (q % 2) * beat / 4))
+        # pad suave
+        m = int(bar * SR); tk = np.arange(m) / SR
+        env = np.minimum(1, tk / 0.4) * np.minimum(1, (bar - tk) / 0.3)
+        for iv in _TRIAD[kind]:
+            add(0.025 * _saw(_note(root + iv - 12), tk, 3) * env, t0)
+        # arpegio
+        notes = [_note(root + iv) for iv in _TRIAD[kind]] + [_note(root + 12)]
+        for e in range(16):
+            idx = P["arp"][e % len(P["arp"])]
+            if idx < 0:
+                continue
+            m = int(six * 1.8 * SR); tk = np.arange(m) / SR
+            add(0.065 * _saw(notes[idx], tk, P["harm"]) * np.exp(-tk * 13), t0 + e * six)
+    out = out[:n] * pump[:n]
+    out = out / (np.sqrt((out ** 2).mean()) + 1e-9) * 0.16  # mismo volumen percibido en todos
+    return (np.tanh(out * 1.4) / 1.4).astype(np.float32)
+
+
+def pick_preset(key: str) -> str:
+    import zlib
+    names = list(PRESETS)
+    return names[zlib.crc32(key.encode("utf-8")) % len(names)]
+
+
 def background(seconds: float, style: str = "animada") -> np.ndarray:
     tracks = sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".ogg", ".m4a")) if MUSIC_DIR.exists() else []
     if tracks:
@@ -106,7 +232,13 @@ def background(seconds: float, style: str = "animada") -> np.ndarray:
         m = np.tile(m, reps)[: int(seconds * SR)]
     else:
         print("[música] sin pista en assets/music/: uso un fondo sintetizado")
-        m = synth_upbeat(seconds) if style == "animada" else synth_lofi(seconds)
+        if style == "lofi":
+            m = synth_lofi(seconds)
+        elif style in PRESETS:
+            print(f"[música] sintetizada: {style}")
+            m = synth_preset(seconds, style)
+        else:
+            m = synth_upbeat(seconds)
     fade = int(1.5 * SR)  # fundido final
     m[-fade:] *= np.linspace(1, 0, fade)
     return m.astype(np.float32)
