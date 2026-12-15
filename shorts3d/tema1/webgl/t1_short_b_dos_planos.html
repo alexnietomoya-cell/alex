@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 1 · Short B · La puerta que nunca toca el suelo en un solo punto</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root { --bg: #0B0F1A; }
+  html, body { margin: 0; height: 100%; background: #05070d; overflow: hidden;
+    font-family: "Inter", "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    aspect-ratio: 9 / 16; height: 100vh; max-width: 100vw; background: var(--bg); overflow: hidden; }
+  @media (max-aspect-ratio: 9/16) { #stage { width: 100vw; height: auto; } }
+  #stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+  .hud { position: absolute; left: 4%; right: 4%; text-align: center; pointer-events: none;
+    color: #F8FAFC; font-weight: 800; text-shadow: 0 0 0.35em #000, 0 0 0.12em #000;
+    transition: opacity .35s ease, transform .35s ease; }
+  #title { top: 5.5%; font-size: calc(var(--u) * 3.9); line-height: 1.15; white-space: nowrap; }
+  #formula { top: 12.5%; font-size: calc(var(--u) * 3.3); white-space: nowrap; }
+  #note { top: 24%; font-size: calc(var(--u) * 2.7); color: #94A3B8; white-space: nowrap; }
+  #caption { bottom: 17%; font-size: calc(var(--u) * 4.2); color: #fff; font-weight: 900;
+    -webkit-text-stroke: calc(var(--u) * .12) #000; display: none; }
+  #card { top: 7%; left: 8%; right: 8%; padding: calc(var(--u)*2.4); border: calc(var(--u)*.45) solid #FACC15;
+    border-radius: calc(var(--u)*2); background: rgba(11,15,26,.88); font-size: calc(var(--u)*2.8);
+    line-height: 1.45; opacity: 0; }
+  #card b.t { display: block; color: #FACC15; font-size: 1.25em; margin-bottom: .2em; }
+  .hidden { opacity: 0 !important; transform: translateY(-0.6em); }
+  #ui { position: fixed; left: 10px; bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap;
+    align-items: center; z-index: 10; font-size: 13px; color: #cbd5e1; max-width: 96vw; }
+  #ui button { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px;
+    padding: 6px 10px; cursor: pointer; font: inherit; }
+  #ui button:hover { background: #334155; }
+  #ui input[type=range] { width: 220px; }
+  #time { min-width: 64px; font-variant-numeric: tabular-nums; }
+  body.rec #ui { display: none; }
+  body.chroma #stage { --bg: #00FF00; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="title" class="hud hidden"></div>
+  <div id="formula" class="hud hidden"></div>
+  <div id="note" class="hud hidden"></div>
+  <div id="card" class="hud"></div>
+  <div id="caption" class="hud"></div>
+</div>
+<div id="ui">
+  <button id="bPlay">⏸ Pausa</button>
+  <button id="bRestart">⏮ Reiniciar</button>
+  <button id="bBg">🟩 Fondo croma</button>
+  <button id="bCam">🎥 Cámara auto: ON</button>
+  <button id="bCap">💬 Subtítulos guion</button>
+  <button id="bHide">🙈 Ocultar UI (H)</button>
+  <input id="slider" type="range" min="0" max="57" step="0.01" value="0">
+  <span id="time">0.0 s</span>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// =====================================================================
+// MOTOR COMÚN (escena 9:16, ejes, vectores, planos, línea de tiempo)
+// =====================================================================
+const DURATION = 57;
+const stage = document.getElementById("stage");
+const params = new URLSearchParams(location.search);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const BG_DARK = new THREE.Color("#0B0F1A"), BG_CHROMA = new THREE.Color("#00FF00");
+scene.background = BG_DARK.clone();
+scene.fog = new THREE.Fog(0x0B0F1A, 26, 60);
+
+const camera = new THREE.PerspectiveCamera(38, 9 / 16, 0.1, 200);
+camera.up.set(0, 0, 1);                       // eje z hacia arriba, como en matemáticas
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 0, 0);
+
+// Luces
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(6, -8, 12); scene.add(key);
+const neon1 = new THREE.PointLight(0x22d3ee, 40, 40); neon1.position.set(-8, 6, 6); scene.add(neon1);
+const neon2 = new THREE.PointLight(0xf472b6, 40, 40); neon2.position.set(8, 6, -4); scene.add(neon2);
+
+// Rejilla del plano z = 0
+const grid = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
+grid.rotation.x = Math.PI / 2; scene.add(grid);
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const COL = { cian: 0x22d3ee, magenta: 0xf472b6, groc: 0xfacc15, verd: 0x4ade80, vermell: 0xf87171,
+  taronja: 0xfb923c, blanc: 0xf8fafc, gris: 0x94a3b8, blau: 0x60a5fa, lila: 0x7c3aed };
+
+function mat(color, opacity = 1, emissive = 0.35) {
+  return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: emissive,
+    roughness: 0.35, metalness: 0.1, transparent: opacity < 1, opacity, side: THREE.DoubleSide,
+    depthWrite: opacity >= 1 });
+}
+
+// Ejes con flecha
+function axis(dir, len, color) {
+  const g = new THREE.Group();
+  const m = new THREE.LineBasicMaterial({ color });
+  const geo = new THREE.BufferGeometry().setFromPoints([dir.clone().multiplyScalar(-len), dir.clone().multiplyScalar(len)]);
+  g.add(new THREE.Line(geo, m));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 16), mat(color, 1, 0.2));
+  cone.position.copy(dir.clone().multiplyScalar(len));
+  cone.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().normalize());
+  g.add(cone);
+  return g;
+}
+const axesGroup = new THREE.Group();
+axesGroup.add(axis(V(1, 0, 0), 5.5, COL.gris), axis(V(0, 1, 0), 5.5, COL.gris), axis(V(0, 0, 1), 4.5, COL.gris));
+scene.add(axesGroup);
+
+// Etiquetas 2D que siguen a un punto 3D
+const labels = [];
+function label(html, color = "#fff") {
+  const el = document.createElement("div");
+  el.className = "hud"; el.style.left = "0"; el.style.right = "auto"; el.style.top = "0";
+  el.style.fontSize = "calc(var(--u) * 3.6)"; el.style.color = color; el.style.transform = "translate(-50%,-50%)";
+  el.style.transition = "opacity .3s"; el.innerHTML = html; stage.appendChild(el);
+  const o = { el, pos: V(0, 0, 0), visible: false }; labels.push(o); return o;
+}
+function updateLabels() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const l of labels) {
+    const p = l.pos.clone().project(camera);
+    l.el.style.left = ((p.x + 1) / 2 * w) + "px";
+    l.el.style.top = ((1 - p.y) / 2 * h) + "px";
+    l.el.style.opacity = (l.visible && p.z < 1) ? 1 : 0;
+  }
+}
+
+// Vector 3D (cilindro + cono) actualizable
+function arrow(color, radius = 0.06) {
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 20), mat(color));
+  const head = new THREE.Mesh(new THREE.ConeGeometry(radius * 2.6, 0.34, 24), mat(color));
+  g.add(shaft, head); scene.add(g);
+  g.userData.set = (from, vec, s = 1) => {
+    const v = vec.clone().multiplyScalar(s); const L = v.length();
+    g.visible = L > 0.02;
+    if (!g.visible) return;
+    const dir = v.clone().normalize();
+    const hl = Math.min(0.34, L * 0.45);
+    shaft.scale.set(1, Math.max(L - hl, 0.001), 1);
+    shaft.position.copy(dir.clone().multiplyScalar((L - hl) / 2));
+    head.scale.set(1, hl / 0.34, 1);
+    head.position.copy(dir.clone().multiplyScalar(L - hl / 2));
+    shaft.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+    head.quaternion.copy(shaft.quaternion);
+    g.position.copy(from);
+  };
+  g.visible = false;
+  return g;
+}
+
+// Barra / recta entre dos puntos
+function bar(color, radius = 0.03, opacity = 1) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 16), mat(color, opacity));
+  scene.add(m); m.visible = false;
+  m.userData.set = (a, b) => {
+    const d = b.clone().sub(a); const L = d.length();
+    m.visible = L > 0.01; if (!m.visible) return;
+    m.scale.set(1, L, 1); m.position.copy(a.clone().add(b).multiplyScalar(0.5));
+    m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+  };
+  return m;
+}
+
+// Plano generado por a y b (paralelogramo s·a + t·b), con malla de líneas
+function planeAB(color, opacity = 0.32) {
+  const g = new THREE.Group();
+  const geo = new THREE.PlaneGeometry(1, 1, 10, 10);
+  const mesh = new THREE.Mesh(geo, mat(color, opacity, 0.5));
+  const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1, 1, 1)),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+  const lines = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.PlaneGeometry(1, 1, 8, 8)),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.25 }));
+  g.add(mesh, wire, lines); scene.add(g); g.visible = false;
+  g.userData.mats = [mesh.material, wire.material, lines.material];
+  g.userData.set = (a, b, sa = 2.5, sb = 2.5, center = V(0, 0, 0)) => {
+    // matriz afín: columnas = 2·sa·a, 2·sb·b, normal
+    const n = a.clone().cross(b).normalize();
+    const m4 = new THREE.Matrix4().makeBasis(a.clone().multiplyScalar(2 * sa), b.clone().multiplyScalar(2 * sb), n);
+    m4.setPosition(center);
+    g.matrixAutoUpdate = false; g.matrix.copy(m4); g.matrixWorldNeedsUpdate = true;
+  };
+  g.userData.opacity = (k) => { const ms = g.userData.mats; ms[0].opacity = opacity * k; ms[1].opacity = 0.9 * k; ms[2].opacity = 0.25 * k; g.visible = k > 0.01; };
+  return g;
+}
+function planeN(color, opacity = 0.32) {
+  const p = planeAB(color, opacity);
+  p.userData.setN = (n, R = 3, center = V(0, 0, 0)) => {
+    n = n.clone().normalize();
+    const aux = Math.abs(n.z) < 0.9 ? V(0, 0, 1) : V(1, 0, 0);
+    const a = n.clone().cross(aux).normalize(); const b = n.clone().cross(a);
+    p.userData.set(a, b, R, R, center);
+  };
+  return p;
+}
+
+// ---------------- Utilidades de tiempo ----------------
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const ramp = (t, a, b) => smooth((t - a) / (b - a));          // 0 -> 1 entre a y b
+const win = (t, a, b, f = 0.35) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b)); // ventana visible
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// Cámara por fotogramas clave (phi = polar desde +z, theta = azimut, r = distancia)
+function camAt(keys, t) {
+  let i = 0; while (i < keys.length - 1 && t > keys[i + 1].t) i++;
+  const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)];
+  const k = B.t === A.t ? 1 : smooth((t - A.t) / (B.t - A.t));
+  return { phi: lerp(A.phi, B.phi, k), theta: lerp(A.theta, B.theta, k), r: lerp(A.r, B.r, k),
+    target: V(lerp(A.tx || 0, B.tx || 0, k), lerp(A.ty || 0, B.ty || 0, k), lerp(A.tz || 0, B.tz || 0, k)) };
+}
+function placeCamera(c) {
+  const ph = THREE.MathUtils.degToRad(c.phi), th = THREE.MathUtils.degToRad(c.theta);
+  camera.position.set(c.target.x + c.r * Math.sin(ph) * Math.cos(th), c.target.y + c.r * Math.sin(ph) * Math.sin(th),
+    c.target.z + c.r * Math.cos(ph));
+  controls.target.copy(c.target); camera.lookAt(c.target);
+}
+
+// ---------------- HUD ----------------
+const elTitle = document.getElementById("title"), elFormula = document.getElementById("formula"),
+  elNote = document.getElementById("note"), elCard = document.getElementById("card"), elCap = document.getElementById("caption");
+const cache = new Map();
+function tex(s) { if (!cache.has(s)) cache.set(s, katex.renderToString(s, { throwOnError: false, displayMode: false })); return cache.get(s); }
+function setHUD(el, cue, kind) {
+  const key = cue ? JSON.stringify(cue) : "";
+  if (el.dataset.key === key) return;
+  el.dataset.key = key;
+  if (!cue) { el.classList.add("hidden"); return; }
+  el.innerHTML = kind === "tex" ? tex(cue.text) : cue.text;
+  el.style.color = cue.color || "#F8FAFC";
+  el.classList.remove("hidden");
+  fit(el); setTimeout(() => fit(el), 400);   // segundo ajuste cuando KaTeX ya tiene las fuentes
+}
+// reduce la letra hasta que el texto quepa en el ancho del 9:16
+function fit(el) {
+  el.style.fontSize = "";
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 6) { fs *= 0.93; el.style.fontSize = fs + "px"; }
+}
+function activeCue(list, t) { return list.find((c) => t >= c.t0 && t < c.t1) || null; }
+
+// =====================================================================
+// ESCENA ESPECÍFICA DEL SHORT
+// =====================================================================
+
+const K = 1.8;                                       // escala visual
+const NE = V(0, 0, 1), NF = V(1, 0, 0), D = V(0, 1, 0), O = V(0, 0, 0), Z = V(0, 0, 1);
+const pE = planeN(COL.blau, 0.34); pE.userData.setN(NE, 3.2); pE.userData.opacity(1);
+const pF = planeN(COL.magenta, 0.4);
+// pomo y bisagra para que la puerta se lea como puerta
+const hinge = bar(COL.blanc, 0.06); hinge.userData.set(V(0, 0, -0.2), V(0, 0, 3.4));
+const knob = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), mat(COL.groc, 1, 0.6)); scene.add(knob);
+const line = bar(COL.groc, 0.06);
+const aD = arrow(COL.groc, 0.07);
+const aU = arrow(COL.blau), aF = arrow(COL.magenta), aF2 = arrow(COL.magenta), aS = arrow(COL.vermell);
+const lD = label("eje y", "#FACC15"), lS = label("(1,0,1)", "#F87171");
+const lU = label("(1,0,0)", "#60A5FA"), lF = label("(0,0,1)", "#F472B6");
+axesGroup.visible = true; grid.visible = false;
+
+function alphaAt(t) {
+  if (t < 2.5) return 0.9 * ramp(t, 0, 1.4);
+  if (t < 13) return 0.9 * (1 - ramp(t, 2.5, 3.5));
+  return 2 * Math.PI * ramp(t, 13, 17.5);
+}
+function update(t) {
+  const a = alphaAt(t);
+  const nf = NF.clone().applyAxisAngle(Z, a);
+  pF.userData.setN(nf, 3.2); pF.userData.opacity(1);
+  const inPlane = V(0, 1, 0).applyAxisAngle(Z, a);               // dirección de la puerta dentro de F
+  knob.position.copy(inPlane.clone().multiplyScalar(2.2).add(V(0, 0, 1.6)));
+  const d = NE.clone().cross(nf).normalize();
+  const pulse = 1 + 0.9 * Math.sin(Math.PI * clamp01((t - 28.6) / 1.0));
+  const L = 4.4 * ramp(t, 1.6, 2.4);
+  line.scale.x = line.scale.z = pulse;
+  line.userData.set(d.clone().multiplyScalar(-L), d.clone().multiplyScalar(L));
+  if (L < 0.02) line.visible = false;
+  aD.userData.set(O, S(D).multiplyScalar(1.6), ramp(t, 32.6, 33.6) * (1 - ramp(t, 41, 41.5)));
+  lD.pos.copy(S(D).multiplyScalar(1.8).add(V(0, 0, 0.45))); lD.visible = t > 33.4 && t < 41;
+  const u = V(1, 0, 0), f = V(0, 0, 1);
+  aU.userData.set(O, S(u), ramp(t, 41.5, 42.5));
+  aF.userData.set(O, S(f), ramp(t, 41.5, 42.5));
+  aF2.userData.set(S(u), S(f), ramp(t, 42.5, 43.4));
+  aS.userData.set(O, S(u.clone().add(f)), ramp(t, 43.4, 44.3));
+  lU.pos.copy(S(u).multiplyScalar(1.3).add(V(0, 0, -0.3))); lU.visible = t > 42 && t < 50;
+  lF.pos.copy(S(f).multiplyScalar(1.3).add(V(-0.5, 0, 0))); lF.visible = t > 42 && t < 50;
+  lS.pos.copy(S(V(1, 0, 1)).multiplyScalar(1.2)); lS.visible = t > 44 && t < 50;
+}
+function S(v) { return v.clone().multiplyScalar(K); }
+const CAM = [
+  { t: 0, phi: 68, theta: -40, r: 17 }, { t: 2.5, phi: 68, theta: -20, r: 16 },
+  { t: 3.5, phi: 68, theta: -20, r: 16 }, { t: 9, phi: 66, theta: 25, r: 16 },
+  { t: 12.5, phi: 66, theta: 25, r: 16 }, { t: 18, phi: 64, theta: 85, r: 16 },
+  { t: 31, phi: 64, theta: 60, r: 16 }, { t: 34, phi: 90, theta: 90, r: 15 },
+  { t: 39.5, phi: 90, theta: 90, r: 15 }, { t: 41, phi: 66, theta: -40, r: 16 },
+  { t: 50, phi: 66, theta: 0, r: 16 }, { t: 57, phi: 64, theta: 35, r: 17 },
+];
+
+const TITLES = [{"t0": 0.0, "t1": 2.5, "text": "¿Una puerta que toque el suelo<br><span style=\"color:#FACC15;font-size:1.2em\">en UN solo punto?</span>", "color": "#F8FAFC"}, {"t0": 2.5, "t1": 9.0, "text": "El suelo y una puerta", "color": "#F8FAFC"}, {"t0": 9.0, "t1": 12.5, "text": "El error: pensar en 2D", "color": "#F87171"}, {"t0": 12.5, "t1": 18.0, "text": "Abro la puerta… y la recta SIGUE ahí", "color": "#FACC15"}, {"t0": 18.0, "t1": 31.0, "text": "La fórmula que lo grita", "color": "#FACC15"}, {"t0": 31.0, "t1": 41.0, "text": "E ∩ F: junta las ecuaciones", "color": "#F8FAFC"}, {"t0": 41.0, "t1": 50.0, "text": "Trampa 2: E ∪ F NO es subespacio", "color": "#F87171"}];
+const FORMULAS = [{"t0": 3.0, "t1": 9.0, "text": "\\begin{gathered}\\color{#60A5FA}E:\\ z=0\\ \\ (\\text{suelo})\\\\ \\color{#F472B6}F:\\ x=0\\ \\ (\\text{puerta})\\end{gathered}", "color": "#F8FAFC"}, {"t0": 18.4, "t1": 23.0, "text": "\\dim(E+F)=\\dim E+\\dim F-\\dim(E\\cap F)", "color": "#F8FAFC"}, {"t0": 23.0, "t1": 26.5, "text": "\\begin{gathered}\\dim(E+F)=\\dim E+\\dim F-\\dim(E\\cap F)\\\\ \\dim(E+F)=2+2-\\dim(E\\cap F)\\ \\le\\ 3\\end{gathered}", "color": "#F8FAFC"}, {"t0": 26.5, "t1": 31.0, "text": "\\begin{gathered}\\dim(E+F)=\\dim E+\\dim F-\\dim(E\\cap F)\\\\ \\dim(E+F)=2+2-\\dim(E\\cap F)\\ \\le\\ 3\\\\ \\color{#FACC15}\\dim(E\\cap F)\\ \\ge\\ 1\\end{gathered}", "color": "#F8FAFC"}, {"t0": 31.4, "t1": 41.0, "text": "\\begin{cases}z=0\\\\ x=0\\end{cases}\\Rightarrow (0,y,0)=y\\,(0,1,0)", "color": "#F8FAFC"}, {"t0": 45.0, "t1": 50.0, "text": "(1,0,0)+(0,0,1)=(1,0,1)\\notin E\\cup F", "color": "#F8FAFC"}];
+const NOTES = [{"t0": 0.9, "t1": 2.5, "text": "<span style=\"color:#F87171;font-size:1.9em\">IMPOSIBLE en ℝ³</span>", "color": "#F87171"}, {"t0": 35.5, "t1": 39.5, "text": "Vista desde la recta: un punto", "color": "#94A3B8"}];
+const CARDS = [{"t0": 9.3, "t1": 12.5, "text": "<svg viewBox=\"-2 -1.2 4 2.4\" width=\"100%\" style=\"max-height:22vh\"><line x1=\"-1.6\" y1=\"0.8\" x2=\"1.6\" y2=\"-0.8\" stroke=\"#22D3EE\" stroke-width=\"0.08\"/><line x1=\"-1.6\" y1=\"-0.8\" x2=\"1.6\" y2=\"0.8\" stroke=\"#F472B6\" stroke-width=\"0.08\"/><circle cx=\"0\" cy=\"0\" r=\"0.1\" fill=\"#FACC15\"/></svg>ℝ²: 2 rectas → solo {0}"}, {"t0": 50.0, "t1": 57.1, "text": "<b class=\"t\">PARA EL EXAMEN</b>2 planos de ℝ³ por 0 → comparten recta<br><span style=\"color:#FACC15\">dim(E+F) = dim E + dim F − dim(E∩F)</span><br><span style=\"color:#22D3EE\">E ∩ F: juntar ecuaciones</span><br><span style=\"color:#F472B6\">E + F: juntar generadores</span><br><b style=\"color:#F87171\">E ∪ F: NO es subespacio</b>"}];
+const VOICE = [{"t0": 0.0, "t1": 2.5, "text": "¿Una puerta que toque el suelo en un solo punto? Imposible."}, {"t0": 2.5, "t1": 9.0, "text": "El suelo es un plano. La puerta, otro. Y los dos pasan por la bisagra: el origen."}, {"t0": 9.0, "t1": 18.0, "text": "El error es pensar en 2D: dos rectas se cruzan en un punto. Pero abre la puerta como quieras… siempre toca el suelo en una línea."}, {"t0": 18.0, "t1": 31.0, "text": "¿Por qué? Grassmann. Suelo más puerta: dos más dos, menos lo que comparten. Pero en erre tres no cabe más de tres. Así que comparten, como mínimo, una recta."}, {"t0": 31.0, "t1": 41.0, "text": "Calcularla es de cabeza: suelo, z igual a cero. Puerta, x igual a cero. Solo queda y libre: el eje y. Mírala de punta: un punto."}, {"t0": 41.0, "t1": 50.0, "text": "Segunda trampa: la unión. Uno, cero, cero está en el suelo. Cero, cero, uno, en la puerta. Su suma… no está en ninguno. La unión NO es subespacio."}, {"t0": 50.0, "t1": 57.0, "text": "Para el examen: intersección, juntas ecuaciones. Suma, juntas generadores."}];
+// =====================================================================
+
+// ---------------- Bucle, controles y grabación ----------------
+let t = parseFloat(params.get("t") || "0"), playing = params.get("paused") !== "1", autoCam = true, last = performance.now();
+const slider = document.getElementById("slider"), timeEl = document.getElementById("time");
+const bPlay = document.getElementById("bPlay"), bCam = document.getElementById("bCam");
+controls.addEventListener("start", () => { autoCam = false; bCam.textContent = "🎥 Cámara auto: OFF"; });
+bPlay.onclick = () => { playing = !playing; bPlay.textContent = playing ? "⏸ Pausa" : "▶ Play"; };
+document.getElementById("bRestart").onclick = () => { t = 0; playing = true; bPlay.textContent = "⏸ Pausa"; };
+document.getElementById("bBg").onclick = toggleBg;
+bCam.onclick = () => { autoCam = !autoCam; bCam.textContent = "🎥 Cámara auto: " + (autoCam ? "ON" : "OFF"); };
+document.getElementById("bCap").onclick = () => { elCap.style.display = elCap.style.display === "block" ? "none" : "block"; };
+document.getElementById("bHide").onclick = () => document.body.classList.toggle("rec");
+slider.oninput = () => { t = parseFloat(slider.value); };
+function toggleBg() {
+  const chroma = !document.body.classList.contains("chroma");
+  document.body.classList.toggle("chroma", chroma);
+  scene.background = chroma ? BG_CHROMA.clone() : BG_DARK.clone();
+  scene.fog = chroma ? null : new THREE.Fog(0x0B0F1A, 26, 60);
+  grid.visible = !chroma;
+  document.getElementById("bBg").textContent = chroma ? "⬛ Fondo oscuro" : "🟩 Fondo croma";
+}
+if (params.get("bg") === "chroma") toggleBg();
+if (params.get("rec") === "1") document.body.classList.add("rec");
+addEventListener("keydown", (e) => {
+  if (e.code === "Space") { e.preventDefault(); bPlay.click(); }
+  else if (e.key === "r" || e.key === "R") document.getElementById("bRestart").click();
+  else if (e.key === "b" || e.key === "B") toggleBg();
+  else if (e.key === "h" || e.key === "H") document.body.classList.toggle("rec");
+  else if (e.key === "c" || e.key === "C") document.getElementById("bCap").click();
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  stage.style.setProperty("--u", (h / 100) + "px");
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  for (const el of [elTitle, elFormula, elNote]) el.dataset.key = "";   // fuerza re-ajuste
+}
+addEventListener("resize", resize); resize();
+
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { t += dt; if (t > DURATION) t = params.get("loop") === "0" ? DURATION : 0; }
+  slider.value = t.toFixed(2); timeEl.textContent = t.toFixed(1) + " s";
+  update(t);
+  if (autoCam) placeCamera(camAt(CAM, t));
+  controls.enabled = true; controls.update();
+  setHUD(elTitle, activeCue(TITLES, t), "html");
+  setHUD(elFormula, activeCue(FORMULAS, t), "tex");
+  setHUD(elNote, activeCue(NOTES, t), "html");
+  const card = activeCue(CARDS, t);
+  if ((card ? card.text : "") !== elCard.dataset.key) { elCard.dataset.key = card ? card.text : ""; elCard.innerHTML = card ? card.text : ""; }
+  elCard.style.opacity = card ? 1 : 0;
+  const cap = activeCue(VOICE, t); elCap.textContent = cap ? cap.text : "";
+  updateLabels();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.__setTime = (x) => { t = x; playing = false; };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
