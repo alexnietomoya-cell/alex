@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .venv/
 assets/mascot/3d/**/*.blend1
+out/
+logs/
