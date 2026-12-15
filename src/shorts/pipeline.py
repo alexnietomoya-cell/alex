@@ -174,13 +174,14 @@ def times3d(st: SceneTiming) -> tuple[list[float], list[float]]:
     fallback = _stagger(len(e3.vectores), st.voice_dur)
     for k, v in enumerate(e3.vectores):
         t = word_time(st, v.en_palabra, last)
-        t = fallback[k] if t is None else t
+        if t is None:  # sin palabra: es contexto de la escena anterior, aparece enseguida
+            t = 0.05 + 0.25 * k if not v.en_palabra else fallback[k]
         vs.append(t)
         last = t
     ps = []
     for pl in e3.planos:
         t = word_time(st, pl.en_palabra)
-        ps.append(t if t is not None else max(vs[:2] or [0.5]) + 0.8)
+        ps.append(t if t is not None else (0.05 if not pl.en_palabra else max(vs[:2] or [0.5]) + 0.8))
     return vs, ps
 
 
