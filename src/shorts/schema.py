@@ -40,6 +40,17 @@ class Diagrama(BaseModel):
     vectores: List[Vector2D] = Field(description="2-5 vectores con coordenadas pequeñas (entre -3 y 3)")
 
 
+class Grafico(BaseModel):
+    """Gráfico corto que salta en pantalla justo cuando la voz dice `en_palabra`."""
+
+    en_palabra: str = Field(description="Palabra de texto_narracion (literal) en la que aparece")
+    tipo: Literal["formula", "check", "cruz", "texto", "matriz", "vectores"]
+    texto: Optional[str] = Field(default=None, description="Fórmula o frase corta (máx. 22 caracteres)")
+    filas: Optional[List[List[str]]] = Field(default=None, description="Solo para 'matriz': filas de celdas")
+    vectores: Optional[List[Vector2D]] = Field(default=None, description="Solo para 'vectores'")
+    duracion: float = Field(default=2.0, description="Segundos en pantalla (1.2-3)")
+
+
 class Escena(BaseModel):
     id: int
     tipo: TipoEscena
@@ -58,6 +69,9 @@ class Escena(BaseModel):
     )
     diagrama: Optional[Diagrama] = Field(
         default=None, description="Opcional: vectores en el plano para ilustrar la escena (sustituye a la tarjeta)"
+    )
+    graficos: List[Grafico] = Field(
+        default_factory=list, description="2-4 gráficos cortos sincronizados con palabras de la narración"
     )
 
 

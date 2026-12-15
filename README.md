@@ -54,8 +54,10 @@ del proyecto y pasarlo con `--script`.
 
 Cada escena tiene `texto_narracion`, `texto_pantalla`, `prompt_visual`, `emocion`
 (`entusiasmo`, `curiosidad`, `calma`, `serio`, `divertido`, `sorpresa`) y, opcionalmente,
-`palabras_clave` (se resaltan en verde), `tarjeta` (título + 1-3 puntos) y `diagrama`
-(vectores 2D que se dibujan uno tras otro; `desde` encadena punta con cola). Ver
+`palabras_clave` (se resaltan en verde), `tarjeta` (título + 1-3 puntos), `diagrama`
+(vectores 2D que se dibujan uno tras otro; `desde` encadena punta con cola) y `graficos`:
+gráficos cortos (`formula`, `check`, `cruz`, `texto`, `matriz`, `vectores`) que saltan justo
+cuando la voz dice `en_palabra`. La escena `hook` lleva zoom de golpe, sacudida e impacto sonoro. Ver
 `inputs/algebra_t1_independencia.json` y el modelo completo en `src/shorts/schema.py`.
 
 Consejo: escribe las fórmulas **como se pronuncian** en `texto_narracion` ("erre ene") y con
@@ -76,7 +78,12 @@ símbolos en `texto_pantalla` / `tarjeta` ("ℝⁿ").
 
 ## La mascota
 
-- **3D**: pon secuencias PNG con transparencia en `assets/mascot/3d/idle/`, `talk/` y
+- **Castor 3D (por defecto)**: modelado con Blender en `tools/build_mascot3d.py`. Se renderiza
+  una vez un atlas de sprites (`assets/mascot/rig3d/`): 5 posiciones de boca, ojos abiertos o
+  cerrados y 4 expresiones. En el vídeo, la boca sigue el volumen de la voz fotograma a
+  fotograma, parpadea al azar y la expresión cambia con la `emocion` de la escena. Para
+  regenerarlo: `pip install bpy` (Python 3.13) y `python tools/build_mascot3d.py`.
+- **Secuencias 3D externas**: pon secuencias PNG con transparencia en `assets/mascot/3d/idle/`, `talk/` y
   opcionalmente `surprise/` (0001.png, 0002.png… a 30 fps). Se renderizan una sola vez en
   Blender y se reutilizan en todos los vídeos. Con ellas, `--mascota auto` las usa solas.
 - **2D (reserva)**: recortes de la hoja de personaje (`tools/extract_mascot.py`). Cambia de
