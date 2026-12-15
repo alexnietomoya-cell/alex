@@ -1,0 +1,272 @@
+{
+  "titulo": "Dos gemelas: una diagonaliza y la otra no",
+  "tema": "Álgebra Lineal · Tema 6: Reducción de endomorfismos y matrices",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Dos matrices casi gemelas. Una diagonaliza y la otra no. La diferencia es un número escondido.",
+      "texto_pantalla": "Gemelas… pero NO",
+      "prompt_visual": "identical twins",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "gemelas",
+        "escondido"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "gemelas",
+          "tipo": "texto",
+          "texto": "¿Iguales?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Diagonalizar es encontrar una base formada solo por vectores propios. En esa base la matriz es diagonal, con los valores propios en la diagonal: P inversa por A por P igual a D.",
+      "texto_pantalla": "P⁻¹·A·P = D",
+      "prompt_visual": "organizing shelves neat",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "base",
+        "diagonal"
+      ],
+      "tarjeta": {
+        "titulo": "Diagonalizar",
+        "puntos": [
+          "Base de vectores propios",
+          "P⁻¹·A·P = D"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "Base de vect. propios",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "valores",
+          "tipo": "matriz",
+          "texto": "D =",
+          "filas": [
+            [
+              "λ₁",
+              "0"
+            ],
+            [
+              "0",
+              "λ₂"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "inversa",
+          "tipo": "formula",
+          "texto": "P⁻¹·A·P = D",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "El teorema: diagonaliza si todas las raíces del polinomio característico están en tu cuerpo y, para cada lambda, la dimensión de su núcleo coincide con su multiplicidad.",
+      "texto_pantalla": "dim Ker = multiplicidad",
+      "prompt_visual": "two keys matching lock",
+      "emocion": "serio",
+      "palabras_clave": [
+        "raíces",
+        "multiplicidad"
+      ],
+      "tarjeta": {
+        "titulo": "Diagonaliza ⇔",
+        "puntos": [
+          "raíces en K",
+          "dim Ker(A − λI) = m(λ)"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "raíces",
+          "tipo": "check",
+          "texto": "Raíces en K",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "dimensión",
+          "tipo": "formula",
+          "texto": "dim Ker(A−λI) = m(λ)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "multiplicidad",
+          "tipo": "texto",
+          "texto": "m(λ): veces repetida",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Atajo: si hay n valores propios distintos, diagonaliza seguro. Las raíces simples nunca fallan; el problema son las repetidas.",
+      "texto_pantalla": "n distintos → sí",
+      "prompt_visual": "shortcut path",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "distintos",
+        "repetidas"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "distintos",
+          "tipo": "check",
+          "texto": "n λ distintas → sí",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "repetidas",
+          "tipo": "cruz",
+          "texto": "¡Ojo raíces dobles!",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Las gemelas: dos uno, cero dos tiene el dos doble. A menos dos I es cero uno, cero cero: rango uno, así que el núcleo tiene dimensión uno. Uno no es dos: no diagonaliza. En cambio, dos cero, cero dos ya es diagonal.",
+      "texto_pantalla": "1 ≠ 2 → no diagonaliza",
+      "prompt_visual": "red cross mark",
+      "emocion": "serio",
+      "palabras_clave": [
+        "doble",
+        "diagonaliza"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "gemelas",
+          "tipo": "matriz",
+          "texto": "B =",
+          "filas": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "matriz",
+          "texto": "B − 2I =",
+          "filas": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "diagonaliza",
+          "tipo": "cruz",
+          "texto": "dim Ker = 1 ≠ 2",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "cambio",
+          "tipo": "check",
+          "texto": "diag(2, 2) ✓",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "ejemplo",
+      "texto_narracion": "Y ojo: una matriz real puede no diagonalizar en los reales porque sus raíces son complejas, y sí hacerlo en los complejos. Di siempre en qué cuerpo trabajas.",
+      "texto_pantalla": "¿ℝ o ℂ?",
+      "prompt_visual": "complex plane",
+      "emocion": "serio",
+      "palabras_clave": [
+        "complejas",
+        "cuerpo"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "real",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "0",
+              "−1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "complejas",
+          "tipo": "formula",
+          "texto": "x² + 1 = 0 → ±i",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cuerpo",
+          "tipo": "texto",
+          "texto": "¿ℝ o ℂ?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: raíces en tu cuerpo y dimensión igual a multiplicidad en las raíces repetidas. Con raíces simples no hace falta mirar nada más.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "multiplicidad",
+        "simples"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Raíces en K",
+          "dim Ker = m(λ) en las múltiples",
+          "n λ distintas → sí"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

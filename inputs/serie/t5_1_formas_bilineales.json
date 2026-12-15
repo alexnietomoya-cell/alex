@@ -1,0 +1,258 @@
+{
+  "titulo": "Una máquina que come dos vectores: formas bilineales",
+  "tema": "Álgebra Lineal · Tema 5: Espacio euclídeo",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Una máquina que se come dos vectores y escupe un número. Y cada profe se inventa la suya.",
+      "texto_pantalla": "2 vectores → 1 número",
+      "prompt_visual": "vending machine coin",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "come",
+        "número"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "número",
+          "tipo": "texto",
+          "texto": "g(x, y) = 7",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Eso es una forma bilineal: g de x, y da un número, y es lineal en cada uno de los dos vectores por separado.",
+      "texto_pantalla": "Forma bilineal",
+      "prompt_visual": "two gears meshing",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "bilineal",
+        "separado"
+      ],
+      "tarjeta": {
+        "titulo": "Forma bilineal",
+        "puntos": [
+          "g: E × E → ℝ",
+          "lineal en x y en y"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "forma",
+          "tipo": "formula",
+          "texto": "g(x, y) ∈ ℝ",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "lineal",
+          "tipo": "texto",
+          "texto": "Lineal en x y en y",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "En una base, cabe en una matriz G. El elemento i j es el coeficiente de x sub i por y sub j: fila para la x, columna para la y. Y se calcula como x traspuesto por G por y.",
+      "texto_pantalla": "g(x,y) = xᵀ·G·y",
+      "prompt_visual": "spreadsheet grid",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "coeficiente",
+        "traspuesto"
+      ],
+      "tarjeta": {
+        "titulo": "Matriz de g",
+        "puntos": [
+          "gᵢⱼ = coef. de xᵢ·yⱼ",
+          "g(x, y) = xᵀ·G·y"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "coeficiente",
+          "tipo": "formula",
+          "texto": "gᵢⱼ = coef. de xᵢyⱼ",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "fila",
+          "tipo": "check",
+          "texto": "fila: x · columna: y",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "traspuesto",
+          "tipo": "formula",
+          "texto": "g(x,y) = xᵀ·G·y",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo de los apuntes: menos tres x uno y uno, más x dos y uno, más dos x dos y dos. G es menos tres, cero; uno, dos. No es simétrica: nunca será producto escalar.",
+      "texto_pantalla": "No simétrica",
+      "prompt_visual": "lopsided seesaw",
+      "emocion": "serio",
+      "palabras_clave": [
+        "simétrica",
+        "escalar"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "formula",
+          "texto": "−3x₁y₁ + x₂y₁ + 2x₂y₂",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "G",
+          "tipo": "matriz",
+          "texto": "G =",
+          "filas": [
+            [
+              "−3",
+              "0"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "simétrica",
+          "tipo": "cruz",
+          "texto": "No simétrica",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "En la forma cuadrática, los cuadrados van a la diagonal y el coeficiente cruzado se parte por la mitad. En x uno cuadrado más cuatro x uno x dos menos dos x dos cuadrado, el cuatro se reparte: dos y dos.",
+      "texto_pantalla": "Cruzado ÷ 2",
+      "prompt_visual": "pizza cut in half",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "diagonal",
+        "mitad"
+      ],
+      "tarjeta": {
+        "titulo": "Forma cuadrática",
+        "puntos": [
+          "x₁² + 4x₁x₂ − 2x₂²",
+          "G = [1 2; 2 −2]"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cuadrática",
+          "tipo": "formula",
+          "texto": "q(x) = g(x, x)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "mitad",
+          "tipo": "texto",
+          "texto": "Cruzado ÷ 2",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "reparte",
+          "tipo": "matriz",
+          "texto": "G =",
+          "filas": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "−2"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "ejemplo",
+      "texto_narracion": "Y el cambio de base es P traspuesta por G por P. No P inversa por A por P: esa es la de los endomorfismos, y mezclarlas es el error número uno.",
+      "texto_pantalla": "Pᵀ·G·P, no P⁻¹·A·P",
+      "prompt_visual": "wrong way sign",
+      "emocion": "serio",
+      "palabras_clave": [
+        "traspuesta",
+        "error"
+      ],
+      "tarjeta": {
+        "titulo": "Cambio de base",
+        "puntos": [
+          "[g]_N = Pᵀ·G·P",
+          "P: columnas = N en V"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cambio",
+          "tipo": "formula",
+          "texto": "[g]_N = Pᵀ·G·P",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "inversa",
+          "tipo": "cruz",
+          "texto": "P⁻¹·A·P aquí no",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "error",
+          "tipo": "texto",
+          "texto": "Error nº 1",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: fila x, columna y, cruzados a la mitad y cambio de base con P traspuesta.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "mitad",
+        "traspuesta"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "gᵢⱼ: fila x, columna y",
+          "Cruzados ÷ 2",
+          "Pᵀ·G·P"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

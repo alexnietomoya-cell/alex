@@ -1,0 +1,209 @@
+{
+  "titulo": "El superpoder de las matrices simétricas: teorema espectral",
+  "tema": "Álgebra Lineal · Tema 7: Operadores y teoremas espectrales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Las matrices simétricas tienen un superpoder: siempre se pueden diagonalizar con una base perfecta, todos los vectores perpendiculares y de longitud uno.",
+      "texto_pantalla": "Superpoder simétrico",
+      "prompt_visual": "superhero cape flying",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "superpoder",
+        "perpendiculares"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "superpoder",
+          "tipo": "texto",
+          "texto": "SUPERPODER",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Teorema espectral: un operador es simétrico si y solo si existe una base ortonormal de vectores propios. Dicho de otra forma, en esa base su matriz es diagonal.",
+      "texto_pantalla": "Teorema espectral",
+      "prompt_visual": "rainbow prism light",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "simétrico",
+        "ortonormal"
+      ],
+      "tarjeta": {
+        "titulo": "Teorema espectral",
+        "puntos": [
+          "T simétrico ⇔",
+          "∃ N ortonormal: [T]_N diagonal"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "espectral",
+          "tipo": "formula",
+          "texto": "T simétrico ⇔",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ortonormal",
+          "tipo": "formula",
+          "texto": "∃ base ortonormal",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "diagonal",
+          "tipo": "matriz",
+          "texto": "[T]_N =",
+          "filas": [
+            [
+              "λ₁",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "λ₂",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "λ₃"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Para los normales hay una versión general: si es normal y todas sus raíces son reales, también existe esa base. Y una consecuencia brutal: los únicos operadores reales que diagonalizan en base ortonormal son los simétricos.",
+      "texto_pantalla": "Solo los simétricos",
+      "prompt_visual": "crown king",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "normales",
+        "simétricos"
+      ],
+      "tarjeta": {
+        "titulo": "Normales",
+        "puntos": [
+          "normal + raíces reales",
+          "⇔ base ortonormal de v. p."
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "normales",
+          "tipo": "formula",
+          "texto": "Normal + raíces reales",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "brutal",
+          "tipo": "check",
+          "texto": "Solo los simétricos",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "desarrollo",
+      "texto_narracion": "¿Y por qué es tan cómodo? Porque el cambio entre dos bases ortonormales es una matriz ortogonal: su inversa es su traspuesta. No tienes que calcular ninguna inversa.",
+      "texto_pantalla": "P⁻¹ = Pᵀ",
+      "prompt_visual": "shortcut path",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "ortogonal",
+        "traspuesta"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ortogonal",
+          "tipo": "formula",
+          "texto": "P⁻¹ = Pᵀ",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "traspuesta",
+          "tipo": "formula",
+          "texto": "D = Pᵀ·A·P",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ninguna",
+          "tipo": "check",
+          "texto": "Sin calcular P⁻¹",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "En el examen, la frase que puntúa es esta: la base es ortonormal y la matriz es simétrica, por tanto el operador es simétrico, y por el teorema espectral existe una base ortonormal donde diagonaliza.",
+      "texto_pantalla": "La frase que puntúa",
+      "prompt_visual": "writing pen paper exam",
+      "emocion": "serio",
+      "palabras_clave": [
+        "frase",
+        "espectral"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ortonormal",
+          "tipo": "check",
+          "texto": "V ortonormal",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "simétrica",
+          "tipo": "check",
+          "texto": "Aᵀ = A",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "espectral",
+          "tipo": "check",
+          "texto": "Teorema espectral",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: simétrica en base ortonormal significa base ortonormal de vectores propios, y el cambio de base se invierte trasponiendo. Escribe la justificación antes de calcular nada.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "simétrica",
+        "justificación"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Simétrico ⇔ diagonaliza en b.o.n.",
+          "P⁻¹ = Pᵀ",
+          "Justifica primero"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "titulo": "El determinante es un agujero negro (si vale cero)",
+  "tema": "Álgebra Lineal · Tema 3: Determinantes",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Si este número da cero, la matriz es un agujero negro: aplasta el espacio y ya no hay vuelta atrás.",
+      "texto_pantalla": "AGUJERO NEGRO",
+      "prompt_visual": "black hole space",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "cero",
+        "aplasta"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cero",
+          "tipo": "texto",
+          "texto": "det = 0",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Una matriz dos por dos transforma el plano. El determinante te dice por cuánto se multiplican las áreas. El cuadrado unidad de área uno se convierte en un paralelogramo de área el valor absoluto del determinante.",
+      "texto_pantalla": "det = factor de área",
+      "prompt_visual": "stretching rubber sheet",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "áreas",
+        "paralelogramo"
+      ],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "e1",
+            "x": 1,
+            "y": 0,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "e2",
+            "x": 0,
+            "y": 1,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "Ae1",
+            "x": 2,
+            "y": 0,
+            "color": "amarillo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "Ae2",
+            "x": 1,
+            "y": 1,
+            "color": "verde",
+            "discontinuo": false
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "en_palabra": "transforma",
+          "tipo": "vectores",
+          "texto": "Antes",
+          "vectores": [
+            {
+              "nombre": "e1",
+              "x": 1,
+              "y": 0,
+              "color": "amarillo",
+              "discontinuo": false
+            },
+            {
+              "nombre": "e2",
+              "x": 0,
+              "y": 1,
+              "color": "verde",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "paralelogramo",
+          "tipo": "vectores",
+          "texto": "Después",
+          "vectores": [
+            {
+              "nombre": "Ae1",
+              "x": 2,
+              "y": 0,
+              "color": "amarillo",
+              "discontinuo": false
+            },
+            {
+              "nombre": "Ae2",
+              "x": 1,
+              "y": 1,
+              "color": "verde",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "absoluto",
+          "tipo": "formula",
+          "texto": "Área = |det A|",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: dos uno, cero uno. Determinante dos por uno menos uno por cero, dos. Las áreas se duplican. Y si es negativo, además da la vuelta al plano, como un espejo.",
+      "texto_pantalla": "det = 2 → área × 2",
+      "prompt_visual": "mirror flip",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "duplican",
+        "espejo"
+      ],
+      "tarjeta": {
+        "titulo": "2×2",
+        "puntos": [
+          "det = a·d − b·c",
+          "|2 1; 0 1| = 2"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Determinante",
+          "tipo": "formula",
+          "texto": "2·1 − 1·0 = 2",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "espejo",
+          "tipo": "texto",
+          "texto": "det < 0 → espejo",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "¿Y si da cero? Mira uno dos, uno dos. La segunda columna es el doble de la primera: todo el plano cae sobre una recta. Has perdido una dimensión y no puedes recuperarla. Por eso no tiene inversa.",
+      "texto_pantalla": "det = 0 → sin inversa",
+      "prompt_visual": "flattened can crushed",
+      "emocion": "serio",
+      "palabras_clave": [
+        "recta",
+        "inversa"
+      ],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "Ae1",
+            "x": 1,
+            "y": 1,
+            "color": "rojo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "Ae2",
+            "x": 2,
+            "y": 2,
+            "color": "rojo",
+            "discontinuo": true
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "en_palabra": "Mira",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "doble",
+          "tipo": "formula",
+          "texto": "det = 2 − 2 = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "inversa",
+          "tipo": "cruz",
+          "texto": "Sin inversa",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "desarrollo",
+      "texto_narracion": "Dos propiedades que caen siempre: el determinante de A por B es el determinante de A por el de B. Y A es invertible si y solo si su determinante no es cero.",
+      "texto_pantalla": "det(AB) = det A · det B",
+      "prompt_visual": "two gears turning",
+      "emocion": "serio",
+      "palabras_clave": [
+        "invertible",
+        "cero"
+      ],
+      "tarjeta": {
+        "titulo": "Propiedades",
+        "puntos": [
+          "det(AB) = det A · det B",
+          "A invertible ⇔ det A ≠ 0"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "determinante",
+          "tipo": "formula",
+          "texto": "det(AB) = det A·det B",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "invertible",
+          "tipo": "check",
+          "texto": "A⁻¹ ⇔ det A ≠ 0",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: determinante es factor de volumen. Cero significa que aplasta, que las filas son dependientes y que no hay inversa. Tres frases, una sola idea.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "aplasta",
+        "dependientes"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "det = factor de área/volumen",
+          "det = 0 ⇔ filas dependientes",
+          "det = 0 ⇔ sin inversa"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

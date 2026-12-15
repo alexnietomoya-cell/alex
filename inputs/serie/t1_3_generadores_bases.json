@@ -17,9 +17,10 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "animacion",
-          "descripcion": "Tres flechas e1, e2, e3 en 3D y miles de puntos que se van encendiendo a su alrededor",
-          "en_palabra": "infinitos"
+          "en_palabra": "tres",
+          "tipo": "texto",
+          "texto": "3 flechas = TODO",
+          "duracion": 1.8
         }
       ]
     },
@@ -42,7 +43,26 @@
         ]
       },
       "diagrama": null,
-      "graficos": []
+      "graficos": [
+        {
+          "en_palabra": "generador",
+          "tipo": "texto",
+          "texto": "Sistema generador",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "ángulos",
+          "tipo": "formula",
+          "texto": "⟨S⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "combinaciones",
+          "tipo": "formula",
+          "texto": "⟨S⟩ = {C.L. de S}",
+          "duracion": 2.0
+        }
+      ]
     },
     {
       "id": 3,
@@ -65,9 +85,22 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "comparacion",
-          "descripcion": "Izquierda: 4 flechas en el plano con 2 en gris 'sobran'. Derecha: 2 flechas, check verde 'base'",
-          "en_palabra": "base"
+          "en_palabra": "sobra",
+          "tipo": "cruz",
+          "texto": "Vectores de sobra",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "Base = gen. + l.i.",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "falta",
+          "tipo": "check",
+          "texto": "Ni falta ni sobra",
+          "duracion": 1.6
         }
       ]
     },
@@ -125,9 +158,38 @@
       },
       "graficos": [
         {
-          "tipo": "texto_impacto",
-          "descripcion": "(3, 2) aparece junto a la punta de v",
-          "en_palabra": "componentes"
+          "en_palabra": "canónica",
+          "tipo": "vectores",
+          "texto": "Base canónica",
+          "vectores": [
+            {
+              "nombre": "e1",
+              "x": 1,
+              "y": 0,
+              "color": "amarillo",
+              "discontinuo": false
+            },
+            {
+              "nombre": "e2",
+              "x": 0,
+              "y": 1,
+              "color": "verde",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "veces",
+          "tipo": "formula",
+          "texto": "v = 3e₁ + 2e₂",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "únicos",
+          "tipo": "check",
+          "texto": "Componentes únicas",
+          "duracion": 1.6
         }
       ]
     },
@@ -153,9 +215,22 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "ecuacion",
-          "descripcion": "{1, x, x²} y debajo un contador 1, 2, 3 sobre cada elemento",
-          "en_palabra": "más uno"
+          "en_palabra": "dimensión",
+          "tipo": "formula",
+          "texto": "dim ℝⁿ = n",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ojo",
+          "tipo": "formula",
+          "texto": "dim ℝₙ[x] = n + 1",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "base",
+          "tipo": "formula",
+          "texto": "{1, x, …, xⁿ}",
+          "duracion": 2.0
         }
       ]
     },
@@ -179,7 +254,14 @@
         ]
       },
       "diagrama": null,
-      "graficos": []
+      "graficos": [
+        {
+          "en_palabra": "Tres",
+          "tipo": "texto",
+          "texto": "ℝ₂[x] → 3 componentes",
+          "duracion": 1.8
+        }
+      ]
     }
   ]
 }

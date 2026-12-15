@@ -17,9 +17,10 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "texto_impacto",
-          "descripcion": "r = ? y s = ? enormes con signos de interrogación que tiemblan",
-          "en_palabra": "misteriosas"
+          "en_palabra": "misteriosas",
+          "tipo": "texto",
+          "texto": "r = ?   s = ?",
+          "duracion": 1.8
         }
       ]
     },
@@ -42,7 +43,26 @@
         ]
       },
       "diagrama": null,
-      "graficos": []
+      "graficos": [
+        {
+          "en_palabra": "rango",
+          "tipo": "formula",
+          "texto": "rang S = máx. l.i.",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menor",
+          "tipo": "formula",
+          "texto": "rang S < nº vectores",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "dependiente",
+          "tipo": "cruz",
+          "texto": "Dependiente",
+          "duracion": 1.6
+        }
+      ]
     },
     {
       "id": 3,
@@ -59,9 +79,42 @@
       "diagrama": null,
       "graficos": [
         {
+          "en_palabra": "ejercicio",
           "tipo": "matriz",
-          "descripcion": "Los tres vectores en filas; r y s resaltados en amarillo; las dos primeras filas con un check 'l.i.'",
-          "en_palabra": "tercero"
+          "texto": "S =",
+          "filas": [
+            [
+              "−1",
+              "−4",
+              "5",
+              "−2"
+            ],
+            [
+              "2",
+              "4",
+              "6",
+              "−2"
+            ],
+            [
+              "1",
+              "0",
+              "r",
+              "s"
+            ]
+          ],
+          "duracion": 3.0
+        },
+        {
+          "en_palabra": "independientes",
+          "tipo": "check",
+          "texto": "u, w l.i.",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "tercero",
+          "tipo": "texto",
+          "texto": "¿Sobra el 3º?",
+          "duracion": 1.8
         }
       ]
     },
@@ -87,9 +140,28 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "ecuacion",
-          "descripcion": "El sistema de dos ecuaciones se resuelve en vivo: α = β, luego α = 1",
-          "en_palabra": "uno"
+          "en_palabra": "Imponemos",
+          "tipo": "formula",
+          "texto": "v = αu + βw",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "formula",
+          "texto": "−α + 2β = 1",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cuatro",
+          "tipo": "formula",
+          "texto": "−4α + 4β = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Sale",
+          "tipo": "check",
+          "texto": "α = β = 1",
+          "duracion": 1.6
         }
       ]
     },
@@ -114,9 +186,22 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "texto_impacto",
-          "descripcion": "r = 11, s = −4 con sello de CAZADO",
-          "en_palabra": "once"
+          "en_palabra": "Cinco",
+          "tipo": "formula",
+          "texto": "r = 5 + 6 = 11",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Menos",
+          "tipo": "formula",
+          "texto": "s = −2 − 2 = −4",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "pareja",
+          "tipo": "check",
+          "texto": "r = 11, s = −4",
+          "duracion": 1.6
         }
       ]
     },

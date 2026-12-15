@@ -17,9 +17,10 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "animacion",
-          "descripcion": "Dos planos 3D por el origen giran hasta cortarse; la recta de corte brilla en amarillo",
-          "en_palabra": "recta"
+          "en_palabra": "siempre",
+          "tipo": "texto",
+          "texto": "¡SIEMPRE!",
+          "duracion": 1.8
         }
       ]
     },
@@ -42,7 +43,26 @@
         ]
       },
       "diagrama": null,
-      "graficos": []
+      "graficos": [
+        {
+          "en_palabra": "subespacio",
+          "tipo": "texto",
+          "texto": "Subespacio F",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "cero",
+          "tipo": "check",
+          "texto": "0⃗ ∈ F",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "combinas",
+          "tipo": "check",
+          "texto": "λu + v ∈ F",
+          "duracion": 1.6
+        }
+      ]
     },
     {
       "id": 3,
@@ -59,9 +79,30 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "comparacion",
-          "descripcion": "Columna F ∩ G: dos ecuaciones que se apilan en un sistema. Columna F + G: dos listas de vectores que se juntan en una",
-          "en_palabra": "juntando"
+          "en_palabra": "intersección",
+          "tipo": "formula",
+          "texto": "F ∩ G",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ecuaciones",
+          "tipo": "matriz",
+          "texto": "F∩G:",
+          "filas": [
+            [
+              "−x + 2y − 2z = 0"
+            ],
+            [
+              "x − y − z = 0"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "generadores",
+          "tipo": "texto",
+          "texto": "F + G: junta gen.",
+          "duracion": 1.8
         }
       ]
     },
@@ -84,7 +125,26 @@
         ]
       },
       "diagrama": null,
-      "graficos": []
+      "graficos": [
+        {
+          "en_palabra": "Grassmann",
+          "tipo": "formula",
+          "texto": "dim(F+G) =",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "más",
+          "tipo": "formula",
+          "texto": "dim F + dim G",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "menos",
+          "tipo": "formula",
+          "texto": "− dim(F∩G)",
+          "duracion": 2.0
+        }
+      ]
     },
     {
       "id": 5,
@@ -108,14 +168,28 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "ecuacion",
-          "descripcion": "3 ≥ 2 + 2 − d se reordena hasta d ≥ 1",
-          "en_palabra": "cuadrar"
+          "en_palabra": "cuatro",
+          "tipo": "formula",
+          "texto": "2 + 2 = 4",
+          "duracion": 2.0
         },
         {
-          "tipo": "texto_impacto",
-          "descripcion": "Suma directa ⇔ F ∩ G = {0⃗}",
-          "en_palabra": "directa"
+          "en_palabra": "mucho",
+          "tipo": "formula",
+          "texto": "dim(F+G) ≤ 3",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "recta",
+          "tipo": "check",
+          "texto": "dim(F∩G) ≥ 1",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "directa",
+          "tipo": "cruz",
+          "texto": "Suma directa",
+          "duracion": 1.6
         }
       ]
     },

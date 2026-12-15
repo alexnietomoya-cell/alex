@@ -1,0 +1,220 @@
+{
+  "titulo": "A elevado a cien en tres pasos",
+  "tema": "Álgebra Lineal · Tema 6: Reducción de endomorfismos y matrices",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "¿A elevado a cien? Sin multiplicar cien veces. Te lo hago en tres pasos.",
+      "texto_pantalla": "A¹⁰⁰ en 3 pasos",
+      "prompt_visual": "rocket launch",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "cien",
+        "tres"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "cien",
+          "tipo": "texto",
+          "texto": "A¹⁰⁰",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Si A diagonaliza, A es P por D por P inversa. Y al elevar, las P de en medio se cancelan: A a la r es P por D a la r por P inversa.",
+      "texto_pantalla": "Aʳ = P·Dʳ·P⁻¹",
+      "prompt_visual": "dominoes canceling",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "diagonaliza",
+        "cancelan"
+      ],
+      "tarjeta": {
+        "titulo": "Potencias",
+        "puntos": [
+          "A = P·D·P⁻¹",
+          "Aʳ = P·Dʳ·P⁻¹"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "diagonaliza",
+          "tipo": "formula",
+          "texto": "A = P·D·P⁻¹",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cancelan",
+          "tipo": "formula",
+          "texto": "P⁻¹·P = I",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "r",
+          "tipo": "formula",
+          "texto": "Aʳ = P·Dʳ·P⁻¹",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Y elevar una diagonal es facilísimo: elevas cada número de la diagonal. Nada de multiplicar matrices.",
+      "texto_pantalla": "Solo la diagonal",
+      "prompt_visual": "easy button press",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "elevas",
+        "diagonal"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "diagonal",
+          "tipo": "matriz",
+          "texto": "Dʳ =",
+          "filas": [
+            [
+              "λ₁ʳ",
+              "0"
+            ],
+            [
+              "0",
+              "λ₂ʳ"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Nada",
+          "tipo": "check",
+          "texto": "Sin multiplicar",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Con la matriz del examen de dos mil veinticinco: valores propios tres y menos dos, vectores uno dos y dos, menos uno. P lleva esos vectores en columnas, y D a la cuarta es ochenta y uno, dieciséis.",
+      "texto_pantalla": "D⁴ = diag(81, 16)",
+      "prompt_visual": "exam paper desk",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "columnas",
+        "cuarta"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "columnas",
+          "tipo": "matriz",
+          "texto": "P =",
+          "filas": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "−1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "ochenta",
+          "tipo": "matriz",
+          "texto": "D⁴ =",
+          "filas": [
+            [
+              "81",
+              "0"
+            ],
+            [
+              "0",
+              "16"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Multiplicas P por D a la cuarta por P inversa, que aquí es un quinto de P, y sale veintinueve, veintiséis, veintiséis, sesenta y ocho. Comprobación: la traza, noventa y siete, es ochenta y uno más dieciséis.",
+      "texto_pantalla": "A⁴ = [29 26; 26 68]",
+      "prompt_visual": "target bullseye",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "veintinueve",
+        "Comprobación"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "quinto",
+          "tipo": "formula",
+          "texto": "P⁻¹ = ⅕·P",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sale",
+          "tipo": "matriz",
+          "texto": "A⁴ =",
+          "filas": [
+            [
+              "29",
+              "26"
+            ],
+            [
+              "26",
+              "68"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Comprobación",
+          "tipo": "check",
+          "texto": "97 = 81 + 16",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: el orden es P, D a la r, P inversa. Y si el enunciado dice que no hagas el cálculo directo, multiplicar A cuatro veces no puntúa.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "orden",
+        "directo"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Aʳ = P·Dʳ·P⁻¹",
+          "Dʳ: elevar la diagonal",
+          "Comprueba con la traza"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

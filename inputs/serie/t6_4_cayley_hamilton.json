@@ -1,0 +1,203 @@
+{
+  "titulo": "Toda matriz se sabe su propia ecuación: Cayley-Hamilton",
+  "tema": "Álgebra Lineal · Tema 6: Reducción de endomorfismos y matrices",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Toda matriz cumple su propia ecuación. Es como si se supiera las respuestas del examen.",
+      "texto_pantalla": "Se sabe la respuesta",
+      "prompt_visual": "student cheat sheet smile",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "ecuación",
+        "respuestas"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "ecuación",
+          "tipo": "texto",
+          "texto": "P(A) = 0",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Teorema de Cayley-Hamilton: si sustituyes la matriz en su polinomio característico, da la matriz cero. Ojo: el término independiente va multiplicado por la identidad.",
+      "texto_pantalla": "P(A) = 0",
+      "prompt_visual": "key fitting lock",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "sustituyes",
+        "identidad"
+      ],
+      "tarjeta": {
+        "titulo": "Cayley-Hamilton",
+        "puntos": [
+          "P_c(A) = 0",
+          "término indep. → c·I"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "sustituyes",
+          "tipo": "formula",
+          "texto": "P_c(A) = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "independiente",
+          "tipo": "texto",
+          "texto": "c → c·I",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ejemplo",
+      "texto_narracion": "Examen de enero de dos mil veintiséis. El polinomio es menos x cubo más dos x cuadrado más x menos dos. Así que menos A cubo más dos A cuadrado más A menos dos I da cero.",
+      "texto_pantalla": "−A³ + 2A² + A − 2I = 0",
+      "prompt_visual": "exam paper desk",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "polinomio",
+        "cero"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Examen",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "0",
+              "0",
+              "−2"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "2"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "polinomio",
+          "tipo": "formula",
+          "texto": "−x³ + 2x² + x − 2",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Así",
+          "tipo": "formula",
+          "texto": "−A³ + 2A² + A − 2I = 0",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "¿Es invertible? El término independiente es el determinante, menos dos, que no es cero: sí. Pasas el dos I al otro lado y sacas factor común A: A por menos A cuadrado más dos A más I da dos I.",
+      "texto_pantalla": "det A = −2 ≠ 0",
+      "prompt_visual": "unlock padlock",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "invertible",
+        "factor"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "determinante",
+          "tipo": "check",
+          "texto": "det A = −2 ≠ 0",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "factor",
+          "tipo": "formula",
+          "texto": "A·(−A²+2A+I) = 2I",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Así que la inversa es un medio de menos A cuadrado más dos A más I. Y para A a la cuarta: despejas A cubo, multiplicas por A y vuelves a sustituir. Sale cinco A cuadrado menos cuatro I.",
+      "texto_pantalla": "Inversa y A⁴ sin diagonalizar",
+      "prompt_visual": "magic trick reveal",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "inversa",
+        "cuarta"
+      ],
+      "tarjeta": {
+        "titulo": "Resultados",
+        "puntos": [
+          "A⁻¹ = ½(−A² + 2A + I)",
+          "A⁴ = 5A² − 4I"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "inversa",
+          "tipo": "formula",
+          "texto": "A⁻¹ = ½(−A² + 2A + I)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "despejas",
+          "tipo": "formula",
+          "texto": "A³ = 2A² + A − 2I",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Sale",
+          "tipo": "check",
+          "texto": "A⁴ = 5A² − 4I",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: Cayley-Hamilton te da la inversa y las potencias sin diagonalizar. Vigila el signo al pasar el término independiente al otro lado: ahí se pierden los puntos.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "inversa",
+        "signo"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "P_c(A) = 0",
+          "det ≠ 0 → aísla A⁻¹",
+          "Aⁿ: baja de grado"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

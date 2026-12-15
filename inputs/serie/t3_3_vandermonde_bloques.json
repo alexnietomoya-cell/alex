@@ -1,0 +1,238 @@
+{
+  "titulo": "El monstruo que se resuelve en una línea: Vandermonde y bloques",
+  "tema": "Álgebra Lineal · Tema 3: Determinantes",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Esta matriz parece un monstruo de potencias. Su determinante se escribe en una sola línea, sin hacer ni un Gauss.",
+      "texto_pantalla": "Monstruo → 1 línea",
+      "prompt_visual": "monster cartoon friendly",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "monstruo",
+        "línea"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "monstruo",
+          "tipo": "texto",
+          "texto": "¿Monstruo?",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Es la matriz de Vandermonde: cada fila es uno, a, a cuadrado, a cubo, con un número distinto en cada fila. Su determinante es el producto de todas las restas a sub j menos a sub i, con j mayor que i.",
+      "texto_pantalla": "Vandermonde",
+      "prompt_visual": "staircase powers",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "Vandermonde",
+        "restas"
+      ],
+      "tarjeta": {
+        "titulo": "Vandermonde",
+        "puntos": [
+          "filas: 1, aᵢ, aᵢ², …",
+          "det = ∏ (aⱼ − aᵢ), i < j"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Vandermonde",
+          "tipo": "matriz",
+          "texto": "V =",
+          "filas": [
+            [
+              "1",
+              "a",
+              "a²",
+              "a³"
+            ],
+            [
+              "1",
+              "b",
+              "b²",
+              "b³"
+            ],
+            [
+              "1",
+              "c",
+              "c²",
+              "c³"
+            ],
+            [
+              "1",
+              "d",
+              "d²",
+              "d³"
+            ]
+          ],
+          "duracion": 3.0
+        },
+        {
+          "en_palabra": "restas",
+          "tipo": "formula",
+          "texto": "det = ∏ (aⱼ − aᵢ)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "mayor",
+          "tipo": "formula",
+          "texto": "i < j",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo con uno, dos y tres: filas uno uno uno, uno dos cuatro, uno tres nueve. Restas: dos menos uno, tres menos uno, tres menos dos. Uno por dos por uno: determinante dos.",
+      "texto_pantalla": "det = 1·2·1 = 2",
+      "prompt_visual": "calculator quick",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "dos"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "filas",
+          "tipo": "matriz",
+          "texto": "V =",
+          "filas": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "2",
+              "4"
+            ],
+            [
+              "1",
+              "3",
+              "9"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Restas",
+          "tipo": "formula",
+          "texto": "(2−1)(3−1)(3−2)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "determinante",
+          "tipo": "check",
+          "texto": "det = 2",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Pista gratis: si dos números se repiten, una resta da cero y el determinante es cero. Tiene sentido: hay dos filas iguales.",
+      "texto_pantalla": "Repetidos → det = 0",
+      "prompt_visual": "twins identical",
+      "emocion": "divertido",
+      "palabras_clave": [
+        "cero",
+        "iguales"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "resta",
+          "tipo": "formula",
+          "texto": "a − a = 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "iguales",
+          "tipo": "cruz",
+          "texto": "Filas iguales → 0",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "desarrollo",
+      "texto_narracion": "El segundo truco son las matrices por bloques. Si la matriz es diagonal por bloques, o triangular por bloques con un bloque de ceros en una esquina, el determinante es el producto de los determinantes de los bloques de la diagonal.",
+      "texto_pantalla": "Bloques: det A · det B",
+      "prompt_visual": "building blocks stacked",
+      "emocion": "serio",
+      "palabras_clave": [
+        "bloques",
+        "producto"
+      ],
+      "tarjeta": {
+        "titulo": "Por bloques",
+        "puntos": [
+          "det [A C; 0 B]",
+          "= det A · det B"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "bloques",
+          "tipo": "matriz",
+          "texto": "",
+          "filas": [
+            [
+              "A",
+              "C"
+            ],
+            [
+              "0",
+              "B"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "producto",
+          "tipo": "formula",
+          "texto": "det = det A · det B",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: antes de calcular, mira la forma de la matriz. Si ves potencias, Vandermonde. Si ves un bloque de ceros, bloques. Te ahorras diez minutos.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "potencias",
+        "ceros"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Potencias → Vandermonde",
+          "Bloque de ceros → bloques",
+          "Mira antes de calcular"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

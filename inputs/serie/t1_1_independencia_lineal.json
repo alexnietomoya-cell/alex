@@ -41,9 +41,10 @@
       },
       "graficos": [
         {
-          "tipo": "texto_impacto",
-          "descripcion": "La palabra IMPOSTOR aparece encima del vector rojo z con un golpe de zoom",
-          "en_palabra": "impostor"
+          "en_palabra": "impostor",
+          "tipo": "texto",
+          "texto": "¿IMPOSTOR?",
+          "duracion": 1.8
         }
       ]
     },
@@ -108,9 +109,22 @@
       },
       "graficos": [
         {
-          "tipo": "animacion",
-          "descripcion": "u se estira hasta 2u y w se engancha en su punta; aparece v discontinuo de la cola a la punta",
-          "en_palabra": "estiras"
+          "en_palabra": "estiras",
+          "tipo": "formula",
+          "texto": "2·u",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sumas",
+          "tipo": "formula",
+          "texto": "v = a·u + b·w",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "receta",
+          "tipo": "formula",
+          "texto": "v = 2u + w",
+          "duracion": 2.0
         }
       ]
     },
@@ -135,9 +149,30 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "ecuacion",
-          "descripcion": "a·u + b·w = 0 se escribe y debajo aparece en verde 'solo a = b = 0'",
-          "en_palabra": "cero"
+          "en_palabra": "independiente",
+          "tipo": "texto",
+          "texto": "Ninguno sobra",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "cero",
+          "tipo": "matriz",
+          "texto": "a·u + b·w =",
+          "filas": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "todos",
+          "tipo": "check",
+          "texto": "a = b = 0",
+          "duracion": 1.6
         }
       ]
     },
@@ -181,9 +216,22 @@
       },
       "graficos": [
         {
-          "tipo": "animacion",
-          "descripcion": "w se desplaza a la punta de u y su punta coincide con la de z: z queda tachado",
-          "en_palabra": "fabricar"
+          "en_palabra": "exactamente",
+          "tipo": "formula",
+          "texto": "z = u + w",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "dependiente",
+          "tipo": "cruz",
+          "texto": "Dependiente",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "quitas",
+          "tipo": "check",
+          "texto": "{u, w} basta",
+          "duracion": 1.6
         }
       ]
     },
@@ -208,9 +256,22 @@
       "diagrama": null,
       "graficos": [
         {
-          "tipo": "texto_impacto",
-          "descripcion": "'3 > 2' grande en rojo con sonido de error",
-          "en_palabra": "multitud"
+          "en_palabra": "plano",
+          "tipo": "formula",
+          "texto": "En ℝ²: máx. 2 l.i.",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Tres",
+          "tipo": "cruz",
+          "texto": "3 vectores en ℝ²",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "trampa",
+          "tipo": "formula",
+          "texto": "0⃗ ∈ S ⇒ dependiente",
+          "duracion": 2.0
         }
       ]
     },

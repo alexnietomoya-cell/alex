@@ -1,0 +1,244 @@
+{
+  "titulo": "Ortogonal no significa ortogonal: tipos de operadores",
+  "tema": "Álgebra Lineal · Tema 7: Operadores y teoremas espectrales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Un operador ortogonal no tiene nada que ver con vectores ortogonales. Es la trampa más tonta del tema siete.",
+      "texto_pantalla": "Ortogonal ≠ ortogonal",
+      "prompt_visual": "banana peel slip",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "nada",
+        "trampa"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "trampa",
+          "tipo": "texto",
+          "texto": "¡TRAMPA!",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Un operador es un endomorfismo de un espacio euclídeo. Su traspuesto es el que cumple que el producto de T de x con y es igual al de x con el traspuesto aplicado a y. En base ortonormal, su matriz es simplemente la traspuesta.",
+      "texto_pantalla": "Operador traspuesto",
+      "prompt_visual": "mirror reflection",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "traspuesto",
+        "ortonormal"
+      ],
+      "tarjeta": {
+        "titulo": "Traspuesto ᵗT",
+        "puntos": [
+          "⟨T(x)|y⟩ = ⟨x|ᵗT(y)⟩",
+          "base ortonormal: [ᵗT] = Aᵀ"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "endomorfismo",
+          "tipo": "formula",
+          "texto": "T: E → E",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "traspuesto",
+          "tipo": "formula",
+          "texto": "⟨T(x)|y⟩ = ⟨x|ᵗT(y)⟩",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "ortonormal",
+          "tipo": "check",
+          "texto": "[ᵗT] = Aᵀ",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "Con eso salen los tipos. Simétrico: A traspuesta igual a A. Antisimétrico: igual a menos A. Ortogonal: la traspuesta es la inversa. Y normal: A conmuta con su traspuesta.",
+      "texto_pantalla": "4 tipos",
+      "prompt_visual": "four doors",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "Simétrico",
+        "Ortogonal",
+        "normal"
+      ],
+      "tarjeta": {
+        "titulo": "En base ortonormal",
+        "puntos": [
+          "Simétrico: Aᵀ = A",
+          "Ortogonal: A·Aᵀ = I",
+          "Normal: A·Aᵀ = Aᵀ·A"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Simétrico",
+          "tipo": "formula",
+          "texto": "Aᵀ = A",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Antisimétrico",
+          "tipo": "formula",
+          "texto": "Aᵀ = −A",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "Ortogonal",
+          "tipo": "formula",
+          "texto": "A·Aᵀ = I",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "normal",
+          "tipo": "formula",
+          "texto": "A·Aᵀ = Aᵀ·A",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Así que ortogonal significa que conserva longitudes y ángulos, como un giro o una simetría. Por eso sus únicos valores propios posibles son uno y menos uno.",
+      "texto_pantalla": "Conserva longitudes",
+      "prompt_visual": "spinning top rotation",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "conserva",
+        "menos uno"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "conserva",
+          "tipo": "check",
+          "texto": "‖T(x)‖ = ‖x‖",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "giro",
+          "tipo": "vectores",
+          "texto": "Giro de 90°",
+          "vectores": [
+            {
+              "nombre": "x",
+              "x": 2,
+              "y": 0,
+              "color": "amarillo",
+              "discontinuo": false
+            },
+            {
+              "nombre": "T(x)",
+              "x": 0,
+              "y": 2,
+              "color": "verde",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "valores",
+          "tipo": "formula",
+          "texto": "λ = 1  o  λ = −1",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Los simétricos tienen todas sus raíces reales. Y los tres tipos, simétrico, antisimétrico y ortogonal, son siempre normales.",
+      "texto_pantalla": "Todos son normales",
+      "prompt_visual": "family group photo",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "reales",
+        "normales"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "reales",
+          "tipo": "check",
+          "texto": "Simétrico → λ ∈ ℝ",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "normales",
+          "tipo": "texto",
+          "texto": "Los 3 son normales",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "ejemplo",
+      "texto_narracion": "Trampa extra: todo esto vale si la base es ortonormal. En otra base, que la matriz sea simétrica no dice nada: necesitas G inversa por A traspuesta por G.",
+      "texto_pantalla": "¿Base ortonormal?",
+      "prompt_visual": "warning sign yellow",
+      "emocion": "serio",
+      "palabras_clave": [
+        "ortonormal",
+        "nada"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "otra",
+          "tipo": "cruz",
+          "texto": "Base no ortonormal",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "inversa",
+          "tipo": "formula",
+          "texto": "[ᵗT] = G⁻¹·Aᵀ·G",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: ortogonal es que la inversa sea la traspuesta, no que haya vectores perpendiculares. Y mira siempre si la base es ortonormal antes de usar la traspuesta.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "inversa",
+        "ortonormal"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Ortogonal: A⁻¹ = Aᵀ",
+          "Simét., antisim., ortog. → normal",
+          "Solo en base ortonormal"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

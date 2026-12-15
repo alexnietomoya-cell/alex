@@ -1,0 +1,268 @@
+{
+  "titulo": "Tres movimientos y la matriz se rinde: Gauss y rango",
+  "tema": "Álgebra Lineal · Tema 2: Matrices y sistemas de ecuaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "Con solo tres movimientos, cualquier matriz se rinde y se pone en escalera. Y en esa escalera se lee todo.",
+      "texto_pantalla": "3 movimientos. Cualquier matriz.",
+      "prompt_visual": "stairs staircase climbing",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "tres",
+        "escalera"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "escalera",
+          "tipo": "texto",
+          "texto": "Forma escalonada",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Los tres movimientos son las operaciones elementales de fila: intercambiar dos filas, multiplicar una fila por un número que no sea cero, y sumarle a una fila un múltiplo de otra.",
+      "texto_pantalla": "Operaciones elementales",
+      "prompt_visual": "chess pieces moving",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "intercambiar",
+        "multiplicar",
+        "sumarle"
+      ],
+      "tarjeta": {
+        "titulo": "3 operaciones",
+        "puntos": [
+          "fᵢ ↔ fⱼ",
+          "fᵢ ← λ·fᵢ (λ ≠ 0)",
+          "fᵢ ← fᵢ + λ·fⱼ"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "intercambiar",
+          "tipo": "formula",
+          "texto": "fᵢ ↔ fⱼ",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "multiplicar",
+          "tipo": "formula",
+          "texto": "fᵢ ← λ·fᵢ (λ≠0)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "sumarle",
+          "tipo": "formula",
+          "texto": "fᵢ ← fᵢ + λ·fⱼ",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "La gracia es que no cambian el rango. Así que haces ceros por debajo de cada primer número, el pivote, hasta tener una matriz escalonada.",
+      "texto_pantalla": "No cambian el rango",
+      "prompt_visual": "steps zigzag",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "rango",
+        "pivote"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "rango",
+          "tipo": "check",
+          "texto": "Rango intacto",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "pivote",
+          "tipo": "matriz",
+          "texto": "",
+          "filas": [
+            [
+              "■",
+              "*",
+              "*"
+            ],
+            [
+              "0",
+              "■",
+              "*"
+            ],
+            [
+              "0",
+              "0",
+              "■"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "escalonada",
+          "tipo": "texto",
+          "texto": "Escalonada",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo: uno dos tres, dos cuatro seis, uno cero uno. Fila dos menos dos veces la uno: toda ceros. Fila tres menos la uno: cero, menos dos, menos dos. Quedan dos filas no nulas.",
+      "texto_pantalla": "Fila de ceros = sobraba",
+      "prompt_visual": "eraser erasing board",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "ceros",
+        "dos filas"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "matriz",
+          "texto": "A =",
+          "filas": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "ceros",
+          "tipo": "matriz",
+          "texto": "f₂−2f₁:",
+          "filas": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ]
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "Quedan",
+          "tipo": "matriz",
+          "texto": "~",
+          "filas": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "0",
+              "−2",
+              "−2"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "duracion": 2.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "Y aquí está la regla de oro: el rango es el número de filas no nulas de la escalonada. En este caso, dos. La segunda fila era el doble de la primera: sobraba.",
+      "texto_pantalla": "Rango = filas no nulas",
+      "prompt_visual": "gold trophy",
+      "emocion": "serio",
+      "palabras_clave": [
+        "regla de oro",
+        "doble"
+      ],
+      "tarjeta": {
+        "titulo": "Regla de oro",
+        "puntos": [
+          "rango = nº filas no nulas",
+          "de la matriz escalonada"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "rango",
+          "tipo": "formula",
+          "texto": "rango = filas ≠ 0",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "caso",
+          "tipo": "check",
+          "texto": "rango A = 2",
+          "duracion": 1.6
+        },
+        {
+          "en_palabra": "doble",
+          "tipo": "formula",
+          "texto": "f₂ = 2·f₁",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: escribe cada operación que haces, tipo f dos menos dos f uno, porque sin justificar no puntúa. Y si hay un parámetro, no dividas por él sin separar casos.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "justificar",
+        "parámetro"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "3 o.e.f. no cambian rango",
+          "rango = filas no nulas",
+          "Parámetro → separa casos"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}

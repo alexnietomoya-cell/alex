@@ -1,0 +1,246 @@
+{
+  "titulo": "El mismo vector, dos DNIs: cambio de base",
+  "tema": "Álgebra Lineal · Tema 4: Aplicaciones lineales",
+  "escenas": [
+    {
+      "id": 1,
+      "tipo": "hook",
+      "texto_narracion": "El mismo vector puede tener dos DNIs distintos. Y los dos son verdad. Bienvenido al cambio de base.",
+      "texto_pantalla": "Un vector, dos DNIs",
+      "prompt_visual": "passport id cards",
+      "emocion": "sorpresa",
+      "palabras_clave": [
+        "DNIs",
+        "verdad"
+      ],
+      "tarjeta": null,
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "DNIs",
+          "tipo": "texto",
+          "texto": "(3,1) = (2,1)_N",
+          "duracion": 1.8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "desarrollo",
+      "texto_narracion": "Las componentes de un vector dependen de la base en la que lo miras. El vector no se mueve; lo que cambia son los números con los que lo describes.",
+      "texto_pantalla": "El vector no se mueve",
+      "prompt_visual": "camera different angles",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "componentes",
+        "base"
+      ],
+      "tarjeta": {
+        "titulo": "Idea",
+        "puntos": [
+          "Mismo vector",
+          "Otras componentes"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "componentes",
+          "tipo": "texto",
+          "texto": "Componentes ≠ vector",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "mueve",
+          "tipo": "check",
+          "texto": "El vector no cambia",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "desarrollo",
+      "texto_narracion": "La matriz de cambio de la base N a la base V tiene en columnas los vectores de N escritos en V. Multiplicas por ella y pasas de componentes en N a componentes en V.",
+      "texto_pantalla": "P = [Id] de N a V",
+      "prompt_visual": "translator dictionary",
+      "emocion": "entusiasmo",
+      "palabras_clave": [
+        "columnas",
+        "pasas"
+      ],
+      "tarjeta": {
+        "titulo": "Cambio de base",
+        "puntos": [
+          "P: columnas = N en V",
+          "[v]_V = P · [v]_N"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "matriz",
+          "tipo": "formula",
+          "texto": "P = [Id] de N a V",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "columnas",
+          "tipo": "texto",
+          "texto": "Columnas = N en V",
+          "duracion": 1.8
+        },
+        {
+          "en_palabra": "pasas",
+          "tipo": "formula",
+          "texto": "[v]_V = P·[v]_N",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ejemplo",
+      "texto_narracion": "Ejemplo en erre dos: N es uno uno y uno menos uno. Un vector con componentes dos, uno en N es dos por uno uno más uno por uno menos uno. En la base canónica: tres, uno.",
+      "texto_pantalla": "(2, 1)_N = (3, 1)",
+      "prompt_visual": "map coordinates grid",
+      "emocion": "curiosidad",
+      "palabras_clave": [
+        "dos",
+        "canónica"
+      ],
+      "tarjeta": null,
+      "diagrama": {
+        "vectores": [
+          {
+            "nombre": "n1",
+            "x": 1,
+            "y": 1,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "n2",
+            "x": 1,
+            "y": -1,
+            "color": "gris",
+            "discontinuo": false
+          },
+          {
+            "nombre": "2n1",
+            "x": 2,
+            "y": 2,
+            "color": "amarillo",
+            "discontinuo": false
+          },
+          {
+            "nombre": "n2 ",
+            "x": 1,
+            "y": -1,
+            "color": "verde",
+            "discontinuo": false,
+            "desde": "2n1"
+          },
+          {
+            "nombre": "v",
+            "x": 3,
+            "y": 1,
+            "color": "blanco",
+            "discontinuo": true
+          }
+        ]
+      },
+      "graficos": [
+        {
+          "en_palabra": "Ejemplo",
+          "tipo": "vectores",
+          "texto": "Base N",
+          "vectores": [
+            {
+              "nombre": "n1",
+              "x": 1,
+              "y": 1,
+              "color": "amarillo",
+              "discontinuo": false
+            },
+            {
+              "nombre": "n2",
+              "x": 1,
+              "y": -1,
+              "color": "verde",
+              "discontinuo": false
+            }
+          ],
+          "duracion": 2.6
+        },
+        {
+          "en_palabra": "es",
+          "tipo": "formula",
+          "texto": "2·(1,1) + 1·(1,−1)",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "tres",
+          "tipo": "check",
+          "texto": "= (3, 1)",
+          "duracion": 1.6
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ejemplo",
+      "texto_narracion": "¿Y para volver? Usas la inversa. El cambio de V a N es la inversa del cambio de N a V. No hace falta construirla desde cero.",
+      "texto_pantalla": "Volver = inversa",
+      "prompt_visual": "u-turn road sign",
+      "emocion": "serio",
+      "palabras_clave": [
+        "inversa",
+        "volver"
+      ],
+      "tarjeta": {
+        "titulo": "Volver",
+        "puntos": [
+          "[Id]_{V→N} = ([Id]_{N→V})⁻¹"
+        ]
+      },
+      "diagrama": null,
+      "graficos": [
+        {
+          "en_palabra": "inversa",
+          "tipo": "formula",
+          "texto": "P⁻¹",
+          "duracion": 2.0
+        },
+        {
+          "en_palabra": "cambio",
+          "tipo": "formula",
+          "texto": "[Id]_{V→N} = P⁻¹",
+          "duracion": 2.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "resumen",
+      "texto_narracion": "Para el examen: columnas, los vectores de la base nueva escritos en la vieja. Para ir al revés, inversa. Y antes de multiplicar, comprueba de qué base a qué base vas.",
+      "texto_pantalla": "Para el examen",
+      "prompt_visual": "notebook study desk top view",
+      "emocion": "calma",
+      "palabras_clave": [
+        "columnas",
+        "inversa"
+      ],
+      "tarjeta": {
+        "titulo": "Resumen",
+        "puntos": [
+          "Columnas: base nueva en vieja",
+          "Volver: inversa",
+          "Mira el sentido del cambio"
+        ]
+      },
+      "diagrama": null,
+      "graficos": []
+    }
+  ]
+}
