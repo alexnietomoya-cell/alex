@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 1 · Short C · Por qué el trípode de tu móvil no se cae (y cuándo sí)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root { --bg: #0B0F1A; }
+  html, body { margin: 0; height: 100%; background: #05070d; overflow: hidden;
+    font-family: "Inter", "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    aspect-ratio: 9 / 16; height: 100vh; max-width: 100vw; background: var(--bg); overflow: hidden; }
+  @media (max-aspect-ratio: 9/16) { #stage { width: 100vw; height: auto; } }
+  #stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+  .hud { position: absolute; left: 4%; right: 4%; text-align: center; pointer-events: none;
+    color: #F8FAFC; font-weight: 800; text-shadow: 0 0 0.35em #000, 0 0 0.12em #000;
+    transition: opacity .35s ease, transform .35s ease; }
+  #title { top: 5.5%; font-size: calc(var(--u) * 3.9); line-height: 1.15; white-space: nowrap; }
+  #formula { top: 12.5%; font-size: calc(var(--u) * 3.3); white-space: nowrap; }
+  #note { top: 24%; font-size: calc(var(--u) * 2.7); color: #94A3B8; white-space: nowrap; }
+  #caption { bottom: 17%; font-size: calc(var(--u) * 4.2); color: #fff; font-weight: 900;
+    -webkit-text-stroke: calc(var(--u) * .12) #000; display: none; }
+  #card { top: 7%; left: 8%; right: 8%; padding: calc(var(--u)*2.4); border: calc(var(--u)*.45) solid #FACC15;
+    border-radius: calc(var(--u)*2); background: rgba(11,15,26,.88); font-size: calc(var(--u)*2.8);
+    line-height: 1.45; opacity: 0; }
+  #card b.t { display: block; color: #FACC15; font-size: 1.25em; margin-bottom: .2em; }
+  .hidden { opacity: 0 !important; transform: translateY(-0.6em); }
+  #ui { position: fixed; left: 10px; bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap;
+    align-items: center; z-index: 10; font-size: 13px; color: #cbd5e1; max-width: 96vw; }
+  #ui button { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px;
+    padding: 6px 10px; cursor: pointer; font: inherit; }
+  #ui button:hover { background: #334155; }
+  #ui input[type=range] { width: 220px; }
+  #time { min-width: 64px; font-variant-numeric: tabular-nums; }
+  body.rec #ui { display: none; }
+  body.chroma #stage { --bg: #00FF00; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="title" class="hud hidden"></div>
+  <div id="formula" class="hud hidden"></div>
+  <div id="note" class="hud hidden"></div>
+  <div id="card" class="hud"></div>
+  <div id="caption" class="hud"></div>
+</div>
+<div id="ui">
+  <button id="bPlay">⏸ Pausa</button>
+  <button id="bRestart">⏮ Reiniciar</button>
+  <button id="bBg">🟩 Fondo croma</button>
+  <button id="bCam">🎥 Cámara auto: ON</button>
+  <button id="bCap">💬 Subtítulos guion</button>
+  <button id="bHide">🙈 Ocultar UI (H)</button>
+  <input id="slider" type="range" min="0" max="57" step="0.01" value="0">
+  <span id="time">0.0 s</span>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// =====================================================================
+// MOTOR COMÚN (escena 9:16, ejes, vectores, planos, línea de tiempo)
+// =====================================================================
+const DURATION = 57;
+const stage = document.getElementById("stage");
+const params = new URLSearchParams(location.search);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const BG_DARK = new THREE.Color("#0B0F1A"), BG_CHROMA = new THREE.Color("#00FF00");
+scene.background = BG_DARK.clone();
+scene.fog = new THREE.Fog(0x0B0F1A, 26, 60);
+
+const camera = new THREE.PerspectiveCamera(38, 9 / 16, 0.1, 200);
+camera.up.set(0, 0, 1);                       // eje z hacia arriba, como en matemáticas
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 0, 0);
+
+// Luces
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(6, -8, 12); scene.add(key);
+const neon1 = new THREE.PointLight(0x22d3ee, 40, 40); neon1.position.set(-8, 6, 6); scene.add(neon1);
+const neon2 = new THREE.PointLight(0xf472b6, 40, 40); neon2.position.set(8, 6, -4); scene.add(neon2);
+
+// Rejilla del plano z = 0
+const grid = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
+grid.rotation.x = Math.PI / 2; scene.add(grid);
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const COL = { cian: 0x22d3ee, magenta: 0xf472b6, groc: 0xfacc15, verd: 0x4ade80, vermell: 0xf87171,
+  taronja: 0xfb923c, blanc: 0xf8fafc, gris: 0x94a3b8, blau: 0x60a5fa, lila: 0x7c3aed };
+
+function mat(color, opacity = 1, emissive = 0.35) {
+  return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: emissive,
+    roughness: 0.35, metalness: 0.1, transparent: opacity < 1, opacity, side: THREE.DoubleSide,
+    depthWrite: opacity >= 1 });
+}
+
+// Ejes con flecha
+function axis(dir, len, color) {
+  const g = new THREE.Group();
+  const m = new THREE.LineBasicMaterial({ color });
+  const geo = new THREE.BufferGeometry().setFromPoints([dir.clone().multiplyScalar(-len), dir.clone().multiplyScalar(len)]);
+  g.add(new THREE.Line(geo, m));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 16), mat(color, 1, 0.2));
+  cone.position.copy(dir.clone().multiplyScalar(len));
+  cone.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().normalize());
+  g.add(cone);
+  return g;
+}
+const axesGroup = new THREE.Group();
+axesGroup.add(axis(V(1, 0, 0), 5.5, COL.gris), axis(V(0, 1, 0), 5.5, COL.gris), axis(V(0, 0, 1), 4.5, COL.gris));
+scene.add(axesGroup);
+
+// Etiquetas 2D que siguen a un punto 3D
+const labels = [];
+function label(html, color = "#fff") {
+  const el = document.createElement("div");
+  el.className = "hud"; el.style.left = "0"; el.style.right = "auto"; el.style.top = "0";
+  el.style.fontSize = "calc(var(--u) * 3.6)"; el.style.color = color; el.style.transform = "translate(-50%,-50%)";
+  el.style.transition = "opacity .3s"; el.innerHTML = html; stage.appendChild(el);
+  const o = { el, pos: V(0, 0, 0), visible: false }; labels.push(o); return o;
+}
+function updateLabels() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const l of labels) {
+    const p = l.pos.clone().project(camera);
+    l.el.style.left = ((p.x + 1) / 2 * w) + "px";
+    l.el.style.top = ((1 - p.y) / 2 * h) + "px";
+    l.el.style.opacity = (l.visible && p.z < 1) ? 1 : 0;
+  }
+}
+
+// Vector 3D (cilindro + cono) actualizable
+function arrow(color, radius = 0.06) {
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 20), mat(color));
+  const head = new THREE.Mesh(new THREE.ConeGeometry(radius * 2.6, 0.34, 24), mat(color));
+  g.add(shaft, head); scene.add(g);
+  g.userData.set = (from, vec, s = 1) => {
+    const v = vec.clone().multiplyScalar(s); const L = v.length();
+    g.visible = L > 0.02;
+    if (!g.visible) return;
+    const dir = v.clone().normalize();
+    const hl = Math.min(0.34, L * 0.45);
+    shaft.scale.set(1, Math.max(L - hl, 0.001), 1);
+    shaft.position.copy(dir.clone().multiplyScalar((L - hl) / 2));
+    head.scale.set(1, hl / 0.34, 1);
+    head.position.copy(dir.clone().multiplyScalar(L - hl / 2));
+    shaft.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+    head.quaternion.copy(shaft.quaternion);
+    g.position.copy(from);
+  };
+  g.visible = false;
+  return g;
+}
+
+// Barra / recta entre dos puntos
+function bar(color, radius = 0.03, opacity = 1) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 16), mat(color, opacity));
+  scene.add(m); m.visible = false;
+  m.userData.set = (a, b) => {
+    const d = b.clone().sub(a); const L = d.length();
+    m.visible = L > 0.01; if (!m.visible) return;
+    m.scale.set(1, L, 1); m.position.copy(a.clone().add(b).multiplyScalar(0.5));
+    m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+  };
+  return m;
+}
+
+// Plano generado por a y b (paralelogramo s·a + t·b), con malla de líneas
+function planeAB(color, opacity = 0.32) {
+  const g = new THREE.Group();
+  const geo = new THREE.PlaneGeometry(1, 1, 10, 10);
+  const mesh = new THREE.Mesh(geo, mat(color, opacity, 0.5));
+  const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1, 1, 1)),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+  const lines = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.PlaneGeometry(1, 1, 8, 8)),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.25 }));
+  g.add(mesh, wire, lines); scene.add(g); g.visible = false;
+  g.userData.mats = [mesh.material, wire.material, lines.material];
+  g.userData.set = (a, b, sa = 2.5, sb = 2.5, center = V(0, 0, 0)) => {
+    // matriz afín: columnas = 2·sa·a, 2·sb·b, normal
+    const n = a.clone().cross(b).normalize();
+    const m4 = new THREE.Matrix4().makeBasis(a.clone().multiplyScalar(2 * sa), b.clone().multiplyScalar(2 * sb), n);
+    m4.setPosition(center);
+    g.matrixAutoUpdate = false; g.matrix.copy(m4); g.matrixWorldNeedsUpdate = true;
+  };
+  g.userData.opacity = (k) => { const ms = g.userData.mats; ms[0].opacity = opacity * k; ms[1].opacity = 0.9 * k; ms[2].opacity = 0.25 * k; g.visible = k > 0.01; };
+  return g;
+}
+function planeN(color, opacity = 0.32) {
+  const p = planeAB(color, opacity);
+  p.userData.setN = (n, R = 3, center = V(0, 0, 0)) => {
+    n = n.clone().normalize();
+    const aux = Math.abs(n.z) < 0.9 ? V(0, 0, 1) : V(1, 0, 0);
+    const a = n.clone().cross(aux).normalize(); const b = n.clone().cross(a);
+    p.userData.set(a, b, R, R, center);
+  };
+  return p;
+}
+
+// ---------------- Utilidades de tiempo ----------------
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const ramp = (t, a, b) => smooth((t - a) / (b - a));          // 0 -> 1 entre a y b
+const win = (t, a, b, f = 0.35) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b)); // ventana visible
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// Cámara por fotogramas clave (phi = polar desde +z, theta = azimut, r = distancia)
+function camAt(keys, t) {
+  let i = 0; while (i < keys.length - 1 && t > keys[i + 1].t) i++;
+  const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)];
+  const k = B.t === A.t ? 1 : smooth((t - A.t) / (B.t - A.t));
+  return { phi: lerp(A.phi, B.phi, k), theta: lerp(A.theta, B.theta, k), r: lerp(A.r, B.r, k),
+    target: V(lerp(A.tx || 0, B.tx || 0, k), lerp(A.ty || 0, B.ty || 0, k), lerp(A.tz || 0, B.tz || 0, k)) };
+}
+function placeCamera(c) {
+  const ph = THREE.MathUtils.degToRad(c.phi), th = THREE.MathUtils.degToRad(c.theta);
+  camera.position.set(c.target.x + c.r * Math.sin(ph) * Math.cos(th), c.target.y + c.r * Math.sin(ph) * Math.sin(th),
+    c.target.z + c.r * Math.cos(ph));
+  controls.target.copy(c.target); camera.lookAt(c.target);
+}
+
+// ---------------- HUD ----------------
+const elTitle = document.getElementById("title"), elFormula = document.getElementById("formula"),
+  elNote = document.getElementById("note"), elCard = document.getElementById("card"), elCap = document.getElementById("caption");
+const cache = new Map();
+function tex(s) { if (!cache.has(s)) cache.set(s, katex.renderToString(s, { throwOnError: false, displayMode: false })); return cache.get(s); }
+function setHUD(el, cue, kind) {
+  const key = cue ? JSON.stringify(cue) : "";
+  if (el.dataset.key === key) return;
+  el.dataset.key = key;
+  if (!cue) { el.classList.add("hidden"); return; }
+  el.innerHTML = kind === "tex" ? tex(cue.text) : cue.text;
+  el.style.color = cue.color || "#F8FAFC";
+  el.classList.remove("hidden");
+  fit(el); setTimeout(() => fit(el), 400);   // segundo ajuste cuando KaTeX ya tiene las fuentes
+}
+// reduce la letra hasta que el texto quepa en el ancho del 9:16
+function fit(el) {
+  el.style.fontSize = "";
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 6) { fs *= 0.93; el.style.fontSize = fs + "px"; }
+}
+function activeCue(list, t) { return list.find((c) => t >= c.t0 && t < c.t1) || null; }
+
+// =====================================================================
+// ESCENA ESPECÍFICA DEL SHORT
+// =====================================================================
+
+const SC = 1.6;                                    // escala visual
+const P = V(0, 0, 2), FEET = [V(2, 0, 0), V(-1, 2, 0), V(-1, -2, 0)], A_LINE = V(-1, 0, 0);
+const legs = [bar(COL.cian, 0.09), bar(COL.magenta, 0.09), bar(COL.verd, 0.09)];
+const knot = new THREE.Group(); scene.add(knot);
+knot.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), mat(COL.blanc)));
+const phone = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.95, 1.75), mat(0x334155, 1, 0.15)); phone.position.set(0, 0, 1.05); knot.add(phone);
+const screen = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.82, 1.58), mat(COL.cian, 1, 0.7)); screen.position.set(-0.09, 0, 1.05); knot.add(screen);
+const screen2 = screen.clone(); screen2.position.x = 0.09; knot.add(screen2);
+const footBalls = [0, 1, 2].map((i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), mat([COL.cian, COL.magenta, COL.verd][i])); scene.add(m); return m; });
+const weight = arrow(COL.vermell, 0.08);
+const forces = [arrow(COL.cian, 0.05), arrow(COL.magenta, 0.05), arrow(COL.verd, 0.05)];
+const legPlane = planeAB(COL.taronja, 0.3);
+legPlane.userData.set(V(0, 1, 0).multiplyScalar(SC), V(1, 0, 2).normalize().multiplyScalar(SC), 2.6, 1.118, V(-0.5, 0, 1).multiplyScalar(SC));
+const guide = bar(COL.taronja, 0.02, 0.8);
+const lW = label("peso: 12", "#F87171");
+axesGroup.visible = false;
+const S = (v) => v.clone().multiplyScalar(SC);
+const AXIS_DIR = V(0, 1, 0);
+
+function fallAngle(t) {   // vuelco (rad) alrededor de la recta x=-1, z=0
+  const rush = (x) => x * x;
+  if (t < 2.5) return (Math.PI / 3) * rush(clamp01((t - 1.0) / 1.3));
+  if (t >= 43 && t < 45.4) return (Math.PI / 3) * rush(clamp01((t - 43) / 1.6));
+  return 0;
+}
+function update(t) {
+  let k;                                   // 0: pie A normal, 1: pie A alineado
+  if (t < 2.5) k = ramp(t, 0, 1.0);
+  else if (t < 23) k = 0;
+  else if (t < 45.4) k = ramp(t, 23.6, 25.6);
+  else k = 0;
+  const footA = FEET[0].clone().lerp(A_LINE, k);
+  const feet = [footA, FEET[1], FEET[2]];
+  const ang = fallAngle(t);
+  const pivot = V(-1, 0, 0);
+  const apex = P.clone().sub(pivot).applyAxisAngle(AXIS_DIR, ang).add(pivot);
+  const show = !(t >= 2.5 && t < 2.8) && !(t >= 45.4 && t < 45.8);
+  legs.forEach((l, i) => { l.userData.set(S(feet[i]), S(apex)); l.visible = show; footBalls[i].position.copy(S(feet[i])); });
+  knot.position.copy(S(apex)); knot.visible = show;
+  const wOn = t > 6.2 && t < 45.4 ? ramp(t, 6.2, 7.0) : 0;
+  weight.userData.set(S(apex).add(V(0, 0, 3.0)), V(0, 0, -1.0), wOn);
+  lW.pos.copy(S(apex).add(V(0, 1.4, 2.6))); lW.visible = wOn > 0.5;
+  forces.forEach((f, i) => f.userData.set(S(P), S(P.clone().sub(FEET[i]).multiplyScalar(0.7)), ramp(t, 15.4 + i * 0.5, 16.0 + i * 0.5) * (1 - ramp(t, 21, 21.5))));
+  guide.userData.set(S(V(-1, -2.8, 0.02)), S(V(-1, 2.8, 0.02))); guide.visible = t > 22.6 && t < 45.4;
+  legPlane.userData.opacity(ramp(t, 25.8, 27.0) * (1 - ramp(t, 45, 45.4)));
+}
+const CAM = [
+  { t: 0, phi: 72, theta: -60, r: 21.8, tz: 3.5 }, { t: 2.5, phi: 72, theta: -45, r: 21.8, tz: 3.5 },
+  { t: 9, phi: 70, theta: 0, r: 21.8, tz: 3.5 }, { t: 12, phi: 66, theta: 5, r: 21.2, tz: 3.6 },
+  { t: 19, phi: 60, theta: 20, r: 19.7, tz: 3.7 }, { t: 21, phi: 62, theta: 10, r: 20.4, tz: 3.6 },
+  { t: 26, phi: 70, theta: -40, r: 21.8, tz: 3.5 }, { t: 28, phi: 90, theta: -90, r: 21.8, tz: 3.5 },
+  { t: 31, phi: 90, theta: -90, r: 21.8, tz: 3.5 }, { t: 32.6, phi: 70, theta: -55, r: 21.8, tz: 3.5 },
+  { t: 45, phi: 70, theta: -55, r: 21.8, tz: 3.5 }, { t: 57, phi: 66, theta: 15, r: 21.8, tz: 3.5 },
+];
+
+const TITLES = [{"t0": 0.0, "t1": 2.5, "text": "<span style=\"color:#F87171\">El trípode de tu móvil… se CAE</span><br><span style=\"font-size:.8em\">y el álgebra lo sabía</span>", "color": "#F87171"}, {"t0": 2.5, "t1": 9.0, "text": "3 patas = 3 vectores de ℝ³", "color": "#F8FAFC"}, {"t0": 9.0, "t1": 21.0, "text": "Equilibrio = combinación lineal", "color": "#FACC15"}, {"t0": 21.0, "t1": 27.0, "text": "Ahora alineo los pies…", "color": "#FB923C"}, {"t0": 27.0, "t1": 33.0, "text": "Las 3 patas en un mismo PLANO", "color": "#FB923C"}, {"t0": 33.0, "t1": 45.0, "text": "Truco: ¿uno es mezcla de los otros?", "color": "#FACC15"}, {"t0": 45.0, "t1": 50.0, "text": "Grúas, torres, cerchas: misma idea", "color": "#22D3EE"}];
+const FORMULAS = [{"t0": 3.4, "t1": 9.0, "text": "\\color{#22D3EE}\\vec u_1=(-2,0,2)\\ \\ \\color{#F472B6}\\vec u_2=(1,-2,2)\\ \\ \\color{#4ADE80}\\vec u_3=(1,2,2)", "color": "#F8FAFC"}, {"t0": 9.4, "t1": 13.0, "text": "a\\,\\vec u_1+b\\,\\vec u_2+c\\,\\vec u_3=(0,0,12)", "color": "#F8FAFC"}, {"t0": 13.0, "t1": 15.6, "text": "\\begin{gathered}a\\,\\vec u_1+b\\,\\vec u_2+c\\,\\vec u_3=(0,0,12)\\\\ y:\\ b=c\\qquad x:\\ a=b\\qquad z:\\ 6a=12\\end{gathered}", "color": "#F8FAFC"}, {"t0": 15.6, "t1": 21.0, "text": "\\begin{gathered}a\\,\\vec u_1+b\\,\\vec u_2+c\\,\\vec u_3=(0,0,12)\\\\ y:\\ b=c\\qquad x:\\ a=b\\qquad z:\\ 6a=12\\\\ \\color{#FACC15}a=b=c=2\\end{gathered}", "color": "#F8FAFC"}, {"t0": 33.4, "t1": 35.4, "text": "\\vec u_1{}'=(1,0,2)\\quad \\vec u_2=(1,-2,2)\\quad \\vec u_3=(1,2,2)", "color": "#F8FAFC"}, {"t0": 35.4, "t1": 37.5, "text": "\\begin{gathered}\\vec u_1{}'=(1,0,2)\\quad \\vec u_2=(1,-2,2)\\quad \\vec u_3=(1,2,2)\\\\ \\vec u_2+\\vec u_3=(2,0,4)\\end{gathered}", "color": "#F8FAFC"}, {"t0": 37.5, "t1": 39.5, "text": "\\begin{gathered}\\vec u_2+\\vec u_3=(2,0,4)\\\\ \\color{#FACC15}\\tfrac12(2,0,4)=(1,0,2)=\\vec u_1{}'\\end{gathered}", "color": "#F8FAFC"}, {"t0": 39.5, "t1": 45.0, "text": "\\begin{gathered}\\color{#FACC15}\\tfrac12(\\vec u_2+\\vec u_3)=\\vec u_1{}'\\\\ \\color{#F87171}\\text{rango}=2\\Rightarrow(0,0,12)\\notin\\langle\\vec u_1{}',\\vec u_2,\\vec u_3\\rangle\\end{gathered}", "color": "#F8FAFC"}];
+const NOTES = [{"t0": 17.5, "t1": 21.0, "text": "<span style=\"color:#4ADE80\">Son BASE de ℝ³ → aguanta cualquier carga</span>", "color": "#4ADE80"}, {"t0": 41.0, "t1": 45.0, "text": "<span style=\"color:#F87171;font-size:1.3em\">Sistema incompatible → ¡se cae!</span>", "color": "#F87171"}];
+const CARDS = [{"t0": 50.0, "t1": 57.1, "text": "<b class=\"t\">PARA EL EXAMEN</b>¿v ∈ ⟨u₁,u₂,u₃⟩? = ¿tiene solución el sistema?<br><span style=\"color:#22D3EE\">Busca si uno es suma/media de otros</span><br><span style=\"color:#22D3EE\">(en el examen: filas + Gauss)</span><br><b style=\"color:#4ADE80\">3 vectores l.i. en ℝ³ = base</b>"}];
+const VOICE = [{"t0": 0.0, "t1": 2.5, "text": "El trípode de tu móvil… se va a caer. Y el álgebra lo sabía."}, {"t0": 2.5, "t1": 9.0, "text": "Cada pata es un vector de erre tres. Arriba, el peso: doce."}, {"t0": 9.0, "t1": 21.0, "text": "Para aguantar, las patas compensan el peso. En y: b igual a c. En x: a igual a b. Y en z: seis a igual a doce. Valen dos. Son una base: aguantan cualquier carga."}, {"t0": 21.0, "t1": 33.0, "text": "Ahora pon los tres pies en fila. Las tres patas quedan en el mismo plano. De canto, son una lámina."}, {"t0": 33.0, "t1": 45.0, "text": "Truco de cabeza: suma las dos patas de los lados: dos, cero, cuatro. La mitad: uno, cero, dos… ¡es la tercera! Rango dos: el peso no cabe. Sistema incompatible… y se cae."}, {"t0": 45.0, "t1": 57.0, "text": "Grúas, torres, estructuras de barras: la misma idea. Para el examen: ¿un vector está en el generado? Mira si el sistema tiene solución."}];
+// =====================================================================
+
+// ---------------- Bucle, controles y grabación ----------------
+let t = parseFloat(params.get("t") || "0"), playing = params.get("paused") !== "1", autoCam = true, last = performance.now();
+const slider = document.getElementById("slider"), timeEl = document.getElementById("time");
+const bPlay = document.getElementById("bPlay"), bCam = document.getElementById("bCam");
+controls.addEventListener("start", () => { autoCam = false; bCam.textContent = "🎥 Cámara auto: OFF"; });
+bPlay.onclick = () => { playing = !playing; bPlay.textContent = playing ? "⏸ Pausa" : "▶ Play"; };
+document.getElementById("bRestart").onclick = () => { t = 0; playing = true; bPlay.textContent = "⏸ Pausa"; };
+document.getElementById("bBg").onclick = toggleBg;
+bCam.onclick = () => { autoCam = !autoCam; bCam.textContent = "🎥 Cámara auto: " + (autoCam ? "ON" : "OFF"); };
+document.getElementById("bCap").onclick = () => { elCap.style.display = elCap.style.display === "block" ? "none" : "block"; };
+document.getElementById("bHide").onclick = () => document.body.classList.toggle("rec");
+slider.oninput = () => { t = parseFloat(slider.value); };
+function toggleBg() {
+  const chroma = !document.body.classList.contains("chroma");
+  document.body.classList.toggle("chroma", chroma);
+  scene.background = chroma ? BG_CHROMA.clone() : BG_DARK.clone();
+  scene.fog = chroma ? null : new THREE.Fog(0x0B0F1A, 26, 60);
+  grid.visible = !chroma;
+  document.getElementById("bBg").textContent = chroma ? "⬛ Fondo oscuro" : "🟩 Fondo croma";
+}
+if (params.get("bg") === "chroma") toggleBg();
+if (params.get("rec") === "1") document.body.classList.add("rec");
+addEventListener("keydown", (e) => {
+  if (e.code === "Space") { e.preventDefault(); bPlay.click(); }
+  else if (e.key === "r" || e.key === "R") document.getElementById("bRestart").click();
+  else if (e.key === "b" || e.key === "B") toggleBg();
+  else if (e.key === "h" || e.key === "H") document.body.classList.toggle("rec");
+  else if (e.key === "c" || e.key === "C") document.getElementById("bCap").click();
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  stage.style.setProperty("--u", (h / 100) + "px");
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  for (const el of [elTitle, elFormula, elNote]) el.dataset.key = "";   // fuerza re-ajuste
+}
+addEventListener("resize", resize); resize();
+
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { t += dt; if (t > DURATION) t = params.get("loop") === "0" ? DURATION : 0; }
+  slider.value = t.toFixed(2); timeEl.textContent = t.toFixed(1) + " s";
+  update(t);
+  if (autoCam) placeCamera(camAt(CAM, t));
+  controls.enabled = true; controls.update();
+  setHUD(elTitle, activeCue(TITLES, t), "html");
+  setHUD(elFormula, activeCue(FORMULAS, t), "tex");
+  setHUD(elNote, activeCue(NOTES, t), "html");
+  const card = activeCue(CARDS, t);
+  if ((card ? card.text : "") !== elCard.dataset.key) { elCard.dataset.key = card ? card.text : ""; elCard.innerHTML = card ? card.text : ""; }
+  elCard.style.opacity = card ? 1 : 0;
+  const cap = activeCue(VOICE, t); elCap.textContent = cap ? cap.text : "";
+  updateLabels();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.__setTime = (x) => { t = x; playing = false; };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
