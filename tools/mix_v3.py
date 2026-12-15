@@ -29,17 +29,30 @@ def _measure_i(path: Path, af: str = "anull") -> float:
     return float(line.split()[1])
 
 
+def _true_peak(path: Path) -> float:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    line = [l for l in r.stderr.splitlines() if l.strip().startswith("Peak:")][-1]
+    return float(line.split()[1])
+
+
 def loudnorm(src: Path, dst: Path, target: float = -14.0) -> None:
-    """Ganancia + limitador (techo -3,3 dBFS, deja margen para el AAC) iterando hasta -14 LUFS ±0,3."""
-    gain = target - _measure_i(src)
-    lim = "alimiter=limit=0.68:attack=2:release=60:level=false"
+    """Ganancia + limitador iterando hasta -14 LUFS ±0,3 y pico real <= -1,8 dBTP (margen para el AAC)."""
+    limit = 0.68
     for _ in range(4):
-        af = f"volume={gain:.2f}dB,{lim}"
-        err = target - _measure_i(src, af)
-        if abs(err) < 0.3:
+        lim = f"alimiter=limit={limit:.3f}:attack=0.5:release=60:level=false"
+        gain = target - _measure_i(src)
+        for _ in range(4):
+            af = f"volume={gain:.2f}dB,{lim}"
+            err = target - _measure_i(src, af)
+            if abs(err) < 0.3:
+                break
+            gain += err
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", "48000", str(dst)], check=True)
+        tp = _true_peak(dst)
+        if tp <= -1.8:
             break
-        gain += err
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", "48000", str(dst)], check=True)
+        limit *= 10 ** ((-1.8 - tp - 0.2) / 20)
 
 
 def main() -> None:

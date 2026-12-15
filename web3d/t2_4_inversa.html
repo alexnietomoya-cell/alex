@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, orbit, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz, mat } from '/web3d/voz.js';
+
+const V = await initVoz('v3_t2_4_inversa');
+await document.fonts.load('900 80px Inter');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.25, fov: 40, bg: [0x0b0d24, 0x1b1446] });
+floor(scene);
+
+// "foto": lienzo con cielo, sol, montañas y el castor
+const U = 1.6;                                  // 1 unidad matemática = 1,6 m
+const O = new THREE.Vector3(-1.2, 0.35, 0);     // origen de la foto (esquina inferior izquierda)
+const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const g = cv.getContext('2d');
+const sky = g.createLinearGradient(0, 0, 0, 1024); sky.addColorStop(0, '#5ec8ff'); sky.addColorStop(0.65, '#bfe9ff'); sky.addColorStop(0.66, '#5fbf5a'); sky.addColorStop(1, '#2f8a3a');
+g.fillStyle = sky; g.fillRect(0, 0, 1024, 1024);
+g.fillStyle = '#ffd400'; g.beginPath(); g.arc(800, 210, 110, 0, 7); g.fill();
+g.fillStyle = '#7a8fb8'; g.beginPath(); g.moveTo(0, 680); g.lineTo(260, 380); g.lineTo(520, 680); g.fill();
+g.fillStyle = '#93a6cc'; g.beginPath(); g.moveTo(330, 680); g.lineTo(640, 330); g.lineTo(980, 680); g.fill();
+const bvImg = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = '/assets/mascot/rig3d/feliz_o_2.png'; });
+const bh = 640, bw = bh * bvImg.width / bvImg.height; g.drawImage(bvImg, 512 - bw / 2, 1024 - bh - 20, bw, bh);
+g.strokeStyle = '#ffffff'; g.lineWidth = 36; g.strokeRect(18, 18, 988, 988);
+const ptex = new THREE.CanvasTexture(cv); ptex.colorSpace = THREE.SRGBColorSpace; ptex.anisotropy = 8;
+const N = 20;
+const pgeo = new THREE.PlaneGeometry(1, 1, N, N);
+const base = pgeo.attributes.position.array.slice();       // (-0.5..0.5) -> (u,v) = +0.5
+const pmat = new THREE.MeshStandardMaterial({ map: ptex, roughness: 0.6, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: ptex, emissiveIntensity: 0.25 });
+const photo = new THREE.Mesh(pgeo, pmat); photo.castShadow = true; scene.add(photo);
+// rejilla sobre la foto (líneas que se deforman con ella)
+const gridL = [];
+for (let i = 0; i <= 4; i++) { gridL.push({ a: [i / 4, 0], b: [i / 4, 1], t: tube(scene, 0xffffff, 0.008, { glow: 0.4, opacity: 0.55 }) });
+  gridL.push({ a: [0, i / 4], b: [1, i / 4], t: tube(scene, 0xffffff, 0.008, { glow: 0.4, opacity: 0.55 }) }); }
+const ai = arrow(scene, COL.amarillo, { r: 0.05 }), aj = arrow(scene, COL.verde, { r: 0.05 });
+const li = label(scene, 'i', { color: '#ffd400', size: 0.5 }), lj = label(scene, 'j', { color: '#39ff6a', size: 0.5 });
+const ghost = [[0, 0], [1, 0], [1, 1], [0, 1]].map(() => tube(scene, 0xffffff, 0.012, { glow: 0.3, opacity: 0.35 }));
+
+const A = [[2, 1], [1, 1]], I = [[1, 0], [0, 1]], Z = [[2, 1], [2, 1]];
+const mlerp = (P, Q, k) => P.map((r, i) => r.map((x, j) => lerp(x, Q[i][j], k)));
+const T = {
+  estira: w(1, 'estira'), inv1: w(1, 'inversa'), mat: w(2, 'matriz'), inter: w(2, 'intercambia'),
+  signo: w(3, 'signo'), m1: w(3, 'menos', 0), det: w(4, 'divide'), d2: w(4, 'dos', 0), men: w(4, 'menos'), uno: w(4, 'uno', 3), nada: w(4, 'nada'),
+  inv: w(5, 'inversa'), foto: w(5, 'foto'), cero: w(6, 'cero'), desh: w(6, 'deshacer'),
+};
+function M(t) {
+  let m = mlerp(I, A, easeInOut(seg(t, T.estira, T.estira + 0.9)));
+  m = mlerp(m, I, easeOutBack(seg(t, T.foto - 0.2, T.foto + 0.9)));
+  m = mlerp(m, Z, easeInOut(seg(t, T.cero - 0.4, T.cero + 0.5)));
+  m = mlerp(m, I, easeOutBack(seg(t, S(7) - 0.1, S(7) + 0.9)));
+  return m;
+}
+const red = t => clamp(seg(t, T.cero - 0.4, T.cero)) * (1 - seg(t, S(7) - 0.1, S(7) + 0.4));
+const W3 = (m, u, v, z = 0) => new THREE.Vector3(O.x + U * (m[0][0] * u + m[0][1] * v), O.y + U * (m[1][0] * u + m[1][1] * v), z);
+
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+V.set({
+  pregunta: '¿CÓMO SE <em>DESHACE</em>?',
+  castor: [{ a: 0, b: 2.2, expr: 'sorpresa', big: true }, { a: S(6), b: E(6), expr: 'serio', big: true },
+           { a: S(7) - 0.1, b: V.dur - 0.3, expr: 'feliz', big: true }, { a: 2.5, b: S(6) - 0.4, expr: 'neutral' }],
+  cards: [
+    { a: T.mat, b: S(5) - 0.1, html: '', live: (el, t) => {
+        const sw = t >= T.inter + 0.15, sg = t >= T.signo + 0.1;
+        const cells = [[sw ? '1' : '2', sg ? '−1' : '1'], [sg ? '−1' : '1', sw ? '2' : '1']];
+        el.innerHTML = (sw ? '' : 'A = ') + mat(cells, { '0,0': sw ? 'yel' : '', '1,1': sw ? 'yel' : '', '0,1': sg ? 'red' : '', '1,0': sg ? 'red' : '' });
+        el.style.borderColor = t < T.inter ? 'rgba(255,255,255,.16)' : 'rgba(255,212,0,.6)';
+      } },
+    { a: T.inter - 0.05, b: S(3) - 0.05, top: 650, html: '<span class="s">paso 1</span><span class="yel">intercambia la diagonal</span>', sfx: 'whoosh' },
+    { a: T.signo - 0.05, b: S(4) - 0.05, top: 650, html: '<span class="s">paso 2</span><span class="red">cambia el signo</span>', sfx: 'whoosh' },
+    { a: T.det - 0.05, b: S(5) - 0.1, top: 650, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="s">paso 3: ÷ determinante</span>' + R(t, T.d2 - 0.1) + '2·1</span>' + R(t, T.men) + ' − 1·1</span>' + R(t, T.uno) + ' = <span class="yel">1</span></span>'; } },
+    { a: T.inv - 0.05, b: S(6) - 0.1, html: 'A<sup>−1</sup> = ' + mat([['1', '−1'], ['−1', '2']], { '0,1': 'red', '1,0': 'red' }) },
+    { a: T.cero - 0.1, b: S(7) - 0.1, html: '<span class="red">det = 0</span> → sin inversa', sfx: 'impact' },
+  ],
+  tags: [{ a: S(6), b: S(6) + 1.4, text: '⚠ OJO' }],
+  flashes: [{ t: T.foto + 0.3, color: 'rgba(255,212,0,.45)' }, { t: T.cero, color: 'rgba(255,40,70,.5)' }],
+});
+V.sfx(T.estira, 'whoosh', 0.6); V.sfx(T.estira + 0.9, 'pop', 0.6); V.sfx(T.foto + 0.3, 'ding', 0.9); V.sfx(S(7), 'whoosh', 0.5);
+
+window.renderAt = (t) => {
+  const m = M(t);
+  // foto deformada
+  const pos = pgeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const u = base[i * 3] + 0.5, v = base[i * 3 + 1] + 0.5; const p = W3(m, u, v);
+    pos.setXYZ(i, p.x, p.y, p.z);
+  }
+  pos.needsUpdate = true; pgeo.computeVertexNormals(); pgeo.computeBoundingSphere();
+  const r = red(t);
+  pmat.color.setRGB(1, 1 - 0.55 * r, 1 - 0.55 * r);
+  const enter = easeOutBack(seg(t, 0, 0.45));
+  photo.position.set(0, 0, 0); camera.position.multiplyScalar(1);
+  gridL.forEach(L => L.t.set(W3(m, ...L.a, 0.02).add(photo.position), W3(m, ...L.b, 0.02).add(photo.position)));
+  const gs = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  ghost.forEach((gt, i) => gt.set(W3(I, ...gs[i], -0.01), W3(I, ...gs[(i + 1) % 4], -0.01)));
+  const showB = clamp(seg(t, T.estira - 0.3, T.estira));
+  ai.set(W3(m, 0, 0, 0.06).add(photo.position), W3(m, 1, 0, 0.06).add(photo.position), showB);
+  aj.set(W3(m, 0, 0, 0.08).add(photo.position), W3(m, 0, 1, 0.08).add(photo.position), showB);
+  ai.group.visible = aj.group.visible = showB > 0.02;
+  li.sprite.position.copy(W3(m, 1.08, -0.12, 0.3)); lj.sprite.position.copy(W3(m, -0.12, 1.08, 0.3));
+  li.mat.opacity = lj.mat.opacity = showB;
+  // cámara: gira (roll) para poner vertical la diagonal larga de la foto deformada y encuadra su caja girada
+  const xs = [0, m[0][0], m[0][1], m[0][0] + m[0][1]], ys = [0, m[1][0], m[1][1], m[1][0] + m[1][1]];
+  const dgx = m[0][0] + m[0][1], dgy = m[1][0] + m[1][1];
+  const stretch = clamp((Math.hypot(dgx, dgy) - Math.SQRT2) / (Math.hypot(3, 2) - Math.SQRT2));
+  const roll = stretch * (Math.PI / 2 - Math.atan2(dgy, dgx)) * 0.5;
+  const c = Math.cos(roll), sn = Math.sin(roll);
+  const rx = xs.map((x, k) => U * (x * c - ys[k] * sn)), ry = xs.map((x, k) => U * (x * sn + ys[k] * c));
+  const wx = Math.max(...rx) - Math.min(...rx), hy = Math.max(...ry) - Math.min(...ry);
+  const cx = O.x + U * (Math.min(...xs) + Math.max(...xs)) / 2, cy = O.y + U * (Math.min(...ys) + Math.max(...ys)) / 2;
+  const rad = Math.max(6.0, Math.max(wx / 0.41, hy / 0.5) * 1.1) * (1 + 0.6 * (1 - enter));
+  orbit(camera, new THREE.Vector3(cx, cy, 0), { radius: rad, az: 0.38 * Math.sin(t * 0.22), el: 0.1 + 0.04 * Math.sin(t * 0.3) });
+  camera.rotateZ(-roll);
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>

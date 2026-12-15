@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, camState, orbit, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz } from '/web3d/voz.js';
+import { carrito } from '/web3d/models.js';
+
+const V = await initVoz('v3_t5_2_escalar');
+await document.fonts.load('900 80px Inter');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.25, fov: 40, bg: [0x0b0d24, 0x1c1240] });
+floor(scene);
+
+const cart = carrito(); scene.add(cart);
+const K = 0.62;                                   // escala de las flechas (m por unidad)
+const aF = arrow(scene, COL.blanco, { r: 0.06, glow: 0.6 }), aH = arrow(scene, COL.amarillo, { r: 0.06 }), aV = arrow(scene, COL.rojo, { r: 0.05 });
+const aC = arrow(scene, COL.verde, { r: 0.06 });
+const lF = label(scene, 'fuerza (3, 1)', { size: 0.34 }), lC = label(scene, 'camino (1, 0)', { color: '#39ff6a', size: 0.3 });
+const lH = label(scene, 'sirve: 3', { color: '#ffd400', size: 0.36 }), lV = label(scene, 'se pierde', { color: '#ff4d5e', size: 0.32 });
+const dashV = tube(scene, 0xffffff, 0.012, { glow: 0.3, opacity: 0.5 });
+
+// demostración de perpendiculares en el suelo
+const D = new THREE.Vector3(6.5, 0.03, 0.4), KD = 0.75;
+const fl = (x, y, h = 0.03) => new THREE.Vector3(D.x + KD * x, h, D.z - KD * y);
+const aU = arrow(scene, COL.azul, { r: 0.07 }), aW = arrow(scene, COL.morado, { r: 0.07 });
+const lU = label(scene, '(2, 1)', { color: '#4fb4ff', size: 0.42 }), lW = label(scene, '(1, −2)', { color: '#b26bff', size: 0.42 });
+const sq = [0, 1, 2].map(() => tube(scene, 0xffffff, 0.02, { glow: 0.8 }));
+const l90 = label(scene, '90°', { size: 0.6 });
+const gridD = new THREE.GridHelper(6, 6, 0x8a7cff, 0x8a7cff); gridD.material.transparent = true; gridD.material.opacity = 0; gridD.position.set(D.x, 0.015, D.z); scene.add(gridD);
+
+const T = {
+  tir: w(1, 'tirando'), fz: w(2, 'fuerza'), cam: w(2, 'camino'), t1: w(2, 'tres', 1), mas: w(2, 'mas'), t2: w(2, 'tres', 2),
+  parte: w(3, 'parte'), arriba: w(3, 'arriba'), pierde: w(3, 'pierde'),
+  truco: w(4, 'truco'), perp: w(4, 'perpendiculares'), dos: w(4, 'dos', 0), por: w(4, 'por', 0), menos: w(4, 'menos', 1), cero: w(4, 'cero', 1), nov: w(4, 'noventa'),
+  num: w(5, 'numero'), vec: w(5, 'vector'),
+};
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+V.set({
+  pregunta: '¿CUÁNTA FUERZA <em>SIRVE</em>?',
+  castor: [{ a: 0, b: 2.4, expr: 'sorpresa', big: true }, { a: S(5), b: E(5), expr: 'serio', big: true },
+           { a: S(6) - 0.1, b: V.dur - 0.3, expr: 'feliz', big: true }, { a: 2.7, b: S(5) - 0.4, expr: 'neutral' }],
+  cards: [
+    { a: T.fz, b: S(3) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = 'F = <span class="yel">(3, 1)</span>' + R(t, T.cam) + '&nbsp; c = <span class="grn">(1, 0)</span></span>'; } },
+    { a: T.t1 - 0.3, b: S(3) - 0.1, top: 560, sfx: null, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="s">multiplica por parejas y suma</span>' + R(t, T.t1 - 0.3) + '3·1</span>' + R(t, T.mas) + ' + 1·0</span>' + R(t, T.t2) + ' = <span class="yel">3</span></span>'; } },
+    { a: T.truco - 0.1, b: S(5) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = t < T.dos ? '<span class="s">truco de examen</span>producto = 0 → <span class="blu">⟂</span>' :
+          '<span class="blu">(2, 1)</span>·<span style="color:#b26bff">(1, −2)</span>'; } },
+    { a: T.menos - 0.2, b: S(5) - 0.1, top: 560, html: '', live: (el, t) => {
+        el.innerHTML = '2 − 2 = ' + R(t, T.cero) + '<span class="yel">0</span></span>' + R(t, T.nov) + ' → 90°</span>'; } },
+    { a: T.num - 0.2, b: S(6) - 0.1, html: 'u·v = <span class="yel">número</span>, no vector', sfx: 'impact' },
+  ],
+  tags: [{ a: S(5), b: S(5) + 1.4, text: '⚠ OJO' }],
+  flashes: [{ t: T.t2, color: 'rgba(255,212,0,.4)' }, { t: T.nov, color: 'rgba(79,180,255,.45)' }],
+});
+V.sfx(0.1, 'whoosh', 0.6); V.sfx(T.tir, 'whoosh', 0.5); V.sfx(T.parte, 'pop', 0.6); V.sfx(T.arriba, 'pop', 0.6); V.sfx(T.nov, 'ding', 0.9);
+V.sfx(T.dos, 'pop', 0.6); V.sfx(T.por, 'pop', 0.6);
+
+const SIDE = { tgt: [-0.15, 1.0, 0], r: 6.5, az: 0.22, el: 0.16 };
+const CAM = [
+  { tgt: [-1.2, 0.8, 0], r: 6.0, az: 0.7, el: 0.25 },
+  { t: 0.4, dur: 2.2, ...SIDE },
+  { t: T.parte - 0.3, dur: 1.2, tgt: [0.25, 1.15, 0], r: 6.8, az: 0.05, el: 0.12 },
+  { t: T.truco - 0.2, dur: 1.6, tgt: [D.x + 0.85, 0, D.z + 0.55], r: 9.6, az: 0.1, el: 1.35 },
+  { t: S(6) - 0.2, dur: 1.4, ...SIDE, tgt: [0.75, 1.0, 0], r: 6.8, az: -0.12 },
+];
+
+window.renderAt = (t) => {
+  const cs = camState(t, CAM);
+  // carrito: entra rodando y avanza un poco cuando "sirve" la fuerza
+  const cx = lerp(-2.2, 0, easeOut(seg(t, 0, 1.2))) + 0.9 * easeInOut(seg(t, T.pierde - 0.5, T.pierde + 1.6));
+  cart.position.set(cx, 0, 0); cart.rotation.y = 0;
+  const H = new THREE.Vector3(cx - 0.8, 1.15, 0);
+  const follow = (cx - 0) * (1 - clamp(seg(t, T.truco - 0.2, T.truco + 1.4))) * (t < S(6) - 0.2 ? 1 : 1 - easeInOut(seg(t, S(6) - 0.2, S(6) + 1.2)));
+  orbit(camera, new THREE.Vector3(cs.tgt[0] + follow, cs.tgt[1], cs.tgt[2]), { radius: cs.r, az: cs.az + 0.05 * Math.sin(t * 0.4), el: cs.el });
+  const fOn = easeOutBack(seg(t, T.tir - 0.1, T.tir + 0.5));
+  const F = new THREE.Vector3(3 * K, 1 * K, 0);
+  aF.set(H, H.clone().add(F), Math.max(0.001, fOn)); aF.group.visible = fOn > 0.01;
+  lF.sprite.position.copy(H.clone().add(F.clone().multiplyScalar(0.4)).add(new THREE.Vector3(-0.35, 0.55, 0))); lF.mat.opacity = clamp(seg(t, T.fz, T.fz + 0.2));
+  const pOn = easeOut(seg(t, T.parte, T.parte + 0.5)), vOn = easeOut(seg(t, T.arriba - 0.2, T.arriba + 0.3));
+  aH.set(H.clone().add(new THREE.Vector3(0, 0, 0.02)), H.clone().add(new THREE.Vector3(3 * K * pOn, 0, 0.02))); aH.group.visible = pOn > 0.01;
+  aV.set(H.clone().add(new THREE.Vector3(3 * K, 0, 0.03)), H.clone().add(new THREE.Vector3(3 * K, 1 * K * vOn, 0.03))); aV.group.visible = vOn > 0.01;
+  dashV.set(H.clone().add(new THREE.Vector3(3 * K, 0, 0)), H.clone().add(F)); dashV.mesh.visible = pOn > 0.5 && vOn < 0.05;
+  lH.sprite.position.copy(H.clone().add(new THREE.Vector3(1.2 * K, -0.34, 0.5))); lH.mat.opacity = pOn;
+  lV.sprite.position.copy(H.clone().add(new THREE.Vector3(3 * K - 0.35, K + 0.38, 0.2))); lV.mat.opacity = vOn;
+  const cOn = easeOutBack(seg(t, T.cam - 0.1, T.cam + 0.4));
+  const C0 = new THREE.Vector3(cx - 0.8, 0.04, 0.7);
+  aC.set(C0, C0.clone().add(new THREE.Vector3(1 * K * 1.6, 0, 0)), Math.max(0.001, cOn)); aC.group.visible = cOn > 0.01;
+  lC.sprite.position.copy(C0.clone().add(new THREE.Vector3(0.55, 0.32, 0.25))); lC.mat.opacity = cOn;
+  // demo perpendiculares
+  const dOn = clamp(seg(t, T.truco - 0.2, T.truco + 0.8));
+  gridD.material.opacity = 0.35 * dOn;
+  const u1 = easeOutBack(seg(t, T.dos - 0.1, T.dos + 0.4)), w1 = easeOutBack(seg(t, T.por - 0.1, T.por + 0.4));
+  aU.set(fl(0, 0, 0.05), fl(2, 1, 0.05), Math.max(0.001, u1)); aU.group.visible = u1 > 0.01;
+  aW.set(fl(0, 0, 0.05), fl(1, -2, 0.05), Math.max(0.001, w1)); aW.group.visible = w1 > 0.01;
+  lU.sprite.position.copy(fl(2.0, 1.55, 0.3)); lU.mat.opacity = clamp(u1);
+  lW.sprite.position.copy(fl(2.15, -1.6, 0.3)); lW.mat.opacity = clamp(w1);
+  const sOn = easeOut(seg(t, T.nov - 0.3, T.nov + 0.2)), q = 0.3;
+  const a = new THREE.Vector2(2, 1).normalize().multiplyScalar(q), b = new THREE.Vector2(1, -2).normalize().multiplyScalar(q);
+  sq[0].set(fl(a.x, a.y, 0.06), fl(a.x + b.x * sOn, a.y + b.y * sOn, 0.06));
+  sq[1].set(fl(b.x, b.y, 0.06), fl(b.x + a.x * sOn, b.y + a.y * sOn, 0.06));
+  sq.forEach(s => (s.mesh.visible = sOn > 0.01)); sq[2].mesh.visible = false;
+  l90.sprite.position.copy(fl(0.9, -0.15, 0.5)); l90.mat.opacity = sOn;
+  // en el "ojo" las flechas se funden en un número
+  const nOn = clamp(seg(t, T.num - 0.3, T.num + 0.3));
+  aU.group.scale.setScalar(1); [aU, aW].forEach(x => x.mat.opacity = 1 - 0.7 * nOn); aU.mat.transparent = aW.mat.transparent = true;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
