@@ -1,0 +1,138 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz } from '/web3d/voz.js';
+import { taxi, etiqueta } from '/web3d/models.js';
+
+const V = await initVoz('v3_t4_1_taxi');
+await document.fonts.load('900 80px Inter');
+// subtítulos por debajo de la carretera (la gráfica ocupa el centro)
+document.head.insertAdjacentHTML('beforeend', '<style>#subs:not(.side){top:1500px;left:280px;right:40px;font-size:94px}</style>');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.22, fov: 40, bg: [0x0b0d24, 0x1d1240] });
+floor(scene);
+
+// gráfica en el suelo: x = km, y = euros
+const KX = 1.15, KY = 0.55, ROADZ = 0.8;
+const P = (km, eur, h = 0.03) => new THREE.Vector3(km * KX, h, -eur * KY);
+// carretera = eje de los km
+const road = new THREE.Mesh(new THREE.PlaneGeometry(9, 0.95), new THREE.MeshStandardMaterial({ color: 0x23233a, roughness: 0.9 }));
+road.rotation.x = -Math.PI / 2; road.position.set(2.2, 0.006, ROADZ); road.receiveShadow = true; scene.add(road);
+for (let i = 0; i < 12; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.05), new THREE.MeshBasicMaterial({ color: 0xdddddd }));
+  d.rotation.x = -Math.PI / 2; d.position.set(-2 + i * 0.75, 0.009, ROADZ); scene.add(d); }
+const car = taxi(); car.scale.setScalar(0.55); scene.add(car);
+const meter = etiqueta('2 €', { w: 0.8 }); scene.add(meter.mesh);
+
+const ax = arrow(scene, 0xffffff, { r: 0.03, glow: 0.25 }), ay = arrow(scene, 0xffffff, { r: 0.03, glow: 0.25 });
+const lx = label(scene, 'km', { color: '#ffffff', size: 0.55 }), ly = label(scene, 'precio €', { color: '#ffd400', size: 0.55 });
+const ticks = [];
+for (let i = 1; i <= 3; i++) { const a = label(scene, String(i), { size: 0.45 }); a.sprite.position.copy(P(i, -0.55, 0.05)); ticks.push(a); }
+for (let i = 2; i <= 6; i += 2) { const a = label(scene, String(i), { size: 0.45 }); a.sprite.position.copy(P(-0.38, i, 0.05)); ticks.push(a); }
+const bar = tube(scene, COL.amarillo, 0.03, { glow: 0.6 });              // barra de precio que sigue al taxi
+const Lt = tube(scene, COL.amarillo, 0.055, { glow: 0.9 });              // recta del taxi: 2 + km
+const dashes = Array.from({ length: 9 }, () => tube(scene, COL.verde, 0.04, { glow: 1.0, opacity: 1 }));   // lineal: 3·km
+const dot = (col, r = 0.13) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.2 })); scene.add(m); return m; };
+const d0 = dot(COL.rojo, 0.16), d1 = dot(COL.amarillo), d2 = dot(COL.amarillo), dG = dot(COL.rojo, 0.15);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.04, 12, 48), new THREE.MeshStandardMaterial({ color: COL.verde, emissive: COL.verde, emissiveIntensity: 1.6 }));
+ring.rotation.x = -Math.PI / 2; scene.add(ring);
+const lG = label(scene, '¿6 €?', { color: '#ff4d5e', size: 0.55 }), l0 = label(scene, '2 € con 0 km', { color: '#ff4d5e', size: 0.5 });
+const lO = label(scene, '0 → 0', { color: '#39ff6a', size: 0.5 });
+
+const T = {
+  dos: w(1, 'dos'), un: w(1, 'un', 0), kil1: w(1, 'kil'), lin1: w(1, 'lineal'),
+  recta: w(2, 'recta'), pero: w(2, 'pero'),
+  no: w(3, 'no', 0), con: w(3, 'con'), dos3: w(3, 'dos'), cero3: w(3, 'cero', 1), cero4: w(3, 'cero', 2),
+  un4: w(4, 'un'), tres: w(4, 'tres'), dos4: w(4, 'dos'), cuatro: w(4, 'cuatro'), seis: w(4, 'seis'), doble: w(4, 'doble'), precio: w(4, 'precio'),
+  com: w(5, 'comenta'),
+};
+const pz = V.pausas[0];
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+V.set({
+  pregunta: '¿ES <em>LINEAL</em>?',
+  castor: [{ a: 0, b: 2.0, expr: 'sorpresa', big: true }, { a: 2.3, b: S(5) - 0.4, expr: 'neutral' },
+           { a: S(5) - 0.1, b: V.dur - 0.2, expr: 'feliz', big: true }],
+  cards: [
+    { a: T.dos - 0.2, b: S(2) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="yel">2 €</span> al subir' + R(t, T.un) + ' + <span class="yel">1 €</span>/km</span>'; } },
+    { a: T.recta - 0.2, b: pz[1], html: 'precio = <span class="yel">2 + km</span>' },
+    { a: T.dos3 - 0.2, b: S(4) - 0.1, html: '0 km → <span class="red">2 €</span>' },
+    { a: T.cero4 - 0.3, b: S(4) - 0.1, top: 560, html: 'lineal: <span class="grn">0</span> → <span class="grn">0</span>', sfx: 'impact' },
+    { a: T.tres - 0.2, b: T.doble - 0.15, html: '1 km → <span class="yel">3 €</span>' },
+    { a: T.cuatro - 0.2, b: S(5) - 0.1, top: 560, html: '', live: (el, t) => {
+        el.innerHTML = '2 km → <span class="yel">4 €</span>' + R(t, T.seis) + ' ≠ <span class="red">6 €</span></span>'; } },
+    { a: T.doble - 0.1, b: S(5) - 0.1, html: '×2 viaje ≠ ×2 precio', sfx: 'impact' },
+    { a: T.com - 0.3, b: V.dur, html: '<span class="s">¿te la han colado?</span><span class="grn">SÍ</span> o <span class="red">NO</span>' },
+  ],
+  flashes: [{ t: pz[1], color: 'rgba(255,40,70,.5)' }, { t: T.seis, color: 'rgba(255,40,70,.35)' }],
+});
+V.sfx(T.dos, 'pop', 0.7); V.sfx(T.un - 0.1, 'whoosh', 0.5); V.sfx(T.recta, 'whoosh', 0.5);
+V.sfx(T.con, 'whoosh', 0.5); V.sfx(T.dos3, 'pop', 0.8);
+V.sfx(T.un4, 'whoosh', 0.4); V.sfx(T.tres, 'ding', 0.7); V.sfx(T.dos4, 'whoosh', 0.4); V.sfx(T.cuatro, 'ding', 0.7);
+
+// km del taxi en cada instante
+const KM = [[0, 0], [T.un - 0.05, 0], [T.un + 1.1, 1], [S(2) + 0.1, 1], [T.pero + 0.6, 3.0], [T.con - 0.1, 3.0], [T.dos3 - 0.1, 0],
+            [T.un4, 0], [T.un4 + 0.9, 1], [T.dos4, 1], [T.dos4 + 1.0, 2], [S(5) - 0.3, 2], [S(5) + 0.8, 1.0]];
+const kmAt = t => { for (let i = 1; i < KM.length; i++) if (t < KM[i][0]) { const [a, x0] = KM[i - 1], [b, x1] = KM[i]; return lerp(x0, x1, easeInOut(seg(t, a, b))); } return KM[KM.length - 1][1]; };
+const eur = km => 2 + km;
+const fmt = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1).replace('.', ',')) + ' €';
+
+const BV = { tgt: [0.5, 0.55, ROADZ], r: 4.6, az: 0.35, el: 0.33 };
+const OV = { tgt: [1.8, 0, -2.05], r: 14.2, az: 0.0, el: 1.05 };
+const CAM = [
+  { ...BV, tgt: [0.2, 0.55, ROADZ], r: 4.0, az: 0.55 },
+  { t: 0.2, dur: 2.4, ...BV },
+  { t: T.recta - 0.5, dur: 2.0, ...OV },
+  { t: pz[0], dur: 3.4, ...OV, r: 12.8 },
+  { t: T.no - 0.1, dur: 1.2, ...OV },
+  { t: S(5) - 0.2, dur: 1.4, ...BV, tgt: [1.2, 0.8, ROADZ], r: 4.8, az: -0.3 },
+];
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.03 * Math.sin(t * 0.4) });
+  const km = kmAt(t), back = t > T.con - 0.1 && t < T.dos3 - 0.1;
+  car.position.copy(P(km, 0, 0)); car.position.z = ROADZ; car.rotation.y = back ? Math.PI : 0;
+  car.position.y = 0.012 * Math.sin(t * 22) * clamp(Math.abs(kmAt(t + 0.05) - km) * 20);
+  meter.set(fmt(eur(km)));
+  meter.mesh.position.set(car.position.x, 1.05 + 0.03 * Math.sin(t * 3), ROADZ);
+  meter.mesh.quaternion.copy(camera.quaternion);
+  meter.mesh.scale.setScalar(Math.max(1e-3, easeOutBack(seg(t, T.dos - 0.15, T.dos + 0.25))));
+
+  const gOn = clamp(seg(t, T.recta - 0.5, T.recta + 0.5)) * (1 - seg(t, S(5) + 0.2, S(5) + 0.8));
+  const gv = gOn > 0.02;
+  ax.set(P(0, 0), P(3.9, 0)); ay.set(P(0, 0), P(0, 7.0)); ax.group.visible = ay.group.visible = gv;
+  lx.sprite.position.copy(P(3.75, -0.55, 0.3)); ly.sprite.position.copy(P(0.95, 7.0, 0.3));
+  [lx, ly, ...ticks].forEach(l => (l.mat.opacity = gOn));
+  bar.set(P(km, 0, 0.05), P(km, eur(km), 0.05)); bar.mesh.visible = gv;
+  // recta del taxi: se dibuja detrás del taxi en la escena 2
+  const lt = t < S(2) ? 0 : Math.max(0.001, t < T.con ? km : 3.0);
+  Lt.set(P(0, 2, 0.06), P(lt, eur(lt), 0.06)); Lt.mesh.visible = gv && lt > 0.01;
+  // punto rojo en (0, 2)
+  const k0 = easeOutBack(seg(t, T.dos3 - 0.1, T.dos3 + 0.3));
+  d0.position.copy(P(0, 2, 0.12)); d0.scale.setScalar(Math.max(1e-3, k0 * (1 + 0.15 * Math.sin(t * 9)))); d0.visible = gv && k0 > 0.01;
+  l0.sprite.position.copy(P(1.35, 1.1, 0.4)); l0.mat.opacity = clamp(seg(t, T.dos3, T.dos3 + 0.3)) * (1 - seg(t, S(4) - 0.2, S(4) + 0.2)) * gOn;
+  // origen: lineal manda 0 a 0
+  const kr = easeOutBack(seg(t, T.cero4 - 0.2, T.cero4 + 0.3));
+  ring.position.copy(P(0, 0, 0.08)); ring.scale.setScalar(Math.max(1e-3, kr * (1 + 0.12 * Math.sin(t * 7)))); ring.visible = gv && kr > 0.01;
+  lO.sprite.position.copy(P(-0.55, -0.9, 0.4)); lO.mat.opacity = clamp(seg(t, T.cero4, T.cero4 + 0.3)) * (1 - seg(t, S(4) - 0.2, S(4) + 0.2)) * gOn;
+  // puntos (1,3) y (2,4)
+  const k1 = easeOutBack(seg(t, T.tres - 0.1, T.tres + 0.3)), k2 = easeOutBack(seg(t, T.cuatro - 0.1, T.cuatro + 0.3));
+  d1.position.copy(P(1, 3, 0.12)); d1.scale.setScalar(Math.max(1e-3, k1)); d1.visible = gv && k1 > 0.01;
+  d2.position.copy(P(2, 4, 0.12)); d2.scale.setScalar(Math.max(1e-3, k2)); d2.visible = gv && k2 > 0.01;
+  // lo que sería lineal: 3·km (pasa por 0, (1,3) y (2,6)) en verde discontinuo
+  const kd = easeOut(seg(t, T.seis - 0.4, T.seis + 0.6));
+  dashes.forEach((d, i) => { const u0 = i / 9 * 2.2, u1 = u0 + 0.14; const vis = u0 / 2.2 < kd;
+    d.set(P(u0, 3 * u0, 0.07), P(Math.min(u1, 2.2), 3 * Math.min(u1, 2.2), 0.07)); d.mesh.visible = gv && vis; d.mat.opacity = gOn; });
+  const kg = easeOutBack(seg(t, T.seis - 0.05, T.seis + 0.35));
+  dG.position.copy(P(2, 6, 0.12)); dG.scale.setScalar(Math.max(1e-3, kg * (1 + 0.15 * Math.sin(t * 9)))); dG.visible = gv && kg > 0.01;
+  lG.sprite.position.copy(P(2.85, 6.0, 0.4)); lG.mat.opacity = clamp(seg(t, T.seis, T.seis + 0.3)) * gOn;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
