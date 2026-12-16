@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz } from '/web3d/voz.js';
+
+const V = await initVoz('v3_t4_2_nulidad');
+await document.fonts.load('900 80px Inter');
+const { S, E, w } = V;
+const { scene, camera, composer, key } = setup({ bloom: 0.35, fov: 40, bg: [0x0c0f2a, 0x24164a] });
+floor(scene);
+key.position.set(0.3, 12, 0.3);    // sol de mediodía: luz casi vertical
+
+// sol
+const sun = new THREE.Mesh(new THREE.SphereGeometry(0.3, 40, 24), new THREE.MeshStandardMaterial({ color: 0xffd400, emissive: 0xffc400, emissiveIntensity: 2.2 }));
+scene.add(sun);
+const halo = new THREE.Mesh(new THREE.RingGeometry(0.38, 0.52, 48), new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+scene.add(halo);
+
+const O = new THREE.Vector3(0, 0.03, 0);
+const lit = new THREE.Mesh(new THREE.CircleGeometry(3.0, 72), new THREE.MeshStandardMaterial({ color: 0x4a4380, roughness: 0.95, emissive: 0x000000, emissiveIntensity: 0 }));
+lit.rotation.x = -Math.PI / 2; lit.position.y = 0.012; lit.receiveShadow = true; scene.add(lit);
+const vecs = [[1.6, 1.3, 0.6, COL.amarillo], [-1.2, 1.9, 1.0, COL.verde], [0.9, 0.8, -1.5, COL.morado], [-1.5, 1.0, -0.9, COL.naranja]];
+const arrs = vecs.map(([x, y, z, c]) => ({ v: new THREE.Vector3(x, y, z), a: arrow(scene, c, { r: 0.06 }), sh: arrow(scene, 0x111018, { r: 0.05, glow: 0 }),
+  ray: tube(scene, 0xffe680, 0.01, { glow: 0.9, opacity: 0.5 }) }));
+arrs.forEach(o => { o.sh.mat.emissiveIntensity = 0; o.sh.mat.transparent = true; o.sh.mat.opacity = 0.75; o.sh.group.children.forEach(m => (m.castShadow = false)); });
+// ejes
+const axX = tube(scene, 0xffffff, 0.02, { glow: 0.4 }), axZ = tube(scene, 0xffffff, 0.02, { glow: 0.4 }), axY = tube(scene, 0xffffff, 0.02, { glow: 0.4 });
+const lAn = label(scene, 'ancho', { size: 0.42 }), lLa = label(scene, 'largo', { size: 0.42 }), lAl = label(scene, 'altura', { size: 0.42 });
+// respuesta: palo vertical y núcleo
+const stick = arrow(scene, COL.azul, { r: 0.08, glow: 0.8 });
+const dot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 40), new THREE.MeshBasicMaterial({ color: 0xff4d5e, transparent: true }));
+dot.rotation.x = -Math.PI / 2; dot.position.set(0, 0.035, 0); scene.add(dot);
+const kerLine = tube(scene, COL.azul, 0.035, { glow: 1.2, opacity: 0.85 });
+const lKer = label(scene, 'núcleo', { color: '#4fb4ff', size: 0.55 }), lZero = label(scene, 'sombra 0', { color: '#ff4d5e', size: 0.4 });
+const img = new THREE.Mesh(new THREE.RingGeometry(2.7, 3.0, 64), new THREE.MeshStandardMaterial({ color: 0xffd400, emissive: 0xffaa00, emissiveIntensity: 0.4, transparent: true, opacity: 0, depthWrite: false }));
+img.rotation.x = -Math.PI / 2; img.position.y = 0.025; scene.add(img);
+const lImg = label(scene, 'imagen: el suelo', { color: '#ffd400', size: 0.45 });
+
+const T = {
+  aplasta: w(1, 'aplasta'), cero: w(1, 'cero'), ancho: w(2, 'ancho'), largo: w(2, 'largo'), borra: w(2, 'borra'),
+  vert: w(3, 'verticales'), palo: w(3, 'palo'), sombra3: w(3, 'sombra'), nucleo: w(3, 'nucleo'),
+  recta: w(4, 'recta'), nul: w(4, 'nulidad'), suelo: w(4, 'suelo'), rango: w(4, 'rango'), mas: w(4, 'mas'), tres: w(4, 'tres'), dim: w(4, 'dimensiones'),
+  com: w(5, 'comenta'),
+};
+const pz = V.pausas[0];
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+V.set({
+  pregunta: '¿QUÉ FLECHA TIENE<br><em>SOMBRA CERO</em>?',
+  castor: [{ a: 0, b: 2.0, expr: 'sorpresa', big: true }, { a: S(5) - 0.1, b: V.dur - 0.3, expr: 'feliz', big: true }, { a: 2.3, b: S(5) - 0.4, expr: 'neutral' }],
+  cards: [
+    { a: T.ancho - 0.2, b: S(3) - 0.1, top: 430, html: '', live: (el, t) => {
+        el.innerHTML = '(x, y, z) → ' + R(t, T.ancho) + '(x, </span>' + R(t, T.borra) + '<span class="red">0</span></span>' + R(t, T.largo) + ', z)</span>'; } },
+    { a: T.recta - 0.2, b: S(5) - 0.1, top: 430, html: 'núcleo = <span class="blu">recta</span> → nulidad <span class="blu">1</span>' },
+    { a: T.rango - 0.3, b: S(5) - 0.1, top: 560, html: 'imagen = <span class="yel">suelo</span> → rango <span class="yel">2</span>' },
+    { a: T.mas - 0.3, b: S(5) - 0.1, top: 690, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="blu">1</span> + <span class="yel">2</span> = ' + R(t, T.tres) + '3</span>' + R(t, T.dim) + ' <span class="s" style="display:inline">dimensiones</span></span>'; } },
+    { a: T.com - 0.3, b: V.dur, html: '<span class="s">comenta</span>¿lo sacaste?' },
+  ],
+  flashes: [{ t: pz[1], color: 'rgba(79,180,255,.5)' }],
+});
+V.sfx(T.aplasta, 'whoosh', 0.6); V.sfx(T.cero, 'pop', 0.6); V.sfx(T.ancho, 'pop', 0.5); V.sfx(T.largo, 'pop', 0.5); V.sfx(T.borra, 'impact', 0.6);
+V.sfx(T.palo, 'pop', 0.7); V.sfx(T.nucleo, 'ding', 0.8); V.sfx(T.suelo, 'riser', 0.5);
+
+const MAIN = { tgt: [0, 1.25, 0], r: 9.6, az: 0.5, el: 0.42 };
+const CAM = [
+  { tgt: [0, 2.6, 0], r: 6.0, az: 0.2, el: 0.15 },
+  { t: 0.2, dur: 2.2, ...MAIN },
+  { t: pz[0], dur: 3.5, ...MAIN, az: 1.3 },
+  { t: S(3), dur: 1.5, tgt: [0, 1.3, 0], r: 8.2, az: 1.6, el: 0.25 },
+  { t: T.suelo - 0.4, dur: 1.8, tgt: [0, 0.6, 0], r: 10.5, az: 2.0, el: 0.85 },
+  { t: S(5) - 0.3, dur: 1.5, ...MAIN, az: 2.4 },
+];
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.05 * Math.sin(t * 0.4) });
+  sun.position.set(-2.4, 2.7, -2.4); halo.position.copy(sun.position); halo.quaternion.copy(camera.quaternion);
+  halo.scale.setScalar(1 + 0.15 * Math.sin(t * 3));
+  const sq = easeInOut(seg(t, T.aplasta - 0.1, T.aplasta + 0.8));          // aparición de sombras
+  const fade = 1 - 0.75 * clamp(seg(t, T.vert - 0.2, T.vert + 0.4)) * (1 - seg(t, T.suelo - 0.4, T.suelo + 0.3));
+  arrs.forEach((o, i) => {
+    const k = easeOutBack(seg(t, 0.1 + 0.25 * i, 0.6 + 0.25 * i));
+    const ang = 0.25 * Math.sin(t * 0.6 + i);
+    const v = o.v.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+    o.a.set(O, O.clone().addScaledVector(v, clamp(k, 0, 1.1)), Math.max(0.001, clamp(k))); o.a.group.visible = k > 0.01;
+    o.a.mat.transparent = true; o.a.mat.opacity = fade;
+    const s = new THREE.Vector3(v.x, 0, v.z);
+    o.sh.set(new THREE.Vector3(0, 0.04, 0), new THREE.Vector3(s.x * sq, 0.04, s.z * sq), 0.9); o.sh.group.visible = sq > 0.02;
+    o.sh.group.scale.y = 1; o.sh.mat.opacity = 0.8 * fade;
+    o.ray.set(O.clone().add(v), new THREE.Vector3(v.x, 0.04 + v.y * (1 - sq), v.z)); o.ray.mesh.visible = sq > 0.02 && sq < 0.999 || (t > T.aplasta && t < S(3));
+    o.ray.mat.opacity = 0.45 * fade;
+  });
+  // ejes
+  const axOn = clamp(seg(t, T.ancho - 0.3, T.ancho));
+  axX.set(new THREE.Vector3(-2.6, 0.05, 0), new THREE.Vector3(2.6, 0.05, 0)); axZ.set(new THREE.Vector3(0, 0.05, -2.6), new THREE.Vector3(0, 0.05, 2.6));
+  axY.set(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 3.4, 0));
+  [axX, axZ, axY].forEach(a => { a.mesh.visible = axOn > 0.02; a.mat.opacity = axOn * 0.8; a.mat.transparent = true; });
+  axX.mat.emissiveIntensity = 0.4 + 1.5 * Math.max(0, 1 - Math.abs(t - T.ancho - 0.2) * 2);
+  axZ.mat.emissiveIntensity = 0.4 + 1.5 * Math.max(0, 1 - Math.abs(t - T.largo - 0.2) * 2);
+  const red = clamp(seg(t, T.borra, T.borra + 0.3)) * (1 - seg(t, S(3), S(3) + 0.4));
+  axY.mat.color.setHex(red > 0.5 ? COL.rojo : 0xffffff); axY.mat.emissive.setHex(red > 0.5 ? COL.rojo : 0xffffff);
+  lAn.sprite.position.set(2.9, 0.3, 0); lLa.sprite.position.set(0, 0.3, 2.9); lAl.sprite.position.set(1.0, 2.35, 0);
+  lAn.mat.opacity = clamp(seg(t, T.ancho, T.ancho + 0.2)) * (1 - seg(t, S(3), S(3) + 0.4));
+  lLa.mat.opacity = clamp(seg(t, T.largo, T.largo + 0.2)) * (1 - seg(t, S(3), S(3) + 0.4));
+  lAl.mat.opacity = red; lAl.set('altura → 0', '#ff4d5e');
+  // palo vertical (respuesta)
+  const st = easeOutBack(seg(t, T.vert - 0.1, T.vert + 0.5));
+  stick.set(O, new THREE.Vector3(0, 0.03 + 2.6 * clamp(st, 0, 1.1), 0), Math.max(0.001, clamp(st))); stick.group.visible = st > 0.01;
+  const dz = easeOutBack(seg(t, T.sombra3 - 0.1, T.sombra3 + 0.4));
+  dot.scale.setScalar(Math.max(1e-3, dz * (1 + 0.25 * Math.sin(t * 6)))); dot.visible = dz > 0.01;
+  lZero.sprite.position.set(0.9, 0.35, 0.6); lZero.mat.opacity = clamp(dz) * (1 - seg(t, T.suelo - 0.4, T.suelo));
+  const kn = easeOut(seg(t, T.nucleo - 0.2, T.nucleo + 0.6));
+  kerLine.set(new THREE.Vector3(0, -0.5 * kn, 0), new THREE.Vector3(0, 0.03 + 4.0 * kn, 0)); kerLine.mesh.visible = kn > 0.01;
+  lKer.sprite.position.set(-0.85, 1.7, 0.4); lKer.mat.opacity = kn;
+  // imagen = suelo
+  const im = clamp(seg(t, T.suelo - 0.2, T.suelo + 0.6));
+  img.material.opacity = 0.9 * im;  img.scale.setScalar(0.3 + 0.7 * easeOut(im));
+  lImg.sprite.position.set(1.6, 0.3, 2.2); lImg.mat.opacity = im;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
