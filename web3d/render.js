@@ -37,7 +37,7 @@ const srv = http.createServer((req, res) => {
   for (let i = from; i < Math.min(n, to); i++) {
     const f = path.join(outDir, `${String(i).padStart(5, '0')}.jpg`);
     if (fs.existsSync(f)) continue;
-    await p.evaluate(t => window.renderAt(t), i / fps);
+    await p.evaluate(t => window.renderAt(t), i / fps + (+process.env.T_EPS || 0));
     await p.screenshot({ path: f, type: 'jpeg', quality: 93 });
     done++;
   }

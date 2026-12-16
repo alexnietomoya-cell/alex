@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz, mat } from '/web3d/voz.js';
+
+const V = await initVoz('v3_t6_3_potencias');
+await document.fonts.load('900 80px Inter');
+document.head.insertAdjacentHTML('beforeend', '<style>#subs:not(.side){top:1500px;left:280px;right:40px;font-size:94px}</style>');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.25, fov: 40, bg: [0x0a0c24, 0x1a1045] });
+floor(scene); window.__scene = scene; window.__cam = camera; window.__parts = () => ({ fan, v1, v2, gridA, gridB, cell, l1, l2, lBig, lOne });
+
+// A = [[2,1],[0,1]] = P·diag(2,1)·P⁻¹ con P = [[1,1],[0,-1]] (P = P⁻¹).  A^p = [[2^p, 2^p - 1],[0, 1]]
+const Ap = p => { const a = Math.pow(2, p); return [a, a - 1, 0, 1]; };
+const mul = (M, x, y) => [M[0] * x + M[1] * y, M[2] * x + M[3] * y];
+const P3 = (x, y, h = 0.03) => new THREE.Vector3(x, h, -y);
+
+// rejilla: líneas a·B1 + b·B2 (B = base estándar o base propia), transformadas por A^p
+const N = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5];
+const gridA = N.map(() => tube(scene, 0x8f86ff, 0.012, { glow: 0.6, opacity: 0.9 }));
+const gridB = N.map(() => tube(scene, 0x8f86ff, 0.012, { glow: 0.6, opacity: 0.9 }));
+const cellGeo = new THREE.BufferGeometry(); cellGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(18), 3));
+const cell = new THREE.Mesh(cellGeo, new THREE.MeshBasicMaterial({ color: COL.amarillo, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }));
+scene.add(cell);
+// abanico de flechas: 8 direcciones; las propias son 0° (v1 = (1,0)) y 135° (v2 = (-1,1) ∝ (1,-1))
+const DIRS = Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 8; return [Math.cos(a), Math.sin(a)]; });
+const fan = DIRS.map((d, k) => arrow(scene, k === 0 ? COL.amarillo : k === 6 ? COL.verde : COL.azul, { r: 0.035, glow: 0.7 }));
+const v1 = arrow(scene, COL.amarillo, { r: 0.05, glow: 1.0 }), v2 = arrow(scene, COL.verde, { r: 0.05, glow: 1.0 });
+const l1 = label(scene, '×2', { color: '#ffd400', size: 0.5 }), l2 = label(scene, '×1', { color: '#39ff6a', size: 0.5 });
+const lBig = label(scene, '2¹⁰⁰ → ∞', { color: '#ffd400', size: 0.55 }), lOne = label(scene, '1¹⁰⁰ = 1', { color: '#39ff6a', size: 0.5 });
+
+const T = {
+  mult: w(1, 'multiplicar'), cien: w(1, 'cien'), imp: w(1, 'imposible'), con: w(1, 'con'), tres: w(1, 'tres'),
+  paso1: w(2, 'paso'), vect: w(2, 'vectores'), dir: w(2, 'direcciones'), estira: w(2, 'estira'),
+  paso2: w(3, 'paso'), base3: w(3, 'base'), diag: w(3, 'diagonal'), d2: w(3, 'dos', 1), d1: w(3, 'uno'), ceros: w(3, 'ceros'),
+  elev: w(4, 'elevada'), dos4: w(4, 'dos'), uno4: w(4, 'uno', 0), es1: w(4, 'uno', 1),
+  paso3: w(5, 'paso'), vuelve: w(5, 'vuelve'), A5: w(5, 'a', 2), P1: w(5, 'p', 1), D: w(5, 'd', 1), inv: w(5, 'inversa'),
+  ojo: w(6, 'ojo'), diagz: w(6, 'diagonalizable'), guarda: w(7, 'guardalo'),
+};
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+const sup = n => `A<sup style="font-size:.6em">${n}</sup>`;
+V.set({
+  pregunta: '<em>A¹⁰⁰</em> EN 3 PASOS',
+  castor: [{ a: 0, b: 1.7, expr: 'sorpresa', big: true }, { a: 2.0, b: S(6) - 0.4, expr: 'neutral' },
+           { a: S(6) - 0.15, b: E(6), expr: 'sorpresa', big: true }, { a: S(7) - 0.1, b: V.dur - 0.2, expr: 'feliz', big: true }],
+  cards: [
+    { a: T.mult + 0.3, b: T.con - 0.1, html: '', live: (el, t) => {
+        const n = Math.min(100, Math.max(1, Math.floor(1 + 99 * Math.pow(seg(t, T.mult + 0.6, T.imp), 2))));
+        el.innerHTML = t < T.imp ? 'A · A · A · … = ' + sup(n) : '<span class="red">' + sup(100) + ' = ¿?</span>'; } },
+    { a: T.tres - 0.2, b: S(2) - 0.1, html: '<span class="yel">1</span> · <span class="yel">2</span> · <span class="yel">3</span> pasos' },
+    { a: T.paso1 - 0.1, b: S(3) - 0.1, html: '<span class="s">paso 1</span>vectores <span class="yel">propios</span>' },
+    { a: T.paso2 - 0.1, b: S(4) - 0.1, html: '', live: (el, t) => {
+        const z = R(t, T.ceros) + '0</span>';
+        el.innerHTML = '<span class="s">paso 2 · en esa base</span>D = ' + mat([[R(t, T.d2) + '<span class="yel">2</span></span>', z], [z, R(t, T.d1) + '<span class="grn">1</span></span>']]); } },
+    { a: T.elev - 0.1, b: S(5) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = 'D¹⁰⁰ = ' + mat([[R(t, T.dos4) + '<span class="yel">2¹⁰⁰</span></span>', '0'], ['0', R(t, T.uno4) + '<span class="grn">1¹⁰⁰</span></span>']]); } },
+    { a: T.es1 - 0.2, b: S(5) - 0.1, top: 700, html: '1¹⁰⁰ = <span class="grn">1</span>' },
+    { a: T.paso3 - 0.1, b: S(6) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="s">paso 3 · vuelve a la base</span>' + R(t, T.A5) + 'A¹⁰⁰ = </span>' + R(t, T.P1) + '<span class="blu">P</span></span>' +
+          R(t, T.D) + ' · <span class="yel">D¹⁰⁰</span></span>' + R(t, T.inv) + ' · <span class="blu">P⁻¹</span></span>'; } },
+    { a: T.ojo - 0.1, b: S(7) - 0.1, html: '<span class="s">⚠ ojo</span>solo si es<br><span class="yel">diagonalizable</span>', sfx: 'impact' },
+    { a: T.guarda - 0.2, b: V.dur, html: '<span class="s">para el examen</span>A¹⁰⁰ = <span class="blu">P</span> <span class="yel">D¹⁰⁰</span> <span class="blu">P⁻¹</span>' },
+  ],
+  flashes: [{ t: T.imp, color: 'rgba(255,40,70,.5)' }, { t: T.ojo, color: 'rgba(255,180,40,.35)' }],
+});
+V.sfx(T.imp, 'impact', 0.8); V.sfx(T.con, 'whoosh', 0.5); V.sfx(T.tres, 'pop', 0.7); V.sfx(T.estira, 'ding', 0.7);
+V.sfx(T.base3, 'whoosh', 0.5); V.sfx(T.d2, 'pop', 0.6); V.sfx(T.d1, 'pop', 0.6); V.sfx(T.ceros, 'pop', 0.6);
+V.sfx(T.dos4, 'whoosh', 0.6); V.sfx(T.es1, 'ding', 0.7); V.sfx(T.P1, 'pop', 0.5); V.sfx(T.D, 'pop', 0.5); V.sfx(T.inv, 'ding', 0.7);
+
+// potencia p(t) aplicada a todo
+const pAt = t => {
+  if (t < T.con) { const u = Math.max(0, t - (T.mult + 0.6)) / 0.42; const k = Math.floor(u), f = u - k; return Math.min(6, k + easeOut(clamp(f / 0.6))) ; }
+  if (t < S(2)) return 6 * (1 - easeInOut(seg(t, T.con, T.con + 0.7)));
+  if (t < S(3)) { const u = seg(t, T.vect, S(3) - 0.2); return 0.5 - 0.5 * Math.cos(u * Math.PI * 4); }      // A sube y baja dos veces
+  if (t < S(4)) { const u = seg(t, T.ceros + 0.1, S(4) - 0.1); return 0.5 - 0.5 * Math.cos(u * Math.PI * 2); }
+  if (t < S(5)) return 6 * easeInOut(seg(t, T.dos4 - 0.1, T.dos4 + 1.6));
+  if (t < S(6)) return 6 * (1 - easeInOut(seg(t, S(5), T.vuelve + 0.5)));
+  return 0;
+};
+// base de la rejilla: 0 = estándar, 1 = base propia (v1 = (1,0), v2' = (-1,1))
+const gAt = t => clamp(seg(t, T.base3 - 0.3, T.base3 + 0.8)) * (1 - seg(t, T.vuelve - 0.2, T.vuelve + 0.8));
+
+const OV = { tgt: [0, 0, -0.55], r: 9.4, az: 0.0, el: 1.12 };
+const CAM = [
+  { tgt: [0, 0, 0.2], r: 6.5, az: -0.5, el: 0.75 },
+  { t: 0.1, dur: 4.0, tgt: [0.6, 0, 0.2], r: 11.5, az: -0.2, el: 0.95 },
+  { t: T.con, dur: 1.2, ...OV },
+  { t: T.dos4 - 0.2, dur: 2.2, ...OV, tgt: [0.7, 0, -0.55], r: 10.2, az: 0.15, el: 1.0 },
+  { t: S(5), dur: 1.2, ...OV },
+  { t: S(6) - 0.2, dur: 1.4, ...OV, az: 0.35, el: 0.85, r: 9.4 },
+];
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.03 * Math.sin(t * 0.4) });
+  const p = pAt(t), M = Ap(p), g = gAt(t);
+  const B1 = [1, 0], B2 = [lerp(0, -1, g), 1];
+  const pt = (a, b) => { const x = a * B1[0] + b * B2[0], y = a * B1[1] + b * B2[1]; const r = mul(M, x, y); return P3(r[0], r[1], 0.02); };
+  N.forEach((n, i) => { gridA[i].set(pt(n, -1.5), pt(n, 1.5)); gridB[i].set(pt(-1.5, n), pt(1.5, n));
+    const axis = n === 0; [gridA[i], gridB[i]].forEach(G => { G.mat.opacity = axis ? 1 : 0.55; G.mat.emissiveIntensity = axis ? 1.2 : 0.5; }); });
+  const c = [pt(0, 0), pt(1, 0), pt(1, 1), pt(0, 0), pt(1, 1), pt(0, 1)], arr = cellGeo.attributes.position.array;
+  c.forEach((v, i) => { arr[i * 3] = v.x; arr[i * 3 + 1] = 0.015; arr[i * 3 + 2] = v.z; }); cellGeo.attributes.position.needsUpdate = true;
+
+  // abanico (escena 2): las propias se quedan en su recta
+  const fOn = clamp(seg(t, T.vect - 0.3, T.vect + 0.3)) * (1 - seg(t, S(3) - 0.2, S(3) + 0.2));
+  fan.forEach((a, k) => { const d = mul(M, DIRS[k][0] * 1.2, DIRS[k][1] * 1.2); const sc = easeOutBack(seg(t, T.vect - 0.3 + k * 0.04, T.vect + 0.2 + k * 0.04));
+    a.set(P3(0, 0, 0.06), P3(d[0] * sc, d[1] * sc, 0.06)); a.group.visible = fOn > 0.02 && sc > 0.02;
+    const eig = k === 0 || k === 6; a.mat.emissiveIntensity = eig ? 0.7 + 1.2 * clamp(seg(t, T.dir, T.dir + 0.4)) : 0.7 * (1 - 0.7 * clamp(seg(t, T.dir, T.dir + 0.4))); });
+  // vectores propios (escenas 3 a 5)
+  const vOn = clamp(seg(t, S(3) - 0.3, S(3) + 0.2)) * (1 - seg(t, S(6) - 0.3, S(6)));
+  const a1 = mul(M, 1, 0), a2 = mul(M, -1, 1);
+  v1.set(P3(0, 0, 0.08), P3(a1[0], a1[1], 0.08)); v2.set(P3(0, 0, 0.08), P3(a2[0], a2[1], 0.08));
+  v1.group.visible = v2.group.visible = vOn > 0.02;
+  const lab = clamp(seg(t, T.estira - 0.1, T.estira + 0.3)) * (1 - seg(t, S(3) - 0.2, S(3) + 0.2)) + vOn * (t < S(4) ? 1 : 0);
+  l1.sprite.position.copy(P3(1.4, 0.38, 0.4)); l1.mat.opacity = clamp(lab) * (t < T.elev ? 1 : 0);
+  l2.sprite.position.copy(P3(-1.25, 1.2, 0.4)); l2.mat.opacity = clamp(lab) * (t < T.elev ? 1 : 0);
+  const big = clamp(seg(t, T.dos4, T.dos4 + 0.4)) * (1 - seg(t, S(5), S(5) + 0.4));
+  lBig.sprite.position.copy(P3(1.15, 0.45, 0.5)); lBig.mat.opacity = big;
+  lOne.sprite.position.copy(P3(-0.45, 1.45, 0.5)); lOne.mat.opacity = clamp(seg(t, T.uno4, T.uno4 + 0.4)) * (1 - seg(t, S(5), S(5) + 0.4));
+  V.update(t);
+  if (window.__hide) window.__hide(); 
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
