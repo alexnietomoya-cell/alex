@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz, mat } from '/web3d/voz.js';
+import { taza, cruasan, etiqueta } from '/web3d/models.js';
+
+const V = await initVoz('v3_t2_3_solucion');
+await document.fonts.load('900 80px Inter');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.22, fov: 40, bg: [0x0b0d24, 0x1d1240] });
+floor(scene);
+
+// barra de cafetería con dos bandejas
+const BAR = new THREE.Vector3(-4.2, 0, 1.6), TOP = 1.05;
+const wood = new THREE.MeshPhysicalMaterial({ color: 0x8a5a33, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+const bar = new THREE.Mesh(new THREE.BoxGeometry(2.3, TOP, 2.6), wood); bar.position.set(BAR.x, TOP / 2, BAR.z); bar.castShadow = bar.receiveShadow = true; scene.add(bar);
+const trayM = new THREE.MeshStandardMaterial({ color: 0x2b2f45, roughness: 0.5 });
+const trays = [0.62, -0.62].map(dz => { const t = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.04, 1.0), trayM); t.position.set(BAR.x, TOP + 0.02, BAR.z + dz); t.receiveShadow = true; scene.add(t); return t; });
+const items = [];
+const put = (obj, x, z, s) => { obj.scale.setScalar(s); obj.position.set(x, TOP + 0.04, z); scene.add(obj); items.push(obj); return obj; };
+// bandeja 1: 1 café + 1 cruasán ; bandeja 2: 2 + 2
+const L1 = [put(taza(), BAR.x - 0.35, BAR.z + 0.62, 0.55), put(cruasan(), BAR.x + 0.35, BAR.z + 0.62, 0.6)];
+const L2 = [put(taza(), BAR.x - 0.62, BAR.z - 0.62, 0.5), put(taza(), BAR.x - 0.2, BAR.z - 0.5, 0.5), put(cruasan(), BAR.x + 0.25, BAR.z - 0.72, 0.52), put(cruasan(), BAR.x + 0.62, BAR.z - 0.5, 0.52)];
+const r1 = etiqueta('3 €', { w: 0.62 }), r2 = etiqueta('7 €', { bg: '#ff8a1f', w: 0.62 }), r3 = etiqueta('6 €', { bg: '#39ff6a', w: 0.62 });
+[r1, r2, r3].forEach(r => scene.add(r.mesh));
+
+// gráfica de precios (café, cruasán)
+const P = (x, y, h = 0.02) => new THREE.Vector3(x, h, -y);
+const ax = arrow(scene, 0xffffff, { r: 0.03, glow: 0.25 }), ay = arrow(scene, 0xffffff, { r: 0.03, glow: 0.25 });
+const lx = label(scene, 'café €', { color: '#ffd400', size: 0.6 }), ly = label(scene, 'cruasán €', { color: '#39ff6a', size: 0.6 });
+const ticks = [];
+for (let i = 1; i <= 4; i++) { const a = label(scene, String(i), { size: 0.5 }); a.sprite.position.copy(P(i, -0.45, 0.05)); ticks.push(a); }
+for (let i = 1; i <= 3; i++) { const a = label(scene, String(i), { size: 0.5 }); a.sprite.position.copy(P(-0.45, i, 0.05)); ticks.push(a); }
+const La = tube(scene, COL.amarillo, 0.05, { glow: 0.8 }), Lb = tube(scene, COL.naranja, 0.05, { glow: 0.8 });
+const gap = [0, 1, 2, 3, 4].map(() => tube(scene, COL.rojo, 0.018, { glow: 1.0 }));
+const lNo = label(scene, 'nunca se cortan', { color: '#ff4d5e', size: 0.5 });
+const lInf = label(scene, '∞ soluciones', { color: '#39ff6a', size: 0.6 });
+
+const T = {
+  tres: w(1, 'tres'), dos: w(1, 'dos', 0), siete: w(1, 'siete'), tiene: w(1, 'tiene'),
+  no: w(3, 'no', 0), doble: w(3, 'doble'), seis: w(3, 'seis'), siete3: w(3, 'siete'),
+  rangos: w(4, 'rangos'), r1: w(4, 'uno'), prec: w(4, 'precios'), r2: w(4, 'dos'), coinc: w(4, 'coinciden'),
+  coinc5: w(5, 'coinciden'), inc: w(5, 'incognitas'), inf: w(5, 'infinitas'), com: w(6, 'comenta'),
+};
+const pz = V.pausas[0];
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+V.set({
+  pregunta: '¿TIENE <em>SOLUCIÓN</em>?',
+  castor: [{ a: 0, b: 2.0, expr: 'sorpresa', big: true }, { a: S(5) - 0.1, b: E(5), expr: 'sorpresa', big: true },
+           { a: S(6) - 0.1, b: V.dur - 0.3, expr: 'feliz', big: true }, { a: 2.3, b: S(5) - 0.4, expr: 'neutral' }],
+  cards: [
+    { a: T.tres - 0.3, b: S(3) - 0.1, html: '<span class="yel">café</span> + <span class="grn">cruasán</span> = 3 €' },
+    { a: T.siete - 0.3, b: S(3) - 0.1, top: 560, html: '2 <span class="yel">café</span> + 2 <span class="grn">cruasán</span> = <span style="color:#ff8a1f">7 €</span>' },
+    { a: T.doble - 0.2, b: S(4) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = '×2 → ' + R(t, T.seis) + '<span class="grn">6 €</span></span>' + R(t, T.siete3) + ' ≠ <span class="red">7 €</span></span>'; } },
+    { a: T.rangos - 0.2, b: S(5) - 0.1, html: mat([['1', '1'], ['2', '2']]) + '<span class="s" style="display:inline"> rango </span><span class="yel">1</span>' },
+    { a: T.prec - 0.2, b: S(5) - 0.1, top: 610, html: '', live: (el, t) => {
+        el.innerHTML = mat([['1', '1', '<span class="yel">3</span>'], ['2', '2', '<span style="color:#ff8a1f">7</span>']]) + '<span class="s" style="display:inline"> rango </span><span class="red">2</span>'; } },
+    { a: T.coinc - 0.1, b: S(5) - 0.1, top: 1110, html: '1 ≠ 2 → <span class="red">sin solución</span>', sfx: 'impact' },
+    { a: T.inf - 0.2, b: S(6) - 0.1, html: 'rangos iguales &lt; incógnitas<br>→ <span class="grn">infinitas</span>' },
+    { a: T.com - 0.3, b: V.dur, html: '<span class="s">comenta</span><span class="grn">SÍ</span> o <span class="red">NO</span>' },
+  ],
+  flashes: [{ t: pz[1], color: 'rgba(255,40,70,.5)' }, { t: T.inf, color: 'rgba(57,255,106,.4)' }],
+});
+V.sfx(T.tres, 'pop', 0.7); V.sfx(T.siete, 'pop', 0.7); V.sfx(T.seis, 'ding', 0.7); V.sfx(T.inf, 'ding', 0.9); V.sfx(T.no, 'whoosh', 0.5);
+
+const BV = { tgt: [BAR.x + 0.12, TOP + 0.45, BAR.z - 0.1], r: 5.0, az: 0.08, el: 0.62 };
+const OV = { tgt: [2.15, 0, -1.95], r: 14.0, az: 0.1, el: 1.0 };
+const CAM = [
+  { ...BV, r: 4.2, az: -0.25 },
+  { t: 0.2, dur: 2.2, ...BV },
+  { t: pz[0], dur: 3.4, ...BV, az: -0.3, r: 4.6 },
+  { t: T.rangos - 0.4, dur: 1.8, ...OV },
+  { t: S(6) - 0.2, dur: 1.4, ...BV, az: 0.3 },
+];
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.04 * Math.sin(t * 0.4) });
+  // objetos: caen al principio (bandeja 1 primero, bandeja 2 al decir "dos")
+  L1.forEach((o, i) => { const k = easeOutBack(seg(t, -0.15 + 0.1 * i, 0.35 + 0.1 * i)); o.position.y = TOP + 0.04 + (1 - k) * 0.8; o.visible = k > 0.001; });
+  L2.forEach((o, i) => { const k = easeOutBack(seg(t, T.dos - 0.2 + 0.12 * i, T.dos + 0.25 + 0.12 * i)); o.position.y = TOP + 0.04 + (1 - k) * 0.8; o.visible = k > 0.001; });
+  const tg = (r, obj, z, a, extra = 0) => { r.mesh.position.set(BAR.x + 0.78 + extra, TOP + 0.5 + 0.03 * Math.sin(t * 3 + z), BAR.z + z); r.mesh.quaternion.copy(camera.quaternion);
+    const k = easeOutBack(seg(t, a, a + 0.4)); r.mesh.scale.setScalar(Math.max(1e-3, k)); };
+  tg(r1, null, 0.62, T.tres - 0.1); tg(r2, null, -0.62, T.siete - 0.1);
+  tg(r3, null, -0.62, T.seis - 0.1, -1.25); r3.mesh.visible = t >= T.seis - 0.1 && t < S(4);
+  
+  // gráfica
+  const gOn = clamp(seg(t, T.rangos - 0.3, T.rangos + 0.6)) * (1 - seg(t, S(6) - 0.3, S(6) + 0.3));
+  ax.set(P(0, 0), P(4.6, 0)); ay.set(P(0, 0), P(0, 3.9)); ax.group.visible = ay.group.visible = gOn > 0.02;
+  lx.sprite.position.copy(P(4.0, 0.45, 0.3)); ly.sprite.position.copy(P(0.9, 4.0, 0.3));
+  [lx, ly, ...ticks].forEach(l => (l.mat.opacity = gOn));
+  const la = easeOut(seg(t, T.rangos + 0.1, T.rangos + 1.0)), lb = easeOut(seg(t, T.r1 + 0.2, T.r1 + 1.1));
+  const k5 = easeInOut(seg(t, T.coinc5 - 0.2, T.coinc5 + 0.9));     // la 2ª recta (2x+2y=7 -> 3,5) baja hasta coincidir (6 -> 3)
+  const c = lerp(3.5, 3.0, k5);
+  const A1 = P(-0.3, 3.3), B1 = P(3.3, -0.3), A2 = P(-0.3, c + 0.3), B2 = P(c + 0.3, -0.3);
+  La.set(A1, A1.clone().lerp(B1, la)); Lb.set(A2.clone().add(new THREE.Vector3(0, 0.01, 0)), A2.clone().lerp(B2, lb).add(new THREE.Vector3(0, 0.01, 0)));
+  La.mesh.visible = la > 0.01 && gOn > 0.02; Lb.mesh.visible = lb > 0.01 && gOn > 0.02;
+  const inf = easeOut(seg(t, T.inf - 0.2, T.inf + 0.4));
+  La.mat.color.setHex(inf > 0.5 ? COL.verde : COL.amarillo); La.mat.emissive.setHex(inf > 0.5 ? COL.verde : COL.amarillo);
+  Lb.mat.color.setHex(inf > 0.5 ? COL.verde : COL.naranja); Lb.mat.emissive.setHex(inf > 0.5 ? COL.verde : COL.naranja);
+  La.mat.emissiveIntensity = Lb.mat.emissiveIntensity = 0.8 + 1.4 * inf * (0.6 + 0.4 * Math.sin(t * 8));
+  // marcas de "hueco" entre paralelas
+  const gp = clamp(seg(t, T.coinc - 0.4, T.coinc)) * (1 - k5);
+  gap.forEach((g, i) => { const u = 0.4 + i * 0.6; const p1 = P(u, 3 - u, 0.04), p2 = P(u + 0.25 * (c - 3) * 2, 3 - u + 0.25 * (c - 3) * 2, 0.04);
+    g.set(p1, p2); g.mesh.visible = gp > 0.05 && gOn > 0.02; g.mat.opacity = gp; g.mat.transparent = true; });
+  lNo.sprite.position.copy(P(3.3, 1.25, 0.4)); lNo.mat.opacity = clamp(seg(t, T.coinc - 0.3, T.coinc + 0.2)) * (1 - k5) * gOn;
+  lInf.sprite.position.copy(P(2.4, 1.8, 0.4)); lInf.mat.opacity = inf * gOn;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>

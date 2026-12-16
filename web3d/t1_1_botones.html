@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+<style>
+.btn { display: inline-flex; align-items: center; justify-content: center; width: 120px; height: 120px; border-radius: 50%; margin: 0 16px;
+  font-size: 78px; color: #1b1033; box-shadow: inset 0 -10px 0 rgba(0,0,0,.25), 0 8px 20px rgba(0,0,0,.4); text-shadow: none; transition: none; }
+.bA { background: #ffd400; } .bB { background: #39ff6a; } .bC { background: #4fb4ff; }
+.press { transform: translateY(8px) scale(.94); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 0 40px rgba(255,255,255,.9); }
+.off { filter: grayscale(1) brightness(.5); }
+</style>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz } from '/web3d/voz.js';
+import { dron } from '/web3d/models.js';
+
+const V = await initVoz('v3_t1_1_botones');
+await document.fonts.load('900 80px Inter');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.28, fov: 40, bg: [0x0a0d26, 0x1a1648] });
+floor(scene);
+
+const K = 1.7;
+const P0 = new THREE.Vector3(-1.4, 0.9, 0);
+const vA = new THREE.Vector3(K, 0, 0), vB = new THREE.Vector3(0, K, 0), vC = new THREE.Vector3(K, K, 0);
+const d = dron(); d.scale.setScalar(0.85); scene.add(d);
+const aA = arrow(scene, COL.amarillo, { r: 0.06 }), aB = arrow(scene, COL.verde, { r: 0.06 }), aC = arrow(scene, COL.azul, { r: 0.06 });
+const aB2 = arrow(scene, COL.verde, { r: 0.05, glow: 0.9 }), aMB = arrow(scene, COL.verde, { r: 0.05, glow: 0.9 });
+const lA = label(scene, 'A', { color: '#ffd400', size: 0.55 }), lB = label(scene, 'B', { color: '#39ff6a', size: 0.55 }), lC = label(scene, 'C', { color: '#4fb4ff', size: 0.55 });
+const lMB = label(scene, '−B', { color: '#39ff6a', size: 0.5 });
+// plano generado (todo lo alcanzable)
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.8), new THREE.MeshStandardMaterial({ color: 0x6b5cff, emissive: 0x3a2bd0, emissiveIntensity: 0.5, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+plane.position.set(P0.x + 0.85, P0.y + 0.85, -0.02); plane.scale.set(1, 1, 1); scene.add(plane);
+const pgrid = new THREE.GridHelper(4.6, 10, 0xbfb3ff, 0xbfb3ff); pgrid.rotation.x = Math.PI / 2; pgrid.position.copy(plane.position); pgrid.scale.set(1, 1, 3.8 / 4.6); pgrid.material.transparent = true; pgrid.material.opacity = 0; scene.add(pgrid);
+// estela del dron
+const trail = Array.from({ length: 24 }, () => tube(scene, 0xffffff, 0.015, { glow: 0.8, opacity: 0.5 }));
+const hist = [];
+
+const T = {
+  bot: w(1, 'botones'), sobra: w(1, 'sobra'), A: w(2, 'avanza', 0), B: w(2, 'sube', 0), C: w(2, 'avanza', 1), piensa: w(2, 'piensalo'),
+  elC: w(3, 'c', 0), mas: w(3, 'mas'), pulsar: w(3, 'pulsar'), sitio: w(3, 'sitio'),
+  pero: w(4, 'pero'), trampa: w(4, 'trampa'), quitar: w(4, 'quitar'), menos: w(4, 'menos'), dos: w(4, 'dos'), todo: w(4, 'todo'),
+  tres: w(5, 'tres'), dep: w(5, 'dependientes'), base: w(5, 'base'), com: w(6, 'comenta'),
+};
+const back = (t, a, b) => easeInOut(seg(t, a, a + 0.8)) * (1 - easeInOut(seg(t, b, b + 0.7)));
+function dronePos(t) {
+  const p = P0.clone();
+  p.addScaledVector(vA, back(t, T.A, w(2, 'boton', 1) - 0.4));
+  p.addScaledVector(vB, back(t, T.B, w(2, 'boton', 2) - 0.4));
+  p.addScaledVector(vC, back(t, T.C, T.piensa + 0.3));
+  // respuesta: A y luego B
+  const a1 = easeInOut(seg(t, T.pulsar, T.pulsar + 0.8)), b1 = easeInOut(seg(t, T.pulsar + 0.9, T.pulsar + 1.7)), r1 = easeInOut(seg(t, S(4) - 0.2, S(4) + 0.6));
+  p.addScaledVector(vA, a1 * (1 - r1)); p.addScaledVector(vB, b1 * (1 - r1));
+  p.y += 0.06 * Math.sin(t * 3.1);
+  return p;
+}
+const btn = (k, t, press, off) => `<span class="btn b${k}${press ? ' press' : ''}${off ? ' off' : ''}">${k}</span>`;
+V.set({
+  pregunta: '¿QUÉ BOTÓN <em>SOBRA</em>?',
+  castor: [{ a: 0, b: 2.0, expr: 'sorpresa', big: true }, { a: T.pero - 0.1, b: T.quitar + 0.6, expr: 'sorpresa', big: true },
+           { a: S(6) - 0.1, b: V.dur - 0.3, expr: 'feliz', big: true }, { a: 2.3, b: T.pero - 0.4, expr: 'neutral' }, { a: T.quitar + 0.9, b: S(6) - 0.4, expr: 'neutral' }],
+  cards: [
+    { a: T.bot - 0.2, b: S(3) - 0.1, html: '', sfx: 'pop', live: (el, t) => {
+        const on = (a, b) => t >= a && t < a + 0.5;
+        el.innerHTML = btn('A', t, on(T.A, 0)) + btn('B', t, on(T.B, 0)) + btn('C', t, on(T.C, 0)); el.style.top = '420px'; } },
+    { a: T.elC - 0.05, b: S(4) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = t < T.mas ? btn('C', t, false, false) + ' <span class="red">sobra</span>' : '<span class="blu">C</span> = <span class="yel">A</span> + <span class="grn">B</span>'; } },
+    { a: T.menos - 0.1, b: S(5) - 0.1, html: '<span class="yel">A</span> = <span class="blu">C</span> − <span class="grn">B</span>' },
+    { a: T.todo - 0.1, b: S(5) - 0.1, top: 560, html: 'con 2 → <span class="yel">todo el plano</span>' },
+    { a: T.dep - 0.3, b: S(6) - 0.1, html: '3 vectores en un plano<br><span class="red">→ dependientes</span>' },
+    { a: T.base - 0.1, b: S(6) - 0.1, top: 610, html: 'base = <span class="yel">2</span> vectores' },
+    { a: T.com - 0.4, b: V.dur, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="s">comenta</span>' + btn('A', t, (t * 2 % 3) < 1) + btn('B', t, (t * 2 % 3) >= 1 && (t * 2 % 3) < 2) + btn('C', t, (t * 2 % 3) >= 2); } },
+  ],
+  tags: [{ a: T.pero - 0.1, b: T.quitar + 0.4, text: '⚠ TRAMPA' }],
+  flashes: [{ t: V.pausas[0][1], color: 'rgba(255,212,0,.5)' }, { t: T.mas, color: 'rgba(79,180,255,.4)' }],
+});
+V.sfx(0.05, 'whoosh', 0.5); V.sfx(T.A, 'pop', 0.8); V.sfx(T.B, 'pop', 0.8); V.sfx(T.C, 'pop', 0.8);
+V.sfx(T.pulsar, 'whoosh', 0.5); V.sfx(T.pulsar + 0.9, 'whoosh', 0.5); V.sfx(T.pulsar + 1.75, 'ding', 0.8); V.sfx(T.menos, 'whoosh', 0.5); V.sfx(T.todo, 'riser', 0.5);
+
+const FR = { tgt: [P0.x + 0.75, P0.y + 0.75, 0], r: 7.6, az: 0.16, el: 0.1 };
+const CAM = [
+  { tgt: [P0.x + 0.1, P0.y + 0.2, 0], r: 4.4, az: 0.55, el: 0.18 },
+  { t: 0.3, dur: 2.0, ...FR },
+  { t: V.pausas[0][0], dur: 3.4, ...FR, r: 7.6, az: -0.3 },
+  { t: S(3), dur: 1.2, ...FR },
+  { t: T.todo - 0.3, dur: 1.6, ...FR, r: 8.6, az: 0.5, el: 0.25 },
+  { t: S(6), dur: 1.5, ...FR, az: 0.05 },
+];
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.04 * Math.sin(t * 0.5) });
+  const p = dronePos(t);
+  const ent = easeOut(seg(t, 0, 1.0));
+  d.position.copy(p).add(new THREE.Vector3(-1.2 * (1 - ent), 0.6 * (1 - ent), 0));
+  d.rotation.set(0.12 * Math.sin(t * 1.3), 0.4 * Math.sin(t * 0.4), 0.08 * Math.sin(t * 2.1));
+  d.userData.spin(t);
+  // estela
+  hist.push(d.position.clone()); while (hist.length > 26) hist.shift();
+  trail.forEach((tb, i) => { const a = hist[hist.length - 2 - i], b = hist[hist.length - 1 - i];
+    if (a && b && a.distanceTo(b) > 0.004) { tb.set(a, b); tb.mesh.visible = true; tb.mat.opacity = 0.5 * (1 - i / trail.length); } else tb.mesh.visible = false; });
+  // flechas A, B, C desde el origen (aparecen al pulsar cada botón)
+  const oA = easeOutBack(seg(t, T.A, T.A + 0.5)), oB = easeOutBack(seg(t, T.B, T.B + 0.5)), oC = easeOutBack(seg(t, T.C, T.C + 0.5));
+  const dimC = 1 - 0.7 * clamp(seg(t, T.base, T.base + 0.3));
+  aA.set(P0, P0.clone().addScaledVector(vA, clamp(oA, 0, 1.1)), Math.max(0.001, clamp(oA))); aA.group.visible = oA > 0.01;
+  aB.set(P0, P0.clone().addScaledVector(vB, clamp(oB, 0, 1.1)), Math.max(0.001, clamp(oB))); aB.group.visible = oB > 0.01;
+  aC.set(P0, P0.clone().addScaledVector(vC, clamp(oC, 0, 1.1)), Math.max(0.001, clamp(oC))); aC.group.visible = oC > 0.01;
+  aC.mat.opacity = dimC; aC.mat.transparent = true;
+  aC.mat.emissiveIntensity = 0.55 + 1.5 * Math.max(0, 1 - Math.abs(t - T.elC - 0.3) * 2) + 1.5 * Math.max(0, 1 - Math.abs(t - T.pulsar - 1.75) * 2);
+  aA.mat.emissiveIntensity = 0.55 + 1.5 * Math.max(0, 1 - Math.abs(t - T.quitar - 0.3) * 2);
+  lA.sprite.position.copy(P0.clone().addScaledVector(vA, 1.12).add(new THREE.Vector3(0.1, -0.3, 0.2))); lA.mat.opacity = clamp(oA);
+  lB.sprite.position.copy(P0.clone().addScaledVector(vB, 1.08).add(new THREE.Vector3(-0.35, 0, 0.2))); lB.mat.opacity = clamp(oB);
+  lC.sprite.position.copy(P0.clone().addScaledVector(vC, 1.08).add(new THREE.Vector3(0.25, 0.2, 0.2))); lC.mat.opacity = clamp(oC) * dimC;
+  // A + B encadenadas (respuesta)
+  const ch = easeOut(seg(t, T.mas, T.mas + 0.6)) * (1 - seg(t, S(4) + 0.6, S(4) + 1.0));
+  aB2.set(P0.clone().add(vA).add(new THREE.Vector3(0, 0, 0.03)), P0.clone().add(vA).addScaledVector(vB, ch).add(new THREE.Vector3(0, 0, 0.03)), Math.max(0.001, ch));
+  aB2.group.visible = ch > 0.01;
+  // C − B (trampa)
+  const mb = easeOut(seg(t, T.menos, T.menos + 0.6)) * (1 - seg(t, S(5) - 0.3, S(5)));
+  aMB.set(P0.clone().add(vC).add(new THREE.Vector3(0, 0, 0.03)), P0.clone().add(vC).addScaledVector(vB, -mb).add(new THREE.Vector3(0, 0, 0.03)), Math.max(0.001, mb));
+  aMB.group.visible = mb > 0.01; lMB.sprite.position.copy(P0.clone().add(vC).addScaledVector(vB, -0.5).add(new THREE.Vector3(0.45, 0, 0.2))); lMB.mat.opacity = mb;
+  // plano
+  const pl = clamp(seg(t, T.todo - 0.1, T.todo + 0.8));
+  plane.material.opacity = 0.1 * pl; pgrid.material.opacity = 0.32 * pl;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
