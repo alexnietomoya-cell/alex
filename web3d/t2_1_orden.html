@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, arrow, tube, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz } from '/web3d/voz.js';
+
+const V = await initVoz('v3_t2_1_orden');
+await document.fonts.load('900 80px Inter');
+document.head.insertAdjacentHTML('beforeend', '<style>#subs:not(.side){top:1500px;left:280px;right:40px;font-size:94px}</style>');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.22, fov: 40, bg: [0x0b0d24, 0x1d1240] });
+floor(scene);
+
+// ---------- pies: calcetín y zapato ----------
+const phys = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.3, ...o });
+const skin = phys(0xf0c09a), sockM = phys(0xf4f4f8, { roughness: 0.8, clearcoat: 0 }), stripeM = phys(0x39c0ff), shoeM = phys(0xe8323f, { roughness: 0.3, clearcoat: 0.9 }), soleM = phys(0xffffff);
+const footShape = (r, len, m) => { const g = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 8, 20), m); g.rotation.z = Math.PI / 2; g.position.set(0.2, r, 0); g.castShadow = true; return g; };
+function pie(x, wrong) {
+  const g = new THREE.Group(); g.position.set(x, 0, 0); scene.add(g);
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.17, 1.5, 24), skin); leg.position.y = 1.0; leg.castShadow = true; g.add(leg, footShape(0.19, 0.5, skin));
+  const mkSock = (r, short) => { const s = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.95, 0.75, 24), sockM); c.position.y = 0.55; c.castShadow = true;
+    const band = new THREE.Mesh(new THREE.TorusGeometry(r + 0.005, 0.03, 8, 32), stripeM); band.rotation.x = Math.PI / 2; band.position.y = 0.8;
+    const band2 = band.clone(); band2.position.y = 0.7; const ft = footShape(r, short ? 0.22 : 0.52, sockM); if (short) ft.position.x = 0.02; s.add(c, ft, band, band2); return s; };
+  const mkShoe = r => { const s = new THREE.Group(); const f = footShape(r, 0.56, shoeM); const sole = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.07, r * 2.1), soleM); sole.position.set(0.2, 0.035, 0);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.95, r, 0.3, 24), shoeM); col.position.y = 0.3; f.castShadow = col.castShadow = true; s.add(f, sole, col); return s; };
+  const sock = mkSock(wrong ? 0.31 : 0.215, wrong), shoe = mkShoe(wrong ? 0.245 : 0.27);
+  g.add(sock, shoe); return { g, sock, shoe };
+}
+const FX = -9;
+const L = pie(FX - 1.05, false), Rw = pie(FX + 0.95, true);
+const lBien = label(scene, 'BIEN', { color: '#39ff6a', size: 0.42 }), lMal = label(scene, '¿¿MAL??', { color: '#ff4d5e', size: 0.42 });
+
+// ---------- paneles: A gira 90°, B estira ×2 a lo ancho ----------
+const OA = new THREE.Vector3(-1.0, 0, -1.3), OB = new THREE.Vector3(-1.0, 0, 1.25);
+const at = (O, x, y, h = 0.05) => new THREE.Vector3(O.x + x, h, O.z - y);
+const axes = [OA, OB].map(O => { const ax = tube(scene, 0xffffff, 0.015, { glow: 0.3 }), ay = tube(scene, 0xffffff, 0.015, { glow: 0.3 });
+  ax.set(at(O, -0.4, 0, 0.02), at(O, 2.4, 0, 0.02)); ay.set(at(O, 0, -0.4, 0.02), at(O, 0, 2.4, 0.02)); return [ax, ay]; });
+const arA = arrow(scene, COL.amarillo, { r: 0.06, glow: 0.9 }), arB = arrow(scene, COL.verde, { r: 0.06, glow: 0.9 });
+const sqB = [0, 1, 2, 3].map(() => tube(scene, COL.azul, 0.022, { glow: 0.9 }));
+const sqA = [0, 1, 2, 3].map(() => tube(scene, COL.azul, 0.022, { glow: 0.9 }));
+const tA = label(scene, 'A', { color: '#ffffff', size: 0.5 }), tB = label(scene, 'B', { color: '#ffffff', size: 0.5 });
+const mA = label(scene, 'mide 2', { color: '#ffd400', size: 0.62 }), mB = label(scene, 'mide 1', { color: '#39ff6a', size: 0.62 });
+
+const T = {
+  calc: w(1, 'calcetines'), zap: w(1, 'zapatos'), da: w(1, 'da'), orden: w(1, 'orden'), con: w(1, 'con'), A1: w(1, 'a', 0),
+  gira: w(2, 'gira'), grados: w(2, 'grados'), estira: w(2, 'estira'), ancho: w(2, 'ancho'),
+  no: w(3, 'no'), est3: w(3, 'estira', 0), gira3: w(3, 'gira', 0), dos: w(3, 'dos'), gira3b: w(3, 'gira', 1), est3b: w(3, 'estira', 1), uno: w(3, 'uno'),
+  prod: w(4, 'producto'), conm: w(4, 'conmutativo'), importa: w(4, 'importa'), como: w(4, 'como'),
+  acert: w(5, 'acertaste'), com: w(5, 'comenta'),
+};
+const pz = V.pausas[0];
+V.set({
+  pregunta: '¿IMPORTA EL <em>ORDEN</em>?',
+  castor: [{ a: 0, b: 1.4, expr: 'sorpresa', big: true }, { a: 1.7, b: S(3) - 0.4, expr: 'neutral' },
+           { a: S(3) - 0.15, b: T.est3 - 0.1, expr: 'sorpresa', big: true }, { a: T.est3 + 0.2, b: S(5) - 0.4, expr: 'neutral' },
+           { a: S(5) - 0.1, b: V.dur - 0.2, expr: 'feliz', big: true }],
+  cards: [
+    { a: T.A1 - 0.2, b: S(2) - 0.1, html: '¿ <span class="yel">A</span>·<span class="grn">B</span> = <span class="grn">B</span>·<span class="yel">A</span> ?' },
+    { a: T.gira - 0.15, b: pz[1], html: '<span class="yel">A</span>: gira 90°' },
+    { a: T.estira - 0.15, b: pz[1], top: 560, html: '<span class="grn">B</span>: estira ×2 ↔' },
+    { a: T.conm - 0.2, b: S(5) - 0.1, html: '<span class="yel">A</span>·<span class="grn">B</span> <span class="red">≠</span> <span class="grn">B</span>·<span class="yel">A</span>', sfx: 'impact' },
+    { a: T.com - 0.3, b: V.dur, html: '<span class="s">¿acertaste?</span><span class="grn">SÍ</span> o <span class="red">NO</span>' },
+  ],
+  flashes: [{ t: pz[1], color: 'rgba(255,40,70,.5)' }],
+});
+V.sfx(T.calc, 'whoosh', 0.5); V.sfx(T.zap, 'pop', 0.6); V.sfx(T.da, 'whoosh', 0.5); V.sfx(T.orden, 'pop', 0.6); V.sfx(T.con, 'whoosh', 0.5);
+V.sfx(T.gira, 'whoosh', 0.5); V.sfx(T.estira, 'whoosh', 0.5);
+V.sfx(T.est3, 'whoosh', 0.4); V.sfx(T.gira3, 'whoosh', 0.4); V.sfx(T.dos, 'ding', 0.8); V.sfx(T.gira3b, 'whoosh', 0.4); V.sfx(T.est3b, 'whoosh', 0.4); V.sfx(T.uno, 'ding', 0.8);
+V.sfx(T.como, 'whoosh', 0.5);
+
+const FEET = { tgt: [FX + 0.15, 1.15, 0], r: 8.6, az: 0.0, el: 0.2 };
+const OV = { tgt: [-0.1, 0, -0.8], r: 14.4, az: 0.0, el: 1.1 };
+const CAM = [
+  { ...FEET, r: 7.4, az: -0.3 },
+  { t: 0.2, dur: 2.6, ...FEET },
+  { t: T.con - 0.2, dur: 1.6, ...OV },
+  { t: pz[0], dur: 3.4, ...OV, r: 13.8 },
+  { t: S(3) - 0.2, dur: 1.0, ...OV },
+  { t: T.como - 0.5, dur: 1.2, ...FEET, az: 0.2 },
+  { t: S(5) + 0.4, dur: 1.4, ...FEET, az: -0.2, r: 9.0 },
+];
+const rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+const square = (sq, O, sx) => { const c = [[0, 0], [sx, 0], [sx, 1], [0, 1]].map(p => at(O, p[0], p[1], 0.03)); sq.forEach((s, i) => s.set(c[i], c[(i + 1) % 4])); };
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.03 * Math.sin(t * 0.4) });
+  // pies: izquierdo bien (calcetín y luego zapato); derecho al revés (zapato y luego calcetín)
+  const drop = (o, a) => { const k = easeOut(seg(t, a, a + 0.45)); o.position.y = (1 - k) * 1.6; o.visible = k > 0.001; };
+  drop(L.sock, T.calc - 0.2); drop(L.shoe, T.zap - 0.2);
+  drop(Rw.shoe, T.da - 0.2); drop(Rw.sock, T.orden - 0.25);
+  lBien.sprite.position.set(FX - 0.85, 2.15, 0.2); lBien.mat.opacity = clamp(seg(t, T.zap + 0.2, T.zap + 0.5));
+  lMal.sprite.position.set(FX + 0.95, 2.15, 0.2); lMal.mat.opacity = clamp(seg(t, T.orden + 0.2, T.orden + 0.5));
+
+  // paneles
+  const pOn = clamp(seg(t, T.con, T.con + 0.8)) * (1 - seg(t, T.como - 0.5, T.como + 0.3));
+  axes.flat().forEach(a => { a.mesh.visible = pOn > 0.02; a.mat.opacity = pOn; a.mat.transparent = true; });
+  let va = [1, 0], vb = [1, 0], sxA = 0, sxB = 0;
+  if (t < pz[1]) {
+    // escena 2: A gira y vuelve; B estira (con su cuadrado) y vuelve
+    const ga = easeInOut(seg(t, T.gira, T.gira + 0.6)) * (1 - easeInOut(seg(t, T.estira - 0.3, T.estira + 0.1)));
+    va = rot([1, 0], ga * Math.PI / 2);
+    const sb = easeInOut(seg(t, T.estira + 0.1, T.estira + 0.7)) * (1 - easeInOut(seg(t, pz[0] - 0.2, pz[0] + 0.3)));
+    vb = [1 + sb, 0]; sxB = (1 + sb) * clamp(seg(t, T.estira - 0.2, T.estira + 0.1)) * (1 - seg(t, pz[0], pz[0] + 0.3));
+  } else {
+    // escena 3 arriba: estira y luego gira -> (0, 2)
+    const s1 = easeInOut(seg(t, T.est3, T.est3 + 0.55)), r1 = easeInOut(seg(t, T.gira3, T.gira3 + 0.6));
+    va = rot([1 + s1, 0], r1 * Math.PI / 2);
+    // abajo: gira y luego estira -> (0, 1); el cuadrado se estira pero la flecha no cambia
+    const r2 = easeInOut(seg(t, T.gira3b, T.gira3b + 0.6)), s2 = easeInOut(seg(t, T.est3b, T.est3b + 0.6));
+    vb = rot([1, 0], r2 * Math.PI / 2); vb = [vb[0] * (1 + s2), vb[1]];
+    sxB = t > T.est3b - 0.2 ? 1 + s2 : 0;
+  }
+  arA.set(at(OA, 0, 0, 0.08), at(OA, va[0], va[1], 0.08)); arB.set(at(OB, 0, 0, 0.08), at(OB, vb[0], vb[1], 0.08));
+  arA.group.visible = arB.group.visible = pOn > 0.02;
+  square(sqB, OB, Math.max(0.001, sxB)); sqB.forEach(s => (s.mesh.visible = pOn > 0.02 && sxB > 0.01));
+  square(sqA, OA, 1); sqA.forEach(s => (s.mesh.visible = false));
+  const s3 = t >= pz[1];
+  tA.set(s3 ? 'estira → gira' : 'A: gira', '#ffd400'); tB.set(s3 ? 'gira → estira' : 'B: estira', '#39ff6a');
+  tA.sprite.position.copy(at(OA, 1.25, -0.55, 0.3)); tB.sprite.position.copy(at(OB, 1.25, -0.55, 0.3));
+  tA.mat.opacity = tB.mat.opacity = pOn;
+  mA.sprite.position.copy(at(OA, 0.95, 1.65, 0.4)); mA.mat.opacity = clamp(seg(t, T.dos - 0.1, T.dos + 0.25)) * pOn;
+  mB.sprite.position.copy(at(OB, 2.7, 0.55, 0.4)); mB.mat.opacity = clamp(seg(t, T.uno - 0.1, T.uno + 0.25)) * pOn;
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>
