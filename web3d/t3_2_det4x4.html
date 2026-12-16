@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/web3d/node_modules/three/build/three.module.js","three/addons/":"/web3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { setup, floor, label, camKeys, COL, easeInOut, easeOut, easeOutBack, seg, lerp, clamp } from '/web3d/lib.js';
+import { initVoz } from '/web3d/voz.js';
+
+const V = await initVoz('v3_t3_2_det4x4');
+await document.fonts.load('900 80px Inter');
+document.head.insertAdjacentHTML('beforeend', '<style>#subs:not(.side){top:1500px;left:280px;right:40px;font-size:94px}' +
+  '#timer{position:absolute;top:250px;right:70px;font-size:76px;font-weight:900;color:#ffd400;font-family:Inter;text-shadow:0 6px 0 rgba(0,0,0,.55)}</style>');
+document.body.insertAdjacentHTML('beforeend', '<div id="timer"></div>');
+const timerEl = document.getElementById('timer');
+const { S, E, w } = V;
+const { scene, camera, composer } = setup({ bloom: 0.22, fov: 40, bg: [0x0a0c24, 0x1d1040] });
+floor(scene);
+
+// A = L·U ; Gauss sin intercambios: F2-2F1, F3-F1, F3-F2, F4-F2 -> U triangular con diagonal 1,2,3,1 (det 6)
+const A0 = [[1, 2, 0, 1], [2, 6, 1, 5], [1, 4, 4, 5], [0, 2, 1, 4]];
+const OPS = [[1, 0, 2], [2, 0, 1], [2, 1, 1], [3, 1, 1]];   // fila destino, fila origen, factor
+const states = [A0.map(r => [...r])];
+for (const [d, o, k] of OPS) { const M = states[states.length - 1].map(r => [...r]); M[d] = M[d].map((v, j) => v - k * M[o][j]); states.push(M); }
+
+const SP = 1.0, X = j => (j - 1.5) * SP, Z = i => (i - 1.5) * SP;
+const tileGeo = new THREE.BoxGeometry(0.86, 1, 0.86); tileGeo.translate(0, 0.5, 0);
+const tiles = [], labs = [];
+for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+  const m = new THREE.MeshPhysicalMaterial({ color: 0x5b4bd6, roughness: 0.3, clearcoat: 0.8, emissive: 0x000000 });
+  const b = new THREE.Mesh(tileGeo, m); b.castShadow = b.receiveShadow = true; scene.add(b); tiles.push(b);
+  labs.push(label(scene, '0', { size: 0.62 }));
+}
+const ghosts = [0, 1, 2, 3].map(() => label(scene, '', { color: '#ff8a1f', size: 0.5 }));
+
+const T = {
+  det: w(1, 'determinante'), cuatro: w(1, 'cuatro'), dieci: w(1, 'dieciseis'), veinte: w(1, 'veinte'),
+  truco: w(2, 'truco'), ceros: w(2, 'ceros'), debajo: w(2, 'debajo'), diag: w(2, 'diagonal'), gauss: w(2, 'gauss'), esc: w(2, 'escalera'),
+  restar: w(3, 'restar'), mult: w(3, 'multiplo'), otra: w(3, 'otra'), nocambia: w(3, 'no'),
+  triang: w(4, 'triangular'), multi: w(4, 'multiplica'), u1: w(4, 'uno', 0), d2: w(4, 'dos'), t3: w(4, 'tres'), u4: w(4, 'uno', 1), seis: w(4, 'seis'),
+  ojo: w(5, 'ojo'), inter: w(5, 'intercambias'), signo: w(5, 'signo'), guarda: w(6, 'guardalo'),
+};
+const OPT = [T.restar, T.mult, T.otra + 0.15, T.otra + 0.75];      // inicio de cada operación (0,55 s de vuelo)
+const FLY = 0.55;
+const stateAt = t => { let k = 0; OPT.forEach(a => { if (t >= a + FLY) k++; }); return k; };
+const R = (t, a) => `<span style="opacity:${clamp(seg(t, a, a + 0.15))}">`;
+const OPN = ['F2 − 2·F1', 'F3 − F1', 'F3 − F2', 'F4 − F2'];
+V.set({
+  pregunta: 'DET <em>4×4</em> EN 20 s',
+  castor: [{ a: 0, b: 1.8, expr: 'sorpresa', big: true }, { a: 2.1, b: S(5) - 0.4, expr: 'neutral' },
+           { a: S(5) - 0.15, b: E(5), expr: 'sorpresa', big: true }, { a: S(6) - 0.1, b: V.dur - 0.2, expr: 'feliz', big: true }],
+  cards: [
+    { a: T.dieci - 0.2, b: S(2) - 0.1, html: '<span class="yel">16</span> números' },
+    { a: T.ceros - 0.2, b: S(3) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="red">0</span> debajo de la ' + R(t, T.diag) + '<span class="yel">diagonal</span></span>'; } },
+    { a: T.restar - 0.1, b: S(4) - 0.1, html: '', live: (el, t) => {
+        let k = -1; OPT.forEach((a, i) => { if (t >= a - 0.05) k = i; });
+        el.innerHTML = '<span class="s">Gauss</span><span style="color:#ff8a1f">' + OPN[Math.max(0, k)] + '</span>'; } },
+    { a: T.nocambia - 0.1, b: S(4) - 0.1, top: 610, html: 'det <span class="grn">no cambia</span>', sfx: 'ding' },
+    { a: T.u1 - 0.15, b: S(5) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = R(t, T.u1) + '<span class="yel">1</span></span>' + R(t, T.d2) + ' · <span class="yel">2</span></span>' + R(t, T.t3) + ' · <span class="yel">3</span></span>' +
+          R(t, T.u4) + ' · <span class="yel">1</span></span>' + R(t, T.seis) + ' = <span class="grn">6</span></span>'; } },
+    { a: T.inter - 0.1, b: S(6) - 0.1, html: '', live: (el, t) => {
+        el.innerHTML = '<span class="s">⚠ intercambiar filas</span>det = ' + (t < T.signo ? '<span class="grn">6</span>' : '<span class="red">−6</span>'); } },
+    { a: T.guarda - 0.2, b: V.dur, html: '<span class="s">para el examen</span>triangular → <span class="yel">× diagonal</span>' },
+  ],
+  flashes: [{ t: T.seis, color: 'rgba(57,255,106,.4)' }, { t: T.signo, color: 'rgba(255,40,70,.45)' }],
+});
+V.sfx(0.05, 'whoosh', 0.5); V.sfx(T.dieci, 'ding', 0.5); V.sfx(T.esc, 'whoosh', 0.5);
+OPT.forEach(a => { V.sfx(a, 'whoosh', 0.35); V.sfx(a + FLY, 'pop', 0.6); });
+[T.u1, T.d2, T.t3, T.u4].forEach(a => V.sfx(a, 'pop', 0.7)); V.sfx(T.seis, 'ding', 0.9); V.sfx(T.signo, 'impact', 0.8);
+
+const OV = { tgt: [0, 0, -0.1], r: 12.0, az: 0.0, el: 1.0 };
+const CAM = [
+  { tgt: [0, 0.4, 0.0], r: 9.5, az: -0.6, el: 0.5 },
+  { t: 0.2, dur: 3.6, tgt: [0, 0.3, -0.05], r: 11.6, az: -0.3, el: 0.8 },
+  { t: T.truco, dur: 1.4, ...OV },
+  { t: T.esc - 0.3, dur: 1.4, ...OV, az: -0.5, el: 0.65, r: 11.8 },
+  { t: T.restar - 0.4, dur: 1.0, ...OV },
+  { t: T.multi - 0.3, dur: 1.4, ...OV, tgt: [0, 0.3, -0.75], az: 0.4, el: 0.72, r: 12.6 },
+  { t: S(5) - 0.2, dur: 1.2, ...OV },
+  { t: S(6) - 0.2, dur: 1.2, ...OV, az: -0.4, el: 0.75 },
+];
+const fmt = v => (v < 0 ? '−' + (-v) : String(v));
+
+window.renderAt = (t) => {
+  camKeys(camera, t, CAM, { az: 0.03 * Math.sin(t * 0.4) });
+  const k = stateAt(t), M = states[k];
+  // intercambio de filas 3 y 4 en el "ojo" (y vuelta)
+  const sw = easeInOut(seg(t, T.inter, T.inter + 0.6)) * (1 - easeInOut(seg(t, S(6) - 0.5, S(6) + 0.1)));
+  const rowZ = i => (i === 2 ? lerp(Z(2), Z(3), sw) : i === 3 ? lerp(Z(3), Z(2), sw) : Z(i));
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const n = i * 4 + j, b = tiles[n], L = labs[n], v = M[i][j];
+    const inn = easeOutBack(seg(t, -0.5 + n * 0.035, -0.1 + n * 0.035));
+    const below = j < i, diag = i === j;
+    // escalera: desde "escalera", las casillas no nulas suben; las nulas se aplastan
+    const stair = clamp(seg(t, T.esc - 0.1, T.esc + 0.7));
+    let h = 0.18 + (v !== 0 ? 0.32 * stair : -0.12 * stair);
+    const pick = [T.u1, T.d2, T.t3, T.u4][i];
+    const lift = diag ? easeOutBack(seg(t, pick - 0.1, pick + 0.35)) * (1 - seg(t, S(5) - 0.3, S(5) + 0.2)) : 0;
+    h += 0.45 * lift;
+    const arc = Math.abs(Math.sin(sw * Math.PI)) * (i >= 2 ? 0.9 : 0);
+    b.position.set(X(j) + (i === 2 ? 0.25 : i === 3 ? -0.25 : 0) * Math.sin(sw * Math.PI), arc + (1 - inn) * 4, rowZ(i));
+    b.scale.set(1, Math.max(0.02, h), 1); b.visible = inn > 0.001;
+    const hl = clamp(seg(t, T.debajo - 0.1, T.debajo + 0.3)) * (1 - seg(t, T.restar - 0.3, T.restar));
+    const dg = clamp(seg(t, T.diag - 0.1, T.diag + 0.3));
+    let col = 0x5b4bd6, em = 0x000000, ei = 0;
+    if (below) { col = v === 0 && k > 0 ? 0x2a2a44 : 0x5b4bd6; if (hl > 0) { em = COL.rojo; ei = 0.6 * hl; } }
+    if (diag && dg > 0) { col = 0xc9a400; em = COL.amarillo; ei = 0.25 * dg + 0.9 * lift; }
+    b.material.color.setHex(col); b.material.emissive.setHex(em); b.material.emissiveIntensity = ei;
+    L.set(fmt(v), v === 0 && k > 0 && below ? '#8a86b0' : '#ffffff'); L.mat.depthTest = false; L.sprite.renderOrder = 20;
+    L.sprite.position.set(b.position.x, b.position.y + h + 0.35, b.position.z + 0.05); L.mat.opacity = clamp(inn * 1.5);
+    // pop al cambiar de valor
+    const ch = OPT.findIndex((a, q) => OPS[q][0] === i && t >= a + FLY && t < a + FLY + 0.35);
+    
+  }
+  // fila origen que vuela hasta la fila destino (múltiplo)
+  let gv = false;
+  OPT.forEach((a, q) => {
+    const u = seg(t, a, a + FLY); if (u <= 0 || u >= 1) return; gv = true;
+    const [d, o, f] = OPS[q], S0 = states[q];
+    ghosts.forEach((g, j) => { g.set((f === 1 ? '' : f + '·') + fmt(S0[o][j])); const e = easeInOut(u);
+      g.sprite.position.set(X(j), 1.3 + Math.sin(u * Math.PI) * 0.6, lerp(Z(o), Z(d), e)); g.mat.opacity = Math.sin(u * Math.PI) * 1.2; });
+  });
+  ghosts.forEach(g => (g.sprite.visible = gv));
+  // cronómetro
+  const tv = t < T.veinte ? null : Math.max(0, 20 - (Math.min(t, T.seis) - T.veinte));
+  timerEl.style.opacity = tv === null ? 0 : 1 - seg(t, S(5) - 0.3, S(5));
+  if (tv !== null) { const s = Math.ceil(tv); timerEl.textContent = '0:' + String(s).padStart(2, '0'); timerEl.style.color = t >= T.seis ? '#39ff6a' : '#ffd400'; }
+  V.update(t);
+  composer.render();
+};
+window.renderAt(0);
+window.ready = true;
+</script></body></html>

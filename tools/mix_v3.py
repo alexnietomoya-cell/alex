@@ -49,10 +49,15 @@ def loudnorm(src: Path, dst: Path, target: float = -14.0) -> None:
                 break
             gain += err
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ar", "48000", str(dst)], check=True)
-        tp = _true_peak(dst)
+        tp = _true_peak(dst); print(f"[loud] limit={limit:.3f} gain={gain:.1f} tp={tp}")
         if tp <= -1.8:
             break
         limit *= 10 ** ((-1.8 - tp - 0.2) / 20)
+    else:
+        # último recurso: bajar todo hasta el pico seguro (sacrifica algo de sonoridad)
+        tmp = dst.with_name(dst.stem + "_tp.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dst), "-af", f"volume={-2.0 - tp:.2f}dB", str(tmp)], check=True)
+        tmp.replace(dst)
 
 
 def main() -> None:
@@ -116,6 +121,15 @@ def main() -> None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(a.fps), "-i", f"{a.frames}/%05d.jpg", "-i", str(norm),
                         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                         "-shortest", "-movflags", "+faststart", str(dst)], check=True)
+        # el AAC puede pasarse del pico (graves de trap/808): comprobar el mp4 y recodificar el audio más bajo si hace falta
+        for _ in range(3):
+            tp = _true_peak(dst)
+            if tp <= -1.0:
+                break
+            tmp = dst.with_name(dst.stem + "_fix.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dst), "-c:v", "copy", "-af", f"volume={-1.3 - tp:.2f}dB,alimiter=limit=0.7:attack=0.5:release=60:level=false",
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(tmp)], check=True)
+            tmp.replace(dst)
         raw.unlink()
         norm.unlink()
         print("[v3]", dst)
